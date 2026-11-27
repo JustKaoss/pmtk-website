@@ -41,6 +41,10 @@ Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **V
 - To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`. To never send welcome emails, set `WELCOME_EMAILS = false`.
 - Ticking Approve works because `setupSheet` installs an "on edit" trigger (`onApproveEdit`). If ticking stops sending, run `setupSheet` again.
 
+**Where new entries go:** each new sign-up, application or message is written on the first empty row right under the last entry (column A, Submitted). Don't type anything in column A below your entries, or new ones will land under it.
+
+**The Calendar tab** is redrawn automatically every 15 minutes and after edits, but only when what it shows has changed (redrawing takes about a minute, and free Google accounts get 90 minutes of automatic run time a day). Never type in it. If you did by mistake, run `rebuildCalendarNow` from the Apps Script editor.
+
 **Spam and duplicates:** the script only saves the fields each form really has (junk can't add columns to your sheet), ignores a repeat from the same email for the same thing within 10 minutes (double taps, refreshes; siblings in the same class still both save), and keeps saving entries even after Gmail's daily email limit is reached.
 
 **FAQ:** the questions on the home page are plain text in the "Questions" section of `index.html`. If you change one, also change the matching text in the `FAQPage` block near the top of the file (Google shows it in search results).
