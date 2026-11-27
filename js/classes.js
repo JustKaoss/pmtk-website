@@ -66,7 +66,7 @@
           <span class="grade">${esc(meta(c))}</span>
           ${c.about ? `<p class="class-about">${esc(c.about)}</p>` : ""}
         </div>
-        <p class="when"><b>${esc(when(c))}</b>${esc(c.where || "")}${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}</p>
+        <p class="when"><b>${esc(when(c))}</b>Online${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}</p>
         <a class="btn btn--sm${full(c) ? " btn--ghost" : ""}" href="${joinHref(c)}">${full(c) ? "Waitlist" : "Join"}</a>
       </article>`).join("");
 
@@ -122,7 +122,7 @@
         <span class="pick__card">
           <span class="pick__top"><b>${esc(c.name)}</b><span class="pick__tick" aria-hidden="true"></span></span>
           <span class="pick__meta">${esc(meta(c))}</span>
-          <span class="pick__when">${esc(when(c))}${c.where ? ` · ${esc(c.where)}` : ""}</span>
+          <span class="pick__when">${esc(when(c))} · Online</span>
           ${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}
         </span>
       </label>`).join("");

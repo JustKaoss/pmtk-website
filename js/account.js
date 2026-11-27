@@ -288,7 +288,7 @@ function renderMine(box, rows) {
     if (who) main.append(el("span", "grade", who));
     const when = el("div", "when");
     when.append(el("b", null, r.when || "Time to be announced"));
-    if (r.where) when.append(document.createTextNode(r.where));
+    when.append(document.createTextNode("Online"));
     if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`));
     li.append(main, when, el("span", `pill pill--${tone}`, label));
     list.append(li);

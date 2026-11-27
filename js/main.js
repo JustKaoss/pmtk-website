@@ -170,7 +170,7 @@
   /* ---------- multi-step forms: student sign-up + volunteer application ---------- */
   const reviewers = {
     "signup-form": (d) => [["Class", d.class_name], ["Student", `${d.student_name}, grade ${d.grade}${d.school ? ` · ${d.school}` : ""}`], ["Confidence", d.level], ["Help with", d.goals || "—"], ["Parent or guardian", `${d.contact_name} · ${d.contact_email}${d.contact_phone ? ` · ${d.contact_phone}` : ""}`]],
-    "volunteer-form": (d) => [["Name", d.name], ["Email", d.email], ["School", `${d.school} · ${d.grade}`], ["Can teach", d.subjects], ["How", d.format], ["Hours / week", d.hours_per_week], ["Days", d.days || "Flexible"], ["Languages", d.languages], ["Why", d.why]]
+    "volunteer-form": (d) => [["Name", d.name], ["Email", d.email], ["School", `${d.school} · ${d.grade}`], ["Can teach", d.subjects], ["Hours / week", d.hours_per_week], ["Days", d.days || "Flexible"], ["Languages", d.languages], ["Why", d.why]]
   };
   $$("form[data-steps]").forEach((stepForm) => {
     const panels = $$(".panel", stepForm), marks = $$(".progress li"), count = $(".step-count");

@@ -15,7 +15,7 @@ Open the **PMTK sign-ups** sheet → **Classes** tab. One row per class:
 | **Subject** | English, French or Math (filters on the classes page). |
 | **Level** | e.g. Beginner, All levels, Any grade up to 10. |
 | **When** | e.g. "Tuesdays 4:30–5:30 PM". Empty shows "Time to be announced". |
-| **Where** | Online, In person, or Online or in person. |
+| **Where** | Always Online (PMTK only runs online classes). The website shows "Online" no matter what's typed here. |
 | **Spots** | How many students fit. When it's full, the site says "Full · join the waitlist" and new sign-ups get the **Waitlist** status. |
 | **About** | One short line describing the class. |
 | Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
