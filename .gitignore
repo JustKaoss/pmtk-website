@@ -1,0 +1,5 @@
+# kept on this Mac only, not published
+.backup-*/
+apps-script/
+audit-output/
+.DS_Store

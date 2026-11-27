@@ -1,0 +1,313 @@
+/* =========================================================================
+   PMTK parent accounts — Firebase Authentication (Google or email).
+   "Your classes" comes from the Google Sheet through the Apps Script,
+   which checks the sign-in token before returning anything.
+   ========================================================================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile,
+  sendEmailVerification, sendPasswordResetEmail, signOut, deleteUser
+} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+const CFG = window.PMTK_CONFIG || {};
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const FLAG = "pmtk-account";
+
+const auth = getAuth(initializeApp(CFG.firebase));
+auth.useDeviceLanguage();
+const actionSettings = () => ({ url: new URL("account.html", location.href).href });
+
+/* ---------- views ---------- */
+let view = "loading";
+function show(name) {
+  if (name === view) return;
+  view = name;
+  $$("[data-view]").forEach((v) => {
+    const on = v.dataset.view === name;
+    v.hidden = !on;
+    if (on) { v.classList.remove("is-entering"); void v.offsetWidth; v.classList.add("is-entering"); }
+  });
+  scrollTo({ top: 0 });
+}
+function status(el, msg, isError = true) {
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("is-error", !!msg && isError);
+  el.classList.toggle("is-ok", !!msg && !isError);
+}
+function busy(btn, on) { on ? btn.setAttribute("aria-busy", "true") : btn.removeAttribute("aria-busy"); }
+
+/* ---------- remember who is signed in (header link + sign-up prefill on other pages) ---------- */
+function saveFlag(user) {
+  try { localStorage.setItem(FLAG, JSON.stringify({ name: user.displayName || "", email: user.email || "" })); } catch {}
+  dispatchEvent(new CustomEvent("pmtk:account"));
+}
+function clearFlag() {
+  try { localStorage.removeItem(FLAG); } catch {}
+  dispatchEvent(new CustomEvent("pmtk:account"));
+}
+
+/* ---------- friendly error messages ---------- */
+function explain(err) {
+  const code = (err && err.code) || "";
+  const map = {
+    "auth/invalid-credential": "That email and password don't match. Try again, or reset your password.",
+    "auth/wrong-password": "That email and password don't match. Try again, or reset your password.",
+    "auth/user-not-found": "That email and password don't match. Try again, or reset your password.",
+    "auth/invalid-login-credentials": "That email and password don't match. Try again, or reset your password.",
+    "auth/email-already-in-use": "There's already an account with that email. Sign in instead.",
+    "auth/weak-password": "Pick a longer password (at least 8 characters).",
+    "auth/password-does-not-meet-requirements": "Pick a longer password (at least 8 characters).",
+    "auth/invalid-email": "Check the email address.",
+    "auth/missing-email": "Add your email.",
+    "auth/too-many-requests": "Too many tries. Wait a minute, then try again.",
+    "auth/network-request-failed": "No connection. Check your internet and try again.",
+    "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site, or use email below.",
+    "auth/unauthorized-domain": "Sign-in isn't switched on for this web address yet.",
+    "auth/operation-not-allowed": "That sign-in method isn't switched on yet.",
+    "auth/account-exists-with-different-credential": "That email already has an account. Sign in with your email and password.",
+    "auth/user-disabled": "This account is turned off. Email us and we'll help.",
+    "auth/requires-recent-login": "For safety, sign out, sign back in, then try again.",
+    "auth/web-storage-unsupported": "Your browser is blocking sign-in. Turn off private mode or allow cookies, then try again."
+  };
+  return map[code] || "Something went wrong. Try again.";
+}
+const silent = (err) => ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"].includes(err && err.code);
+
+/* ---------- signed out: Google ---------- */
+const outStatus = $("[data-email-form] .form-status");
+$("[data-google]").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  status(outStatus, "");
+  busy(btn, true);
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    if (!silent(err)) status(outStatus, explain(err));
+  } finally { busy(btn, false); }
+});
+
+/* ---------- signed out: email (sign in / create account) ---------- */
+const form = $("[data-email-form]");
+const nameIn = $("#a-name"), emailIn = $("#a-email"), passIn = $("#a-pass");
+let mode = "in";
+function setMode(m) {
+  mode = m;
+  $$("[data-mode]").forEach((b) => {
+    const on = b.dataset.mode === m;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  form.setAttribute("aria-labelledby", m === "in" ? "tab-in" : "tab-up");
+  $$("[data-only]", form).forEach((el) => (el.hidden = el.dataset.only !== m));
+  nameIn.disabled = m !== "up";
+  passIn.autocomplete = m === "up" ? "new-password" : "current-password";
+  $("[data-error-pass]").textContent = m === "up" ? "Use at least 8 characters." : "Add your password.";
+  $("[data-title-out]").textContent = m === "up" ? "Join us." : "Sign in.";
+  $$(".has-error", form).forEach((f) => f.classList.remove("has-error"));
+  status(outStatus, "");
+}
+$$("[data-mode]").forEach((b) => {
+  b.addEventListener("click", () => setMode(b.dataset.mode));
+  b.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const next = b.dataset.mode === "in" ? "up" : "in";
+    setMode(next);
+    $(`[data-mode="${next}"]`).focus();
+  });
+});
+setMode(new URLSearchParams(location.search).get("mode") === "up" ? "up" : "in");
+
+$("[data-toggle-pass]").addEventListener("click", (e) => {
+  const showing = passIn.type === "text";
+  passIn.type = showing ? "password" : "text";
+  e.currentTarget.textContent = showing ? "Show" : "Hide";
+  e.currentTarget.setAttribute("aria-pressed", String(!showing));
+});
+
+function check(scope) {
+  let bad = null;
+  $$(".field", scope).forEach((f) => f.classList.remove("has-error"));
+  $$("input", scope).forEach((el) => {
+    if (el.disabled || el.closest("[hidden]")) return;
+    if (mode === "up" && el === passIn && el.value.length < 8) { el.setCustomValidity("short"); } else el.setCustomValidity("");
+    if (el.type === "email") el.value = el.value.trim();
+    if (!el.checkValidity() || (el.required && !el.value.trim())) { el.closest(".field").classList.add("has-error"); bad ??= el; }
+  });
+  bad?.focus();
+  return !bad;
+}
+[form, $("[data-reset-form]")].forEach((f) => f.addEventListener("input", (e) => {
+  const w = e.target.closest(".field");
+  if (w?.classList.contains("has-error")) { e.target.setCustomValidity(""); if (e.target.checkValidity()) w.classList.remove("has-error"); }
+}));
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  status(outStatus, "");
+  if (!check(form)) return;
+  const btn = $("[type=submit]", form);
+  busy(btn, true);
+  try {
+    if (mode === "up") {
+      const cred = await createUserWithEmailAndPassword(auth, emailIn.value, passIn.value);
+      passIn.value = "";
+      try {
+        await updateProfile(cred.user, { displayName: nameIn.value.trim().slice(0, 80) });
+        await sendEmailVerification(cred.user, actionSettings());
+        resendAt = Date.now() + 60000;
+      } catch (err) {
+        // the account exists; the "check your email" view has a "Send it again" button
+        status(vStatus, explain(err));
+      }
+      route(auth.currentUser);
+    } else {
+      await signInWithEmailAndPassword(auth, emailIn.value, passIn.value);
+      passIn.value = "";
+    }
+  } catch (err) {
+    if (err.code === "auth/email-already-in-use") setMode("in");
+    status(outStatus, explain(err));
+  } finally { busy(btn, false); }
+});
+
+/* ---------- forgot password ---------- */
+$("[data-forgot]").addEventListener("click", () => {
+  $("#r-email").value = emailIn.value.trim();
+  status($("[data-reset-form] .form-status"), "");
+  show("reset");
+  $("#r-email").focus();
+});
+$$("[data-go]").forEach((b) => b.addEventListener("click", () => show(b.dataset.go)));
+$("[data-reset-form]").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget, st = $(".form-status", f), btn = $("[type=submit]", f);
+  status(st, "");
+  if (!check(f)) return;
+  busy(btn, true);
+  try {
+    await sendPasswordResetEmail(auth, $("#r-email").value, actionSettings());
+    status(st, "Done. If there's an account for that email, a link is on its way. Check spam too.", false);
+  } catch (err) {
+    // don't reveal whether an account exists
+    if (err.code === "auth/user-not-found") status(st, "Done. If there's an account for that email, a link is on its way. Check spam too.", false);
+    else status(st, explain(err));
+  } finally { busy(btn, false); }
+});
+
+/* ---------- check your email ---------- */
+const vStatus = $("[data-verify-status]");
+async function recheck(fromButton) {
+  const user = auth.currentUser;
+  if (!user) return;
+  const btn = $("[data-verified]");
+  if (fromButton) busy(btn, true);
+  try {
+    await user.reload();
+    if (auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true); status(vStatus, ""); route(auth.currentUser); }
+    else if (fromButton) status(vStatus, "Not yet. Open the email and click the link first.");
+  } catch (err) { if (fromButton) status(vStatus, explain(err)); }
+  finally { busy(btn, false); }
+}
+$("[data-verified]").addEventListener("click", () => recheck(true));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && view === "verify") recheck(false); });
+let resendAt = 0;
+$("[data-resend]").addEventListener("click", async () => {
+  if (!auth.currentUser) return;
+  if (Date.now() < resendAt) { status(vStatus, "Sent. Give it a minute before asking again."); return; }
+  try {
+    await sendEmailVerification(auth.currentUser, actionSettings());
+    resendAt = Date.now() + 60000;
+    status(vStatus, "Sent again.", false);
+  } catch (err) { status(vStatus, explain(err)); }
+});
+
+/* ---------- sign out / delete ---------- */
+$$("[data-signout]").forEach((b) => b.addEventListener("click", () => signOut(auth)));
+$("[data-delete]").addEventListener("click", async (e) => {
+  const btn = e.currentTarget, st = $("[data-delete-status]");
+  status(st, "");
+  busy(btn, true);
+  try { await deleteUser(auth.currentUser); status(outStatus, "Your account is deleted.", false); }
+  catch (err) { status(st, explain(err)); }
+  finally { busy(btn, false); }
+});
+if (CFG.email) $$("[data-email-link]").forEach((a) => { a.href = `mailto:${CFG.email}`; a.textContent = CFG.email; });
+
+/* ---------- your classes ---------- */
+const STATUS = {
+  New: ["Spot saved", "new"], Contacted: ["Spot saved", "new"], Scheduled: ["Scheduled", "sched"],
+  Active: ["In class", "active"], Waitlist: ["Waitlist", "wait"], Done: ["Finished", "done"]
+};
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+async function loadMine(user) {
+  const box = $("[data-mine]");
+  box.replaceChildren(el("p", "class-empty class-loading", "Loading your classes…"));
+  try {
+    if (!CFG.sheets) throw new Error("no endpoint");
+    const idToken = await user.getIdToken();
+    // text/plain keeps this a "simple" request (no CORS preflight); the token travels in the body, never the URL.
+    const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "mine", idToken }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "failed");
+    renderMine(box, data.signups || []);
+  } catch (err) {
+    console.warn("PMTK: couldn't load classes", err);
+    const p = el("p", "class-empty", "Couldn't load your classes right now. ");
+    const retry = el("button", "link-btn", "Try again");
+    retry.type = "button";
+    retry.addEventListener("click", () => loadMine(auth.currentUser || user));
+    p.append(retry);
+    box.replaceChildren(p);
+  }
+}
+
+function renderMine(box, rows) {
+  if (!rows.length) {
+    const p = el("p", "class-empty", "No classes yet. ");
+    const a = el("a", "text-link", "Join one");
+    a.href = "signup.html";
+    p.append(a, document.createTextNode(", it takes two minutes."));
+    box.replaceChildren(p);
+    return;
+  }
+  const list = el("ul", "mine__list");
+  list.setAttribute("role", "list");
+  rows.forEach((r, i) => {
+    const [label, tone] = STATUS[r.status] || ["Spot saved", "new"];
+    const li = el("li", "mine__row");
+    li.style.setProperty("--i", i);
+    const main = el("div");
+    main.append(el("h3", null, r.className || "Class"));
+    const who = [r.student, r.grade ? `grade ${r.grade}` : ""].filter(Boolean).join(" · ");
+    if (who) main.append(el("span", "grade", who));
+    const when = el("div", "when");
+    when.append(el("b", null, r.when || "Time to be announced"));
+    if (r.where) when.append(document.createTextNode(r.where));
+    if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`));
+    li.append(main, when, el("span", `pill pill--${tone}`, label));
+    list.append(li);
+  });
+  box.replaceChildren(list);
+}
+
+/* ---------- route on sign-in state ---------- */
+function route(user) {
+  if (!user) { clearFlag(); show("out"); return; }
+  $$("[data-user-email]").forEach((n) => (n.textContent = user.email || ""));
+  if (!user.emailVerified) { show("verify"); return; }
+  saveFlag(user);
+  const first = (user.displayName || "").trim().split(/\s+/)[0] || "there";
+  $("[data-user-first]").textContent = first;
+  const google = user.providerData.some((p) => p.providerId === "google.com");
+  $("[data-user-via]").textContent = google ? "Signed in with Google" : "";
+  document.title = "Your classes — PMTK";
+  show("in");
+  loadMine(user);
+}
+onAuthStateChanged(auth, route);

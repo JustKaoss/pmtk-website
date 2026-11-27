@@ -1,0 +1,230 @@
+/* =========================================================================
+   PMTK — smooth scroll, scroll-linked motion, forms.
+   ========================================================================= */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (x, a, b) => clamp((x - a) / (b - a));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  /* ---------- smooth scroll (inertia, like paper sliding) ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.6, touchMultiplier: 0.9, smoothWheel: true });
+    $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+      const t = $(a.getAttribute("href"));
+      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -20, duration: 1.4 }); }
+    }));
+  }
+
+  /* ---------- reveal on enter ---------- */
+  const io = "IntersectionObserver" in window && !reduce
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.15 })
+    : null;
+  $$("[data-reveal], [data-inview], .hl:not(.phase .hl):not(.how .hl)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+
+  /* ---------- scroll-linked elements ---------- */
+  const how = $("[data-how]");
+  const howLines = how ? $$(".how__line", how) : [];
+  const fanPin = $("[data-fan-pin]");
+  const fan = $("[data-fan]");
+  const pinProgress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+  const rows = $$("[data-marquee]").map((el) => ({ el, dir: +el.dataset.marquee, x: 0, w: 0 }));
+  // duplicate marquee content for a seamless loop
+  rows.forEach((r) => { const s = r.el.firstElementChild; r.el.append(s.cloneNode(true), s.cloneNode(true)); });
+  const measure = () => rows.forEach((r) => (r.w = r.el.firstElementChild.getBoundingClientRect().width));
+  addEventListener("resize", measure);
+  document.fonts?.ready.then(measure);
+  measure();
+
+  const header = $(".site-header");
+  let lastY = scrollY, velocity = 0, prev = performance.now();
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    lenis?.raf(now);
+    const y = scrollY, vh = innerHeight;
+    const dt = Math.min(64, now - prev); prev = now;
+    velocity += ((y - lastY) / Math.max(dt, 1) - velocity) * 0.2;
+
+    // header
+    if (header) {
+      header.classList.toggle("is-scrolled", y > 24);
+      if (y > lastY + 3 && y > 500) header.classList.add("is-hidden");
+      else if (y < lastY - 3 || y < 200) header.classList.remove("is-hidden");
+    }
+
+    // how: pinned — each line slides in on its own stretch of scroll
+    if (how && !reduce) {
+      const P = pinProgress(how);
+      howLines.forEach((el, i) => {
+        const p = easeOut(seg(P, 0.04 + i * 0.27, 0.04 + i * 0.27 + 0.26));
+        el.style.setProperty("--p", p.toFixed(4));
+        if (p > 0.95) $(".hl", el)?.classList.add("is-in");
+      });
+    }
+
+    // classes: index cards fan out across the pinned stretch
+    if (fanPin && fan && !reduce) {
+      const P = innerWidth > 760 ? pinProgress(fanPin) : 1;
+      fan.style.setProperty("--p", easeOut(seg(P, 0.05, 0.75)).toFixed(4));
+    }
+
+    // marquee: steady drift + scroll velocity
+    rows.forEach((r) => {
+      if (!r.w) return;
+      const speed = reduce ? 0 : 0.6 + Math.min(Math.abs(velocity) * 6, 14);
+      r.x -= r.dir * speed * (dt / 16);
+      r.x = ((r.x % r.w) - r.w) % r.w;
+      r.el.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0)`;
+    });
+
+    lastY = y;
+  }
+  requestAnimationFrame(tick);
+
+  /* ---------- buttons: marker fill starts where the pointer enters ---------- */
+  $$(".btn").forEach((b) => b.addEventListener("pointerenter", (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    b.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
+
+  /* =======================================================================
+     Forms — Formspree when configured, otherwise a pre-filled email
+     ======================================================================= */
+  const CFG = window.PMTK_CONFIG || {};
+
+  function validate(scope) {
+    let bad = null;
+    $$(".field, .fieldset", scope).forEach((f) => f.classList.remove("has-error"));
+    $$("input, select, textarea", scope).forEach((el) => {
+      if (el.closest("[hidden]") || el.closest(".hp") || el.type === "hidden") return;
+      if (!el.checkValidity()) { el.closest(".field, .fieldset")?.classList.add("has-error"); bad ??= el; }
+    });
+    $$("[data-require-one]", scope).forEach((g) => {
+      if (!$$("input:checked", g).length) { g.classList.add("has-error"); bad ??= $("input", g); }
+    });
+    bad?.focus();
+    return !bad;
+  }
+  function collect(form) {
+    const out = {};
+    for (const [k, v] of new FormData(form).entries()) {
+      if (k === "_gotcha") continue;
+      out[k] = out[k] ? `${out[k]}, ${v}` : v;
+    }
+    return out;
+  }
+  async function send(form) {
+    if (form.elements._gotcha?.value) return;
+    const fields = collect(form);
+    if (CFG.sheets) {
+      // Google Apps Script web app: the reply is opaque (no-cors), so a network error is the only failure we can see.
+      await fetch(CFG.sheets, { method: "POST", mode: "no-cors", body: new URLSearchParams(fields) });
+      return;
+    }
+    if (CFG.formspree) {
+      const res = await fetch(CFG.formspree, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(fields) });
+      if (!res.ok) throw new Error("send failed");
+      return;
+    }
+    const body = Object.entries(fields).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`).join("\n");
+    location.href = `mailto:${CFG.email}?subject=${encodeURIComponent(fields._subject || "PMTK website")}&body=${encodeURIComponent(body)}`;
+  }
+  function showSuccess(form) {
+    const s = form.dataset.success && $(form.dataset.success);
+    if (!s) return;
+    const note = $("[data-mail-note]", s);
+    if (note) note.hidden = !!(CFG.sheets || CFG.formspree);
+    form.hidden = true; s.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("is-in")));
+    const h = $("h2, h3", s); h.tabIndex = -1; h.focus();
+  }
+  function wireForm(form, onSuccess = showSuccess) {
+    if (!form) return;
+    form.addEventListener("input", (e) => {
+      const w = e.target.closest(".field, .fieldset");
+      if (!w?.classList.contains("has-error")) return;
+      const ok = w.matches("[data-require-one]") ? $$("input:checked", w).length : e.target.checkValidity();
+      if (ok) w.classList.remove("has-error");
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validate(form)) return;
+      const btn = $("[type=submit]", form), status = $(".form-status", form);
+      btn.setAttribute("aria-busy", "true");
+      if (status) { status.textContent = ""; status.classList.remove("is-error"); }
+      try { await send(form); onSuccess(form); }
+      catch {
+        if (status) { status.innerHTML = `Didn't send. Try again or email <a class="text-link" href="mailto:${CFG.email}">${CFG.email}</a>.`; status.classList.add("is-error"); }
+      } finally { btn.removeAttribute("aria-busy"); }
+    });
+  }
+  wireForm($("#contact-form"));
+
+  /* Classes (list, filters, home cards, sign-up picker) are drawn by classes.js from the Google Sheet. */
+
+  /* ---------- multi-step forms: student sign-up + volunteer application ---------- */
+  const reviewers = {
+    "signup-form": (d) => [["Class", d.class_name], ["Student", `${d.student_name}, grade ${d.grade}${d.school ? ` · ${d.school}` : ""}`], ["Confidence", d.level], ["Help with", d.goals || "—"], ["Parent or guardian", `${d.contact_name} · ${d.contact_email}${d.contact_phone ? ` · ${d.contact_phone}` : ""}`]],
+    "volunteer-form": (d) => [["Name", d.name], ["Email", d.email], ["School", `${d.school} · ${d.grade}`], ["Can teach", d.subjects], ["How", d.format], ["Hours / week", d.hours_per_week], ["Days", d.days || "Flexible"], ["Languages", d.languages], ["Why", d.why]]
+  };
+  $$("form[data-steps]").forEach((stepForm) => {
+    const panels = $$(".panel", stepForm), marks = $$(".progress li"), count = $(".step-count");
+    let cur = 0;
+    const review = () => {
+      const rowsOut = (reviewers[stepForm.id] || (() => []))(collect(stepForm));
+      const dl = $(".review", stepForm); dl.innerHTML = "";
+      rowsOut.forEach(([k, v]) => { const div = document.createElement("div"); const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v || "—"; div.append(dt, dd); dl.append(div); });
+    };
+    const go = (to) => {
+      const back = to < cur;
+      panels[cur].hidden = true; cur = to;
+      const p = panels[cur];
+      p.hidden = false; p.classList.remove("is-entering", "from-left"); void p.offsetWidth;
+      p.classList.add("is-entering"); if (back) p.classList.add("from-left");
+      marks.forEach((m, i) => { m.classList.toggle("is-done", i < cur); m.classList.toggle("is-current", i === Math.min(cur, marks.length - 1)); });
+      if (count) count.textContent = cur < marks.length ? `${cur + 1} / ${marks.length}` : "Check";
+      if (cur === panels.length - 1) review();
+      const h = $("h2", p); h.tabIndex = -1; h.focus({ preventScroll: true });
+    };
+    const next = () => { if (validate(panels[cur])) go(cur + 1); };
+    $$("[data-next]", stepForm).forEach((b) => b.addEventListener("click", next));
+    $$("[data-back]", stepForm).forEach((b) => b.addEventListener("click", () => go(cur - 1)));
+    $$("[data-edit]", stepForm).forEach((b) => b.addEventListener("click", () => go(+b.dataset.edit)));
+    stepForm.addEventListener("submit", (e) => { if (cur < panels.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); next(); } });
+    wireForm(stepForm, (f) => { $(".progress")?.setAttribute("hidden", ""); count && (count.hidden = true); showSuccess(f); });
+  });
+
+  /* ---------- parent accounts: header link + sign-up prefill ----------
+     account.js (Firebase) only loads on account.html. It leaves a small note in this browser
+     while someone is signed in, so other pages stay light and can still greet them. */
+  const readAccount = () => { try { return JSON.parse(localStorage.getItem("pmtk-account") || "null"); } catch { return null; } };
+  function paintAccount() {
+    const acct = readAccount();
+    $$("[data-account-link]").forEach((a) => {
+      const label = acct ? "My classes" : "Sign in";
+      $(".nav-account__text", a).textContent = label;
+      $(".nav-account__icon b", a).textContent = acct ? ((acct.name || acct.email || "?").trim()[0] || "?").toUpperCase() : "";
+      a.classList.toggle("is-in", !!acct);
+      a.setAttribute("aria-label", acct ? `My classes (signed in as ${acct.email})` : "Sign in");
+    });
+    $$("[data-acct-in]").forEach((el) => (el.hidden = !acct));
+    $$("[data-acct-out]").forEach((el) => (el.hidden = !!acct));
+    const f = $("#signup-form");
+    if (acct && f) {
+      const fill = (name, v) => { const el = f.elements[name]; if (el && !el.value && v) el.value = v; };
+      fill("contact_name", acct.name);
+      fill("contact_email", acct.email);
+    }
+  }
+  paintAccount();
+  addEventListener("pmtk:account", paintAccount);
+  addEventListener("storage", (e) => { if (e.key === "pmtk-account") paintAccount(); });
+
+  if (CFG.email) $$("[data-email-link]").forEach((a) => { a.href = `mailto:${CFG.email}`; a.textContent = CFG.email; });
+  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+})();

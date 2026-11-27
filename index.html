@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PMTK — Free tutoring in English, French &amp; Math</title>
+  <meta name="description" content="PMTK is a nonprofit tutoring program. Free small-group classes in English, French and math.">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PMTK — Free tutoring in English, French &amp; Math">
+  <meta property="og:description" content="Stuck? Get unstuck. Free tutoring from volunteers.">
+  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://justkaoss.github.io/pmtk-website/">
+  <meta property="og:url" content="https://justkaoss.github.io/pmtk-website/">
+  <meta property="og:site_name" content="PMTK">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261126">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/config.js?v=20261126" defer></script>
+  <script src="js/classes.js?v=20261126" defer></script>
+  <script src="js/main.js?v=20261126" defer></script>
+  <script src="js/scene.js" type="module"></script>
+  <script src="js/subjects.js?v=20261125n" type="module"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit tutoring program. Free small-group classes in English, French and math, taught by volunteers.", "knowsAbout": ["English", "French", "Math"]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
+      <nav aria-label="Main">
+        <ul role="list">
+          <li><a href="classes.html">Classes</a></li>
+          <li class="hide-xs"><a href="volunteer.html">Volunteer</a></li>
+          <li class="hide-md"><a href="#contact">Contact</a></li>
+          <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
+          <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="visually-hidden">PMTK: free tutoring in English, French and math</h1>
+
+    <!-- Scroll story: a stuck homework page folds into a plane and flies -->
+    <section class="scene" data-scene aria-label="Introduction">
+      <div class="scene__stage">
+        <canvas class="scene__trail" aria-hidden="true"></canvas>
+        <canvas class="scene__gl" aria-hidden="true"></canvas>
+        <div class="scene__copy">
+          <div class="wrap">
+            <p class="phase mega" data-phase="0 0.2" aria-hidden="true">Stuck?</p>
+            <p class="phase mega" data-phase="0.26 0.56" aria-hidden="true"><span class="hl">Unstuck.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></p>
+            <div class="phase phase--end" data-phase="0.64 1">
+              <h2 class="big">Free<br><em>tutoring.</em></h2>
+              <span class="hand">English · French · Math</span>
+              <div class="actions">
+                <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn--ghost" href="classes.html">See classes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scene__hint" aria-hidden="true">Scroll<i></i></div>
+      </div>
+    </section>
+
+    <!-- How: pinned; the three lines play in sequence -->
+    <section class="how" data-how aria-label="How it works">
+      <div class="how__stage">
+        <div class="wrap">
+          <p class="how__line big"><span class="how__num">01</span>Pick a <em>class.</em></p>
+          <p class="how__line big"><span class="how__num">02</span>Save your spot.</p>
+          <p class="how__line big"><span class="how__num">03</span><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects: pinned 3D chapters -->
+    <section class="subjects" data-subjects aria-label="Subjects">
+      <div class="subjects__stage">
+        <canvas class="subjects__gl" aria-hidden="true"></canvas>
+        <div class="wrap subjects__copy">
+          <div class="sub" data-sub>
+            <p class="small-caps sub__k">Subject 01</p>
+            <h2 class="mega">English.</h2>
+            <span class="hand">Read it. Write it.</span>
+          </div>
+          <div class="sub" data-sub>
+            <p class="small-caps sub__k">Subject 02</p>
+            <h2 class="mega">French.</h2>
+            <span class="hand">Bonjour, ça va ?</span>
+          </div>
+          <div class="sub" data-sub>
+            <p class="small-caps sub__k">Subject 03</p>
+            <h2 class="mega">Math.</h2>
+            <span class="hand">Step by step.</span>
+          </div>
+        </div>
+        <ol class="sub-dots" aria-hidden="true">
+          <li data-sub-dot>English</li><li data-sub-dot>French</li><li data-sub-dot>Math</li>
+        </ol>
+        <div class="sub-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- Verbs -->
+    <section class="marquee" aria-label="What you'll do">
+      <p class="visually-hidden">Read, write, speak, listen.</p>
+      <div class="marquee__row" data-marquee="1" aria-hidden="true">
+        <span>English<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Français<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>French<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Anglais<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Math<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg></span>
+      </div>
+      <div class="marquee__row marquee__row--b" data-marquee="-1" aria-hidden="true">
+        <span>read<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>write<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>speak<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>listen<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg></span>
+      </div>
+    </section>
+
+    <!-- Classes -->
+    <section class="fan" data-fan-pin aria-labelledby="classes-title">
+      <div class="fan__stage">
+        <div class="wrap">
+          <div class="fan__head">
+            <h2 class="big" id="classes-title">Classes.</h2>
+            <a class="btn btn--ghost" href="classes.html">All classes <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="fan__deck" data-fan data-class-cards>
+            <a class="icard" href="classes.html?subject=english">
+              <span class="icard__tag">English</span>
+              <h3>Essay Help</h3>
+              <span class="icard__meta">Plan it, write it,<br>fix it</span>
+              <span class="icard__go" aria-hidden="true">→</span>
+            </a>
+            <a class="icard" href="classes.html?subject=english">
+              <span class="icard__tag">English</span>
+              <h3>General Help</h3>
+              <span class="icard__meta">Whatever<br>you need</span>
+              <span class="icard__go" aria-hidden="true">→</span>
+            </a>
+            <a class="icard" href="classes.html?subject=french">
+              <span class="icard__tag">French</span>
+              <h3>Basic Help</h3>
+              <span class="icard__meta">Beginners<br>welcome</span>
+              <span class="icard__go" aria-hidden="true">→</span>
+            </a>
+            <a class="icard" href="classes.html?subject=math">
+              <span class="icard__tag">Math</span>
+              <h3>Math Help</h3>
+              <span class="icard__meta">Up to grade 10<br>Homework &amp; tests</span>
+              <span class="icard__go" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- End: sign up + contact -->
+    <section class="end" id="contact" aria-labelledby="end-title">
+      <div class="wrap">
+        <div class="end__top">
+          <h2 class="big" id="end-title" data-inview><span class="circled">Ready?<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M160 10 C 80 4, 12 22, 10 60 C 8 98, 90 116, 170 112 C 250 108, 292 84, 290 52 C 288 22, 230 6, 140 14"/></svg></span></h2>
+          <a class="btn btn--light" href="signup.html" data-reveal>Join a class, it's free <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="end__grid">
+          <div data-reveal>
+            <span class="end__label small-caps">Or say hi</span>
+            <a class="end__mail" href="mailto:itzkaoss408@gmail.com">itzkaoss408@gmail.com</a>
+          </div>
+          <div class="form-card" data-reveal style="--i:1">
+            <form id="contact-form" data-success="#contact-success" novalidate>
+              <input type="hidden" name="_subject" value="PMTK website message">
+              <input type="hidden" name="_form" value="contact">
+              <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="c-name">Name</label>
+                  <input id="c-name" name="name" autocomplete="name" required>
+                  <span class="error">Add your name.</span>
+                </div>
+                <div class="field">
+                  <label for="c-email">Email</label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" required>
+                  <span class="error">Add a valid email.</span>
+                </div>
+                <div class="field full">
+                  <label for="c-msg">Message</label>
+                  <textarea id="c-msg" name="message" required></textarea>
+                  <span class="error">Add a message.</span>
+                </div>
+              </div>
+              <div class="form-foot">
+                <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span>Send <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="success" id="contact-success" hidden>
+              <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
+              <h3>Got it.</h3>
+              <p>We'll write back soon.</p>
+              <p data-mail-note hidden>Your email app opened. Press send.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> PMTK · Always free</span>
+      <nav class="foot-links" aria-label="Footer"><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

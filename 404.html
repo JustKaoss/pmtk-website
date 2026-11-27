@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — PMTK</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6F1E7">
+  <script>
+    // GitHub Pages serves this page for any missing address, at any depth.
+    // Point every link back at the site's own folder so they always work.
+    (function () {
+      var m = /github\.io$/.test(location.hostname) ? location.pathname.match(/^\/[^/]+\//) : null;
+      document.write('<base href="' + (m ? m[0] : "/") + '">');
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261126">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="js/config.js?v=20261126" defer></script>
+  <script src="js/main.js?v=20261126" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
+      <nav aria-label="Main">
+        <ul role="list">
+          <li><a href="classes.html">Classes</a></li>
+          <li class="hide-xs"><a href="volunteer.html">Volunteer</a></li>
+          <li class="hide-md"><a href="index.html#contact">Contact</a></li>
+          <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
+          <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap lost">
+    <div class="page-top">
+      <h1 class="mega" data-reveal>Lost?</h1>
+    </div>
+    <p class="page-lede" data-reveal style="--i:1">This page doesn't exist. <b>The classes do.</b></p>
+    <div class="actions" data-reveal style="--i:2">
+      <a class="btn" href="classes.html">See classes <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="index.html">Home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> PMTK · Always free</span>
+      <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

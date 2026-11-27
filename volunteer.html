@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Volunteer — PMTK free tutoring</title>
+  <meta name="description" content="Teach with PMTK. Free tutoring run by student volunteers. Apply in about three minutes.">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Volunteer with PMTK">
+  <meta property="og:description" content="Teach for free, earn signed volunteer hours.">
+  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://justkaoss.github.io/pmtk-website/volunteer.html">
+  <meta property="og:url" content="https://justkaoss.github.io/pmtk-website/volunteer.html">
+  <meta property="og:site_name" content="PMTK">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261126">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/config.js?v=20261126" defer></script>
+  <script src="js/main.js?v=20261126" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
+      <nav aria-label="Main">
+        <ul role="list">
+          <li><a href="classes.html">Classes</a></li>
+          <li class="hide-xs"><a href="volunteer.html" aria-current="page">Volunteer</a></li>
+          <li class="hide-md"><a href="index.html#contact">Contact</a></li>
+          <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
+          <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-top" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+      <div>
+        <h1 class="mega" data-reveal>Teach with us.</h1>
+        <p data-reveal style="--i:1;max-width:46ch;margin-top:12px;color:var(--ink-soft);font-size:1.1rem;line-height:1.5">Tutor for free, 1–2 hours a week. Every hour you teach is logged and signed off, so it counts as volunteer hours.</p>
+      </div>
+      <p class="step-count small-caps" aria-live="polite" data-reveal>1 / 3</p>
+    </div>
+
+    <div class="signup" data-reveal style="--i:1">
+      <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li></ol>
+      <div class="form-card">
+        <form id="volunteer-form" data-steps data-success="#volunteer-success" novalidate>
+          <input type="hidden" name="_subject" value="New volunteer application">
+          <input type="hidden" name="_form" value="volunteer">
+          <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="panel">
+            <h2>About you</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="v-name">Full name</label>
+                <input id="v-name" name="name" autocomplete="name" required>
+                <span class="error">Add your name.</span>
+              </div>
+              <div class="field">
+                <label for="v-email">Email</label>
+                <input id="v-email" name="email" type="email" autocomplete="email" required>
+                <span class="error">Add a valid email.</span>
+              </div>
+              <div class="field">
+                <label for="v-school">School</label>
+                <input id="v-school" name="school" autocomplete="organization" required>
+                <span class="error">Add your school.</span>
+              </div>
+              <div class="field">
+                <label for="v-grade">Grade</label>
+                <select id="v-grade" name="grade" required>
+                  <option value="">Choose</option>
+                  <option>9</option><option>10</option><option>11</option><option>12</option><option>CEGEP / college</option><option>University</option><option>Other</option>
+                </select>
+                <span class="error">Pick one.</span>
+              </div>
+            </div>
+            <div class="panel__nav"><button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button></div>
+          </div>
+
+          <div class="panel" hidden>
+            <h2>What you can teach</h2>
+            <fieldset class="fieldset" data-require-one>
+              <legend>Subjects</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="subjects" value="English"><span>English</span></label>
+                <label class="chip"><input type="checkbox" name="subjects" value="French"><span>French</span></label>
+                <label class="chip"><input type="checkbox" name="subjects" value="Math"><span>Math</span></label>
+              </div>
+              <span class="error">Pick at least one.</span>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend>How</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="format" value="Online" required><span>Online</span></label>
+                <label class="chip"><input type="radio" name="format" value="In person" required><span>In person</span></label>
+                <label class="chip"><input type="radio" name="format" value="Either" required><span>Either</span></label>
+              </div>
+              <span class="error">Pick one.</span>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend>Hours a week</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="hours_per_week" value="1" required><span>1</span></label>
+                <label class="chip"><input type="radio" name="hours_per_week" value="2" required><span>2</span></label>
+                <label class="chip"><input type="radio" name="hours_per_week" value="3–4" required><span>3–4</span></label>
+                <label class="chip"><input type="radio" name="hours_per_week" value="5+" required><span>5+</span></label>
+              </div>
+              <span class="error">Pick one.</span>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend>Days <span class="opt">(optional)</span></legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="days" value="Mon"><span>Mon</span></label>
+                <label class="chip"><input type="checkbox" name="days" value="Tue"><span>Tue</span></label>
+                <label class="chip"><input type="checkbox" name="days" value="Wed"><span>Wed</span></label>
+                <label class="chip"><input type="checkbox" name="days" value="Thu"><span>Thu</span></label>
+                <label class="chip"><input type="checkbox" name="days" value="Fri"><span>Fri</span></label>
+                <label class="chip"><input type="checkbox" name="days" value="Sat"><span>Sat</span></label>
+                <label class="chip"><input type="checkbox" name="days" value="Sun"><span>Sun</span></label>
+              </div>
+            </fieldset>
+            <div class="panel__nav">
+              <button class="btn btn--ghost" type="button" data-back>Back</button>
+              <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div class="panel" hidden>
+            <h2>A bit more</h2>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="v-lang">Languages you speak <span class="opt">(optional)</span></label>
+                <input id="v-lang" name="languages" placeholder="e.g. English, French, Mandarin">
+              </div>
+              <div class="field full">
+                <label for="v-why">Why do you want to tutor with PMTK?</label>
+                <textarea id="v-why" name="why" required></textarea>
+                <span class="error">Tell us a little.</span>
+              </div>
+              <div class="field full">
+                <label class="check"><input type="checkbox" name="commit_12_weeks" value="Yes" required> <span>I can tutor for at least 12 weeks.</span></label>
+                <span class="error">Please confirm.</span>
+              </div>
+              <div class="field full">
+                <label class="check"><input type="checkbox" name="guardian_ok" value="Yes" required> <span>If I'm under 18, a parent or guardian knows I'm applying.</span></label>
+                <span class="error">Please confirm.</span>
+              </div>
+            </div>
+            <div class="panel__nav">
+              <button class="btn btn--ghost" type="button" data-back>Back</button>
+              <button class="btn" type="button" data-next>Review <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div class="panel" hidden>
+            <h2>Look right?</h2>
+            <dl class="review"></dl>
+            <div class="panel__nav">
+              <button class="btn btn--ghost" type="button" data-back>Back</button>
+              <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span>Apply <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="success" id="volunteer-success" hidden>
+          <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
+          <h2>Application sent.</h2>
+          <p>We'll email you to set up a short interview.</p>
+          <p data-mail-note hidden>Your email app opened. Press send.</p>
+          <a class="btn btn--ghost" href="classes.html">Join a class</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> PMTK · Always free</span>
+      <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
