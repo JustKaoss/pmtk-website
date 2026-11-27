@@ -56,8 +56,64 @@ function route(user) {
   fill(user);
   if (!user.emailVerified) { show("verify"); return; }
   remember(user);
+  if ($("form[data-check-volunteer]") && !reapply) { checkApplied(user); return; }
   show("in");
 }
+
+/* ---------- volunteer page: already applied? ----------
+   Asks the sheet (same private "mine" call as My account) whether this account has applied to volunteer.
+   If so, shows where their application stands instead of a blank form. Any problem: just show the form. */
+let reapply = false;
+const appliedKey = (user) => "pmtk-vol:" + String(user.email || "").toLowerCase();
+
+function showApplied(v) {
+  if (!v || v.none) { show("in"); return; }
+  const set = (sel, text) => $$(sel).forEach((el) => (el.textContent = text));
+  if (v.approved && v.classes) {
+    set("[data-applied-step]", "Approved volunteer");
+    set("[data-applied-title]", "You're already a PMTK tutor.");
+    set("[data-applied-why]", `Your ${v.classes === 1 ? "class" : "classes"}, students, lesson plan and Google Meet link are in your account.`);
+  } else if (v.approved) {
+    set("[data-applied-step]", "Approved volunteer");
+    set("[data-applied-title]", "You're an approved volunteer.");
+    set("[data-applied-why]", "Thanks for joining PMTK. No class is assigned to you yet. We'll email you when there is one, and it will show up in your account.");
+  } else {
+    set("[data-applied-step]", "Your application");
+    set("[data-applied-title]", "We got your application.");
+    set("[data-applied-why]", "We're reviewing it and will email you. Once you're approved and given a class, it shows up in your account.");
+  }
+  show("applied");
+}
+
+async function checkApplied(user) {
+  let cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(appliedKey(user)) || "null"); } catch {}
+  if (cached) showApplied(cached); else show("loading");
+  try {
+    if (!CFG.sheets) throw new Error("no endpoint");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    // text/plain keeps this a "simple" request; the token travels in the body, never the URL.
+    const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "mine", idToken: await user.getIdToken() }), signal: ctrl.signal });
+    clearTimeout(timer);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "failed");
+    const t = data.tutor;
+    const v = t ? { approved: !!t.approved, classes: (t.classes || []).length } : { none: true };
+    try { sessionStorage.setItem(appliedKey(user), JSON.stringify(v)); } catch {}
+    if (reapply || auth.currentUser !== user) return;
+    showApplied(v);
+  } catch (err) {
+    console.warn("PMTK: couldn't check for an earlier application", err);
+    if (!reapply && auth.currentUser === user && state === "loading") show("in");
+  }
+}
+
+$$("[data-gate-reapply]").forEach((b) => b.addEventListener("click", () => {
+  reapply = true;
+  show("in");
+  $("form[data-account-form] input:not([type=hidden])")?.focus();
+}));
 
 // If sign-in can't load (no connection, blocked), say so instead of spinning forever.
 const slow = setTimeout(() => { if (!state) show("error"); }, 10000);
