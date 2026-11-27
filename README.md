@@ -19,9 +19,9 @@ Open the **PMTK sign-ups** sheet → **Classes** tab. **One row per class time.*
 | **Spots** | How many students fit. When it's full, the site says "Full · join the waitlist" and new sign-ups get the **Waitlist** status. |
 | **Note** | Optional short line under the time, e.g. "No class Dec 21 – Jan 1". |
 | **Tutor email** | The volunteer(s) teaching this time (their account email; comma between two). They see the class when they sign in. |
-| **Meet link** | The class's Google Meet link, the same every week. Never shown on the public website (see "Google Meet" below). |
+| **Meet link** | Filled in automatically: the class's Google Meet link, the same every week. Never shown on the public website (see "Google Meet" below). |
 | **Lesson plan** | What to teach. Only the tutor(s) see it. |
-| ID / Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
+| ID / Meet event ID / Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
 
 Add a time: fill in a new row and tick it. It appears on the site within about 2 minutes (visitors' browsers keep the list for 2 minutes). A row needs a Subject, First class and Start time to show. Times whose last class has passed hide themselves.
 
@@ -52,11 +52,17 @@ Use the **Status** dropdown to track people: New → Contacted → Scheduled →
 ## Google Meet
 Classes run live on Google Meet (free group calls up to 60 minutes).
 
-**Making the link:** the tutor (best, so they're the host and can let students in) or you creates a **weekly repeating event in Google Calendar** for the class time and adds Google Meet video conferencing. That gives one link (like `https://meet.google.com/abc-defg-hij`) that stays the same every week. Paste it (or just the code `abc-defg-hij`) into **Meet link** on the class time's row in the Classes tab.
+**The meeting is made for you.** Once a class time is ticked **Show on website**, the script creates a repeating event in your Google Calendar with a Google Meet (within the hour, or right away when you edit the Classes tab) and writes the link (like `https://meet.google.com/abc-defg-hij`) into **Meet link**. It's the same link every week. The event's ID goes in **Meet event ID**.
+
+- **Who's invited:** the tutor(s) in **Tutor email** and every family whose sign-up you've **Approved** for that time (not waitlisted, not Spam). Approve a family later and they're added; mark one Spam and they're removed. Guests can't see each other's emails or invite anyone. Google sends no invite emails; the script's own email does that (below).
+- **Changes follow the sheet:** change the day, time or last class and the event moves, with the same link. Delete the event in Google Calendar and a new one (new link) is made on the next run.
+- **Your own link instead?** Paste it (or just the code `abc-defg-hij`) into **Meet link** before ticking Show on website, and leave Meet event ID empty. The script then leaves that time alone and invites no one, so families "Ask to join" and you let them in.
+- **A brand new meeting:** clear both Meet link and Meet event ID.
+- Needs the **Google Calendar API** service in the Apps Script editor (Services, already added). Run `syncMeetingsNow` from the editor to make or update all meetings right away.
 
 - **Families** only get it after you tick **Approve** on their sign-up (and they're not on the waitlist): it shows in their **My classes**, and the script emails it automatically about 2 days before their next class (checked every hour). The **Meet email** column on Class sign-ups shows when it went out; clear it to send again.
 - **Tutors** always see it for the classes they teach, with a **Join on Google Meet** button.
-- Families join signed in to a Google account (a parent's is fine) and "Ask to join"; the host lets them in. Only meet.google.com links are passed on, and the public website never shows them.
+- Invited families and tutors go **straight in** when they open the link signed in to the Google account for their invited email. Anyone signed in to a different Google account clicks "Ask to join", and you (the meeting's owner) let them in; with free Gmail accounts the tutor can't admit people. Only meet.google.com links are passed on, and the public website never shows them.
 - Free Google accounts end group calls (3+ people) at 60 minutes, so keep classes to an hour or less.
 
 ## Volunteers and tutors
