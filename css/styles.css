@@ -630,3 +630,34 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 .field input[readonly] { background: var(--paper-2); color: var(--ink-soft); cursor: default; }
 .field input[readonly]:focus-visible { border-color: var(--paper-3); box-shadow: none; }
 [data-signup-body][hidden] { display: none !important; }
+
+/* =========================================================================
+   ZOOM + TUTORS — Zoom notes, Zoom details box, "Classes you teach"
+   ========================================================================= */
+.zoom-note { padding: 14px 16px; border-radius: 12px; background: #DCE8FA; color: var(--ink); font-size: .96rem; line-height: 1.5; }
+.zoom-soon { margin-top: 10px; color: var(--ink-soft); font-size: .9rem; max-width: 46ch; }
+.zoom-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #DCE8FA; }
+.zoom-box__label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2D5BD7; }
+.zoom-box__facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; color: var(--ink-soft); }
+.zoom-box__facts b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+.zoom-box .btn { margin-left: auto; }
+@media (max-width: 480px) { .zoom-box .btn { margin-left: 0; width: 100%; justify-content: center; } }
+
+.teach { margin-bottom: clamp(40px, 5vw, 64px); }
+.teach[hidden], [data-parent-section][hidden] { display: none; }
+.teach__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.teach__card { padding: clamp(18px, 2.4vw, 26px); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow-paper); animation: rowIn .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.teach__head { display: flex; align-items: baseline; gap: 12px; }
+.teach__head h3 { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); letter-spacing: -.03em; line-height: 1; }
+.teach__id { font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+.teach__when { margin-top: 8px; color: var(--ink-soft); }
+.teach__when b { display: block; color: var(--ink); font-weight: 600; }
+.teach__label { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--marker-deep); margin-bottom: 6px; }
+.teach__plan, .teach__kids { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--paper-3); }
+.teach__plan p { white-space: pre-wrap; line-height: 1.5; overflow-wrap: anywhere; }
+.teach__kids .class-empty { padding: 4px 0; }
+.teach__students { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.teach__students li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--paper); }
+.teach__meta { font-size: .88rem; color: var(--ink-soft); }
+.teach__help { font-size: .94rem; overflow-wrap: anywhere; }
+.mine__row > .zoom-box, .mine__row > .zoom-soon { grid-column: 1 / -1; margin-top: 0; }

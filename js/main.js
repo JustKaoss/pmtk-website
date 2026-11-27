@@ -120,8 +120,8 @@
   async function send(form) {
     if (form.elements._gotcha?.value) return;
     const fields = collect(form);
-    // Class sign-ups need a signed-in account (signup-gate.js); the script checks the token and reads the reply.
-    if (form.id === "signup-form" && CFG.sheets) {
+    // Class sign-ups and volunteer applications need a signed-in account (signup-gate.js); the script checks the token.
+    if (form.hasAttribute("data-account-form") && CFG.sheets) {
       const token = await window.PMTK_AUTH?.token();
       if (!token) throw Object.assign(new Error("signed out"), { code: "signed out" });
       const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "signup", idToken: token, fields }) });

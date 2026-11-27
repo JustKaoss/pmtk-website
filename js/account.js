@@ -266,6 +266,7 @@ async function loadMine(user) {
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "failed");
     renderMine(box, data.signups || []);
+    renderTeach(data.tutor || null, (data.signups || []).length);
   } catch (err) {
     console.warn("PMTK: couldn't load classes", err);
     const p = el("p", "class-empty", "Couldn't load your classes right now. ");
@@ -302,12 +303,86 @@ function renderMine(box, rows) {
     const when = el("div", "when");
     when.append(el("b", null, live ? live.head : (r.classTime && !/^No time picked/.test(r.classTime) ? r.classTime : "Time to be announced")));
     if (live) when.append(el("span", "mine__date", live.dates));
-    when.append(el("span", "mine__date", "Online"));
+    when.append(el("span", "mine__date", "Live on Zoom"));
     if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`));
     li.append(main, when, el("span", `pill pill--${tone}`, label));
+    // Zoom goes full width under the row: the details once we've confirmed the sign-up, otherwise when to expect them.
+    if (r.zoom) li.append(zoomBox(r.zoom));
+    else if (["New", "Contacted", "Scheduled", "Active"].includes(r.status) && r.slot) li.append(el("p", "zoom-soon", "Zoom meeting ID and passcode: we'll email them before your first class, and they'll show here."));
     list.append(li);
   });
   box.replaceChildren(list);
+}
+
+/* ---------- Zoom details (families once approved, tutors always) ---------- */
+function zoomBox(z) {
+  const box = el("div", "zoom-box");
+  box.append(el("span", "zoom-box__label", "Zoom"));
+  const facts = el("div", "zoom-box__facts");
+  if (z.id) { const p = el("span"); p.append(document.createTextNode("Meeting ID "), el("b", null, z.id)); facts.append(p); }
+  if (z.passcode) { const p = el("span"); p.append(document.createTextNode("Passcode "), el("b", null, z.passcode)); facts.append(p); }
+  box.append(facts);
+  if (z.link && /^https:\/\/([a-z0-9-]+\.)*zoom\.(us|com)\//i.test(z.link)) {
+    const a = el("a", "btn btn--sm", "Join on Zoom");
+    a.href = z.link; a.target = "_blank"; a.rel = "noopener";
+    box.append(a);
+  }
+  return box;
+}
+
+/* ---------- volunteers: classes you teach ---------- */
+function renderTeach(t, parentCount) {
+  const sec = $("[data-teach]"), list = $("[data-teach-list]"), parent = $("[data-parent-section]");
+  sec.hidden = !t;
+  // A volunteer with no children signed up doesn't need an empty "Your classes" list.
+  if (parent) parent.hidden = !!t && !parentCount;
+  if (!t) return;
+  if (!t.classes.length) {
+    list.replaceChildren(el("p", "class-empty", t.approved
+      ? "You're an approved PMTK volunteer. No class is assigned to you yet. We'll email you when there is one, and it'll show up here."
+      : "Thanks for applying to teach. We're reviewing your application and will email you. Once you're approved and given a class, it shows up here."));
+    return;
+  }
+  const S = window.PMTK_SCHEDULE;
+  const ul = el("ul", "teach__list");
+  ul.setAttribute("role", "list");
+  t.classes.forEach((c, i) => {
+    const li = el("li", "teach__card");
+    li.style.setProperty("--i", i);
+    const head = el("div", "teach__head");
+    head.append(el("h3", null, c.slot.subject), el("span", "teach__id", c.slot.id));
+    li.append(head);
+    const d = S ? S.describe(c.slot) : null;
+    const when = el("p", "teach__when");
+    when.append(el("b", null, d ? d.head : "No upcoming dates"));
+    if (d) when.append(el("span", null, d.dates));
+    li.append(when);
+    li.append(c.zoom ? zoomBox(c.zoom) : el("p", "zoom-soon", "Zoom details coming soon. We'll add them before the first class."));
+    if (c.plan) {
+      const plan = el("div", "teach__plan");
+      plan.append(el("span", "teach__label", "Lesson plan"), el("p", null, c.plan));
+      li.append(plan);
+    }
+    const kids = el("div", "teach__kids");
+    kids.append(el("span", "teach__label", `Students (${c.students.length})`));
+    if (!c.students.length) kids.append(el("p", "class-empty", "No students yet."));
+    else {
+      const sl = el("ul", "teach__students");
+      sl.setAttribute("role", "list");
+      c.students.forEach((s) => {
+        const row = el("li");
+        row.append(el("b", null, s.name || "Student"));
+        const meta = [s.grade ? `grade ${s.grade}` : "", s.level].filter(Boolean).join(" · ");
+        if (meta) row.append(el("span", "teach__meta", meta));
+        if (s.help) row.append(el("span", "teach__help", `Needs help with: ${s.help}`));
+        sl.append(row);
+      });
+      kids.append(sl);
+    }
+    li.append(kids);
+    ul.append(li);
+  });
+  list.replaceChildren(ul);
 }
 
 /* ---------- route on sign-in state ---------- */

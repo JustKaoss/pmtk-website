@@ -22,12 +22,15 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261128b">
+  <link rel="stylesheet" href="css/styles.css?v=20261128c">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261126" defer></script>
-  <script src="js/main.js?v=20261128b" defer></script>
+  <script src="js/main.js?v=20261128c" defer></script>
+  <script src="js/signup-gate.js?v=20261128b" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,15 +53,45 @@
     <div class="page-top" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
       <div>
         <h1 class="mega" data-reveal>Teach with us.</h1>
-        <p data-reveal style="--i:1;max-width:46ch;margin-top:12px;color:var(--ink-soft);font-size:1.1rem;line-height:1.5">Tutor for free, online, 1–2 hours a week. Every hour you teach is logged and signed off, so it counts as volunteer hours.</p>
+        <p data-reveal style="--i:1;max-width:46ch;margin-top:12px;color:var(--ink-soft);font-size:1.1rem;line-height:1.5">Tutor for free, live on Zoom, 1–2 hours a week. Every hour you teach is logged and signed off, so it counts as volunteer hours. Once you're approved, sign in to see your classes, students and lesson plan.</p>
       </div>
-      <p class="step-count small-caps" aria-live="polite" data-reveal>1 / 3</p>
+      <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 3</p>
     </div>
 
-    <div class="signup" data-reveal style="--i:1">
+    <!-- A free account comes first (js/signup-gate.js), so approved volunteers can see their classes. -->
+    <div class="form-card gate" data-gate data-reveal style="--i:1">
+      <p class="class-empty class-loading" data-gate-state="loading">Checking your account…</p>
+      <div class="gate__in" data-gate-state="out" hidden>
+        <span class="gate__step small-caps">Before you start</span>
+        <h2>First, a free account.</h2>
+        <p class="gate__why">It takes a few seconds. Once you're approved, your account is where you see the classes you teach, your students, the lesson plan and the Zoom details.</p>
+        <button class="btn btn--ghost btn--google" type="button" data-gate-google>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <p class="acct__or"><span>or</span></p>
+        <a class="btn btn--block" href="account.html?mode=up" data-gate-to>Use my email <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="gate__small">Already have an account? <a class="text-link" href="account.html" data-gate-to>Sign in</a></p>
+        <p class="form-status" role="status" aria-live="polite" data-gate-status></p>
+      </div>
+      <div class="gate__in" data-gate-state="verify" hidden>
+        <h2>Check your email.</h2>
+        <p class="gate__why">We sent a link to <b data-gate-email-addr></b>. Click it, then come back to this page. Check spam if it's not there.</p>
+        <button class="btn btn--block" type="button" data-gate-recheck><span class="spinner" aria-hidden="true"></span>I clicked the link</button>
+        <p class="form-status" role="status" aria-live="polite" data-gate-verify-status></p>
+        <p class="gate__small">Wrong email? <button class="link-btn" type="button" data-gate-signout>Sign out</button></p>
+      </div>
+      <div class="gate__in" data-gate-state="error" hidden>
+        <h2>Can't reach sign-in.</h2>
+        <p class="gate__why">Check your internet connection, then refresh this page. Still stuck? <a class="text-link" href="index.html#contact">Send us a message</a>.</p>
+      </div>
+    </div>
+
+    <div class="signup" data-reveal style="--i:1" data-signup-body hidden>
+      <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
       <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li></ol>
       <div class="form-card">
-        <form id="volunteer-form" data-steps data-success="#volunteer-success" novalidate>
+        <form id="volunteer-form" data-steps data-success="#volunteer-success" data-account-form data-email-field="email" data-name-field="name" novalidate>
           <input type="hidden" name="_subject" value="New volunteer application">
           <input type="hidden" name="_form" value="volunteer">
           <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
@@ -73,7 +106,7 @@
               </div>
               <div class="field">
                 <label for="v-email">Email</label>
-                <input id="v-email" name="email" type="email" autocomplete="email" required>
+                <input id="v-email" name="email" type="email" autocomplete="email" readonly required>
                 <span class="error">Add a valid email.</span>
               </div>
               <div class="field">
@@ -175,6 +208,7 @@
           <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
           <h2>Application sent.</h2>
           <p>We'll email you to set up a short interview.</p>
+          <p>Once you're approved and given a class, it shows up in <a class="text-link" href="account.html">your account</a>: the schedule, your students, the lesson plan and the Zoom details.</p>
           <p data-mail-note hidden>Your email app opened. Press send.</p>
           <a class="btn btn--ghost" href="classes.html">Join a class</a>
         </div>

@@ -25,13 +25,13 @@
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261128b">
+  <link rel="stylesheet" href="css/styles.css?v=20261128c">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261126" defer></script>
   <script src="js/classes.js?v=20261128" defer></script>
-  <script src="js/main.js?v=20261128b" defer></script>
-  <script src="js/signup-gate.js?v=20261128" type="module"></script>
+  <script src="js/main.js?v=20261128c" defer></script>
+  <script src="js/signup-gate.js?v=20261128b" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
       <h1 class="mega" data-reveal>Join a class.</h1>
       <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 4</p>
     </div>
-    <p class="page-lede" data-reveal style="--i:1"><b>Free, small groups, online.</b> Make a free account, then pick a subject and a time. About two minutes. A parent or guardian can fill this in, or a student with their permission.</p>
+    <p class="page-lede" data-reveal style="--i:1"><b>Free, small groups, live on Zoom.</b> Make a free account, then pick a subject and a time. About two minutes. A parent or guardian can fill this in, or a student with their permission.</p>
 
     <!-- A free account comes first (js/signup-gate.js), so families can follow their classes in My classes. -->
     <div class="form-card gate" data-gate data-reveal style="--i:1">
@@ -90,7 +90,7 @@
       <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
       <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li><li></li></ol>
       <div class="form-card">
-        <form id="signup-form" data-steps data-success="#signup-success" novalidate>
+        <form id="signup-form" data-steps data-success="#signup-success" data-account-form data-email-field="contact_email" data-name-field="contact_name" novalidate>
           <input type="hidden" name="_subject" value="Class sign-up">
           <input type="hidden" name="_form" value="class">
           <input type="hidden" name="time_zone" value="">
@@ -115,7 +115,7 @@
           <!-- 2 · time -->
           <div class="panel" hidden>
             <h2>Pick a time</h2>
-            <p class="tz-note">Times are in your time zone: <b data-tz-name>your local time</b>. All classes are online.</p>
+            <p class="tz-note">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
             <fieldset class="fieldset">
               <legend class="visually-hidden">Class time for <span data-chosen-subject>this subject</span></legend>
               <div class="picks picks--times" data-time-picker>
@@ -123,6 +123,7 @@
               </div>
               <span class="error">Pick a time, or "None of these times work".</span>
             </fieldset>
+            <p class="zoom-note"><b>Classes are live on Zoom.</b> We email you the Zoom meeting ID and passcode before your first class, and you'll find them in My classes too.</p>
             <div class="panel__nav">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
               <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
@@ -213,6 +214,7 @@
             <p class="waitlist-note" data-if-waitlist hidden>This time is full right now, so you'll go on the <b>waitlist</b>. We'll email you as soon as a spot opens.</p>
             <p class="waitlist-note" data-if-none hidden>No time picked yet. We'll save your sign-up and email you when a time opens.</p>
             <dl class="review"></dl>
+            <p class="zoom-note"><b>Classes are live on Zoom.</b> We email you the Zoom meeting ID and passcode before your first class, and you'll find them in My classes too.</p>
             <div class="panel__nav">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
               <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span data-if-open>Save my spot</span><span data-if-waitlist hidden>Join the waitlist</span><span data-if-none hidden>Send sign-up</span> <span class="arrow" aria-hidden="true">→</span></button>
@@ -224,7 +226,8 @@
         <div class="success" id="signup-success" hidden>
           <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
           <h2><span data-if-open>You're in.</span><span data-if-waitlist hidden>You're on the waitlist.</span><span data-if-none hidden>Got it.</span></h2>
-          <p data-if-open>We saved a spot in <b data-chosen-class>your class</b>. First class: <b data-chosen-first></b>. We'll email you the class link before then.</p>
+          <p data-if-open>We saved a spot in <b data-chosen-class>your class</b>. First class: <b data-chosen-first></b>.</p>
+          <p data-if-open>Classes are on Zoom. We'll check your sign-up, then email you the Zoom meeting ID and passcode before the first class.</p>
           <p data-if-waitlist hidden><b data-chosen-class>That time</b> is full, so we'll email you the moment a spot opens.</p>
           <p data-if-none hidden>We'll email you as soon as a <b data-chosen-subject>class</b> class time opens.</p>
           <button class="btn" type="button" data-add-calendar hidden>Add to calendar</button>

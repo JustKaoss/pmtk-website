@@ -1,6 +1,6 @@
 /* =========================================================================
-   PMTK sign-up gate — a free account comes first, so families can follow
-   their classes in "My classes". Google is one tap; email goes through
+   PMTK account gate — a free account comes first (class sign-up and volunteer
+   application), so the account can show their classes. Google is one tap; email goes through
    account.html and comes straight back here once the email is verified.
    The Apps Script checks the sign-in token again before saving anything.
    ========================================================================= */
@@ -41,12 +41,14 @@ function remember(user) {
   dispatchEvent(new CustomEvent("pmtk:account"));
 }
 
+// The form says which of its fields hold the email and the name (data-email-field / data-name-field).
 function fill(user) {
   $$("[data-gate-email-addr]").forEach((el) => (el.textContent = user.email || ""));
-  const f = $("#signup-form");
+  const f = $("form[data-account-form]");
   if (!f) return;
-  f.elements.contact_email.value = user.email || "";
-  if (!f.elements.contact_name.value && user.displayName) f.elements.contact_name.value = user.displayName;
+  const email = f.elements[f.dataset.emailField], name = f.elements[f.dataset.nameField];
+  if (email) email.value = user.email || "";
+  if (name && !name.value && user.displayName) name.value = user.displayName;
 }
 
 function route(user) {

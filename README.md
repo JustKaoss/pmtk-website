@@ -18,6 +18,9 @@ Open the **PMTK sign-ups** sheet → **Classes** tab. **One row per class time.*
 | **Start time** / **End time** | e.g. 4:30 PM. In the sheet's time zone (File → Settings). Visitors see the time converted to their own time zone, so families in China see their local time. |
 | **Spots** | How many students fit. When it's full, the site says "Full · join the waitlist" and new sign-ups get the **Waitlist** status. |
 | **Note** | Optional short line under the time, e.g. "No class Dec 21 – Jan 1". |
+| **Tutor email** | The volunteer(s) teaching this time (their account email; comma between two). They see the class when they sign in. |
+| **Zoom link** / **Meeting ID** / **Passcode** | The class's Zoom meeting. Never shown on the public website (see "Zoom" below). |
+| **Lesson plan** | What to teach. Only the tutor(s) see it. |
 | ID / Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
 
 Add a time: fill in a new row and tick it. It appears on the site within about 2 minutes (visitors' browsers keep the list for 2 minutes). A row needs a Subject, First class and Start time to show. Times whose last class has passed hide themselves.
@@ -45,6 +48,17 @@ Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **V
 **Replying to people:** the notification email you get for each sign-up has its Reply-To set to the family's email, so just press Reply.
 
 Use the **Status** dropdown to track people: New → Contacted → Scheduled → Active → Done, plus **Waitlist** and **Spam** (each has its own colour). Use **Notes** for anything your team wants to remember; the website never shows it to anyone.
+
+## Zoom
+Classes run live on Zoom. Fill in **Zoom link**, **Meeting ID** and **Passcode** on the class time's row in the Classes tab.
+- **Families** only get them after you tick **Approve** on their sign-up (and they're not on the waitlist): they appear in their **My classes**, and the script emails them automatically about 2 days before their next class (checked every hour). The **Zoom email** column on Class sign-ups shows when it went out; clear it to send again.
+- **Tutors** always see them for the classes they teach.
+- The public website never shows them, and only zoom.us / zoom.com links are passed on.
+
+## Volunteers and tutors
+Volunteers make a free account before applying (same as families), so their account is matched to them. Tick **Approve** on their Volunteers row to send their thank-you email and mark them approved.
+
+To give a volunteer a class, put their account email in **Tutor email** on that class time's row. When they sign in, their account shows **Classes you teach**: the schedule in their time zone, the Zoom details, the **Lesson plan**, and each approved student's name, grade, confidence and what they need help with. Tutors never see parents' emails or phone numbers. An approved volunteer with no class yet sees "No class is assigned to you yet"; one you haven't approved sees "We're reviewing your application".
 
 ## Parent accounts
 Parents can sign in with **Google** or **email + password** on `account.html` (header: "Sign in" / "My classes").
