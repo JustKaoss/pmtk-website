@@ -31,7 +31,12 @@ A sign-up takes a spot while its Status is New, Contacted, Scheduled or Active. 
 ## Sign-ups
 Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **Volunteers**, **Messages**. You also get an email for each one.
 
-**Welcome emails:** everyone who signs up instantly gets a short email from your Gmail ("You're in: Math with PMTK", with the class time, the first class date in your time zone and in theirs, and what they need help with; a waitlist version if the time is full; volunteers and contact messages get a thank-you). Replies come to you. To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`; to turn them off, set `WELCOME_EMAILS = false`. Then deploy a new version. Gmail lets a free account send about 100 of these a day.
+**Check first, then email (spam protection):** nothing is emailed to a family, volunteer or messager automatically. You get a "to review" email for each new entry. Open the sheet and look at the row:
+- Real? Tick **Approve**. Their welcome email goes out right away from your Gmail ("You're in: Math with PMTK" with the class time, first class date in your time zone and theirs, and what they need help with; a waitlist or "no time picked yet" version; a thank-you for volunteers and messages). The **Welcome email** column then says "Sent Nov 27, 3:40 PM", and a New sign-up becomes Contacted. Ticking it again never sends twice; to resend, clear the Welcome email cell and tick Approve again.
+- Spam or a troll? Set **Status** to **Spam**. Nothing is ever sent to them, they don't take a class spot, and they don't show anywhere (My classes, the Calendar). You can also just delete the row.
+- If Approve can't send (no valid email, Gmail's daily limit of about 100), the Welcome email column says why.
+- To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`. To never send welcome emails, set `WELCOME_EMAILS = false`.
+- Ticking Approve works because `setupSheet` installs an "on edit" trigger (`onApproveEdit`). If ticking stops sending, run `setupSheet` again.
 
 **Spam and duplicates:** the script only saves the fields each form really has (junk can't add columns to your sheet), ignores a repeat from the same email for the same thing within 10 minutes (double taps, refreshes; siblings in the same class still both save), and keeps saving entries even after Gmail's daily email limit is reached.
 
@@ -39,7 +44,7 @@ Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **V
 
 **Replying to people:** the notification email you get for each sign-up has its Reply-To set to the family's email, so just press Reply.
 
-Use the **Status** dropdown to track people: New → Contacted → Scheduled → Active → Done, plus **Waitlist** (each has its own colour). Use **Notes** for anything your team wants to remember; the website never shows it to anyone.
+Use the **Status** dropdown to track people: New → Contacted → Scheduled → Active → Done, plus **Waitlist** and **Spam** (each has its own colour). Use **Notes** for anything your team wants to remember; the website never shows it to anyone.
 
 ## Parent accounts
 Parents can sign in with **Google** or **email + password** on `account.html` (header: "Sign in" / "My classes").
