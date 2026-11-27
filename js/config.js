@@ -24,7 +24,7 @@ window.PMTK_CONFIG = {
   certificate: {
     orgLine: "Free online tutoring",                        // next to "Nonprofit Organization" under PMTK
     address: "Online classes · Canada · United States · China",
-    phone: "",                                               // e.g. "(555) 123-4567"
+    phone: "(438) 779-5102",
     website: "justkaoss.github.io/pmtk-website",
     signer: "",                                              // supervisor's full name; "" prints "PMTK Volunteer Program"
     signerTitle: ""                                          // e.g. "Founder" or "Volunteer Coordinator"
