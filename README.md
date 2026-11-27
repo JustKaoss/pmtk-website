@@ -19,7 +19,7 @@ Open the **PMTK sign-ups** sheet → **Classes** tab. **One row per class time.*
 | **Spots** | How many students fit. When it's full, the site says "Full · join the waitlist" and new sign-ups get the **Waitlist** status. |
 | **Note** | Optional short line under the time, e.g. "No class Dec 21 – Jan 1". |
 | **Tutor email** | The volunteer(s) teaching this time (their account email; comma between two). They see the class when they sign in. |
-| **Zoom link** / **Meeting ID** / **Passcode** | The class's Zoom meeting. Never shown on the public website (see "Zoom" below). |
+| **Meet link** | The class's Google Meet link, the same every week. Never shown on the public website (see "Google Meet" below). |
 | **Lesson plan** | What to teach. Only the tutor(s) see it. |
 | ID / Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
 
@@ -49,16 +49,20 @@ Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **V
 
 Use the **Status** dropdown to track people: New → Contacted → Scheduled → Active → Done, plus **Waitlist** and **Spam** (each has its own colour). Use **Notes** for anything your team wants to remember; the website never shows it to anyone.
 
-## Zoom
-Classes run live on Zoom. Fill in **Zoom link**, **Meeting ID** and **Passcode** on the class time's row in the Classes tab.
-- **Families** only get them after you tick **Approve** on their sign-up (and they're not on the waitlist): they appear in their **My classes**, and the script emails them automatically about 2 days before their next class (checked every hour). The **Zoom email** column on Class sign-ups shows when it went out; clear it to send again.
-- **Tutors** always see them for the classes they teach.
-- The public website never shows them, and only zoom.us / zoom.com links are passed on.
+## Google Meet
+Classes run live on Google Meet (free group calls up to 60 minutes).
+
+**Making the link:** the tutor (best, so they're the host and can let students in) or you creates a **weekly repeating event in Google Calendar** for the class time and adds Google Meet video conferencing. That gives one link (like `https://meet.google.com/abc-defg-hij`) that stays the same every week. Paste it (or just the code `abc-defg-hij`) into **Meet link** on the class time's row in the Classes tab.
+
+- **Families** only get it after you tick **Approve** on their sign-up (and they're not on the waitlist): it shows in their **My classes**, and the script emails it automatically about 2 days before their next class (checked every hour). The **Meet email** column on Class sign-ups shows when it went out; clear it to send again.
+- **Tutors** always see it for the classes they teach, with a **Join on Google Meet** button.
+- Families join signed in to a Google account (a parent's is fine) and "Ask to join"; the host lets them in. Only meet.google.com links are passed on, and the public website never shows them.
+- Free Google accounts end group calls (3+ people) at 60 minutes, so keep classes to an hour or less.
 
 ## Volunteers and tutors
 Volunteers make a free account before applying (same as families), so their account is matched to them. Tick **Approve** on their Volunteers row to send their thank-you email and mark them approved.
 
-To give a volunteer a class, put their account email in **Tutor email** on that class time's row. When they sign in, their account shows **Classes you teach**: the schedule in their time zone, the Zoom details, the **Lesson plan**, and each approved student's name, grade, confidence and what they need help with. Tutors never see parents' emails or phone numbers. An approved volunteer with no class yet sees "No class is assigned to you yet"; one you haven't approved sees "We're reviewing your application".
+To give a volunteer a class, put their account email in **Tutor email** on that class time's row. When they sign in, their account shows **Classes you teach**: the schedule in their time zone, the Google Meet link, the **Lesson plan**, and each approved student's name, grade, confidence and what they need help with. Tutors never see parents' emails or phone numbers. An approved volunteer with no class yet sees "No class is assigned to you yet"; one you haven't approved sees "We're reviewing your application".
 
 ## Volunteer hours and certificates
 After each class a volunteer teaches (anyone in that class time's **Tutor email**), the script adds a row to the **Volunteer hours** tab within the hour: date, volunteer name and email, subject, class, time and hours (from the class's start and end time).

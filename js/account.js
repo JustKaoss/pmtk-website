@@ -303,28 +303,27 @@ function renderMine(box, rows) {
     const when = el("div", "when");
     when.append(el("b", null, live ? live.head : (r.classTime && !/^No time picked/.test(r.classTime) ? r.classTime : "Time to be announced")));
     if (live) when.append(el("span", "mine__date", live.dates));
-    when.append(el("span", "mine__date", "Live on Zoom"));
+    when.append(el("span", "mine__date", "Live on Google Meet"));
     if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`));
     li.append(main, when, el("span", `pill pill--${tone}`, label));
-    // Zoom goes full width under the row: the details once we've confirmed the sign-up, otherwise when to expect them.
-    if (r.zoom) li.append(zoomBox(r.zoom));
-    else if (["New", "Contacted", "Scheduled", "Active"].includes(r.status) && r.slot) li.append(el("p", "zoom-soon", "Zoom meeting ID and passcode: we'll email them before your first class, and they'll show here."));
+    // The Meet link goes full width under the row once we've confirmed the sign-up; otherwise, when to expect it.
+    if (r.meet) li.append(meetBox(r.meet));
+    else if (["New", "Contacted", "Scheduled", "Active"].includes(r.status) && r.slot) li.append(el("p", "meet-soon", "Google Meet link: we'll email it before your first class, and it'll show here."));
     list.append(li);
   });
   box.replaceChildren(list);
 }
 
-/* ---------- Zoom details (families once approved, tutors always) ---------- */
-function zoomBox(z) {
-  const box = el("div", "zoom-box");
-  box.append(el("span", "zoom-box__label", "Zoom"));
-  const facts = el("div", "zoom-box__facts");
-  if (z.id) { const p = el("span"); p.append(document.createTextNode("Meeting ID "), el("b", null, z.id)); facts.append(p); }
-  if (z.passcode) { const p = el("span"); p.append(document.createTextNode("Passcode "), el("b", null, z.passcode)); facts.append(p); }
+/* ---------- Google Meet link (families once approved, tutors always) ---------- */
+function meetBox(m) {
+  const box = el("div", "meet-box");
+  box.append(el("span", "meet-box__label", "Google Meet"));
+  const facts = el("div", "meet-box__facts");
+  if (m.code) { const p = el("span"); p.append(document.createTextNode("Meeting code "), el("b", null, m.code)); facts.append(p); }
   box.append(facts);
-  if (z.link && /^https:\/\/([a-z0-9-]+\.)*zoom\.(us|com)\//i.test(z.link)) {
-    const a = el("a", "btn btn--sm", "Join on Zoom");
-    a.href = z.link; a.target = "_blank"; a.rel = "noopener";
+  if (/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(m.link || "")) {
+    const a = el("a", "btn btn--sm", "Join on Google Meet");
+    a.href = m.link; a.target = "_blank"; a.rel = "noopener";
     box.append(a);
   }
   return box;
@@ -358,7 +357,7 @@ function renderTeach(t, parentCount) {
     when.append(el("b", null, d ? d.head : "No upcoming dates"));
     if (d) when.append(el("span", null, d.dates));
     li.append(when);
-    li.append(c.zoom ? zoomBox(c.zoom) : el("p", "zoom-soon", "Zoom details coming soon. We'll add them before the first class."));
+    li.append(c.meet ? meetBox(c.meet) : el("p", "meet-soon", "Google Meet link coming soon. We'll add it before the first class."));
     if (c.plan) {
       const plan = el("div", "teach__plan");
       plan.append(el("span", "teach__label", "Lesson plan"), el("p", null, c.plan));

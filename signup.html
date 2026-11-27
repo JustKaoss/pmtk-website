@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261128d">
+  <link rel="stylesheet" href="css/styles.css?v=20261128e">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
@@ -55,7 +55,7 @@
       <h1 class="mega" data-reveal>Join a class.</h1>
       <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 4</p>
     </div>
-    <p class="page-lede" data-reveal style="--i:1"><b>Free, small groups, live on Zoom.</b> Make a free account, then pick a subject and a time. About two minutes. A parent or guardian can fill this in, or a student with their permission.</p>
+    <p class="page-lede" data-reveal style="--i:1"><b>Free, small groups, live on Google Meet.</b> Make a free account, then pick a subject and a time. About two minutes. A parent or guardian can fill this in, or a student with their permission.</p>
 
     <!-- A free account comes first (js/signup-gate.js), so families can follow their classes in My classes. -->
     <div class="form-card gate" data-gate data-reveal style="--i:1">
@@ -123,7 +123,7 @@
               </div>
               <span class="error">Pick a time, or "None of these times work".</span>
             </fieldset>
-            <p class="zoom-note"><b>Classes are live on Zoom.</b> We email you the Zoom meeting ID and passcode before your first class, and you'll find them in My classes too.</p>
+            <p class="meet-note"><b>Classes are live on Google Meet.</b> We email you the Google Meet link before your first class, and you'll find it in My classes too. You join from any device, signed in to a Google account (a parent's is fine).</p>
             <div class="panel__nav">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
               <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
@@ -214,7 +214,7 @@
             <p class="waitlist-note" data-if-waitlist hidden>This time is full right now, so you'll go on the <b>waitlist</b>. We'll email you as soon as a spot opens.</p>
             <p class="waitlist-note" data-if-none hidden>No time picked yet. We'll save your sign-up and email you when a time opens.</p>
             <dl class="review"></dl>
-            <p class="zoom-note"><b>Classes are live on Zoom.</b> We email you the Zoom meeting ID and passcode before your first class, and you'll find them in My classes too.</p>
+            <p class="meet-note"><b>Classes are live on Google Meet.</b> We email you the Google Meet link before your first class, and you'll find it in My classes too. You join from any device, signed in to a Google account (a parent's is fine).</p>
             <div class="panel__nav">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
               <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span data-if-open>Save my spot</span><span data-if-waitlist hidden>Join the waitlist</span><span data-if-none hidden>Send sign-up</span> <span class="arrow" aria-hidden="true">→</span></button>
@@ -227,7 +227,7 @@
           <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
           <h2><span data-if-open>You're in.</span><span data-if-waitlist hidden>You're on the waitlist.</span><span data-if-none hidden>Got it.</span></h2>
           <p data-if-open>We saved a spot in <b data-chosen-class>your class</b>. First class: <b data-chosen-first></b>.</p>
-          <p data-if-open>Classes are on Zoom. We'll check your sign-up, then email you the Zoom meeting ID and passcode before the first class.</p>
+          <p data-if-open>Classes are on Google Meet. We'll check your sign-up, then email you the Google Meet link before the first class.</p>
           <p data-if-waitlist hidden><b data-chosen-class>That time</b> is full, so we'll email you the moment a spot opens.</p>
           <p data-if-none hidden>We'll email you as soon as a <b data-chosen-subject>class</b> class time opens.</p>
           <button class="btn" type="button" data-add-calendar hidden>Add to calendar</button>

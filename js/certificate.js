@@ -40,7 +40,7 @@ function fill(row) {
     end: longDate(row.date),
     hours: hoursText(row.hours),
     role: `Volunteer Tutor, ${row.subject}`,
-    service: `Taught a free, live small-group ${row.subject} class on Zoom for PMTK students${row.time ? ` (${row.time})` : ""}: planning the lesson, teaching the class and helping each student with what they needed.`,
+    service: `Taught a free, live small-group ${row.subject} class on Google Meet for PMTK students${row.time ? ` (${row.time})` : ""}: planning the lesson, teaching the class and helping each student with what they needed.`,
     signer: C.signer || "PMTK Volunteer Program",
     signerTitle: C.signerTitle ? `${C.signerTitle}, PMTK` : "",
     issued: longDate(row.issued),

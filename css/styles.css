@@ -632,16 +632,16 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 [data-signup-body][hidden] { display: none !important; }
 
 /* =========================================================================
-   ZOOM + TUTORS — Zoom notes, Zoom details box, "Classes you teach"
+   GOOGLE MEET + TUTORS — Meet notes, Meet link box, "Classes you teach"
    ========================================================================= */
-.zoom-note { padding: 14px 16px; border-radius: 12px; background: #DCE8FA; color: var(--ink); font-size: .96rem; line-height: 1.5; }
-.zoom-soon { margin-top: 10px; color: var(--ink-soft); font-size: .9rem; max-width: 46ch; }
-.zoom-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #DCE8FA; }
-.zoom-box__label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2D5BD7; }
-.zoom-box__facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; color: var(--ink-soft); }
-.zoom-box__facts b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
-.zoom-box .btn { margin-left: auto; }
-@media (max-width: 480px) { .zoom-box .btn { margin-left: 0; width: 100%; justify-content: center; } }
+.meet-note { padding: 14px 16px; border-radius: 12px; background: #DCE8FA; color: var(--ink); font-size: .96rem; line-height: 1.5; }
+.meet-soon { margin-top: 10px; color: var(--ink-soft); font-size: .9rem; max-width: 46ch; }
+.meet-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #DCE8FA; }
+.meet-box__label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2D5BD7; }
+.meet-box__facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; color: var(--ink-soft); }
+.meet-box__facts b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+.meet-box .btn { margin-left: auto; }
+@media (max-width: 480px) { .meet-box .btn { margin-left: 0; width: 100%; justify-content: center; } }
 
 .teach { margin-bottom: clamp(40px, 5vw, 64px); }
 .teach[hidden], [data-parent-section][hidden] { display: none; }
@@ -660,7 +660,7 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 .teach__students li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--paper); }
 .teach__meta { font-size: .88rem; color: var(--ink-soft); }
 .teach__help { font-size: .94rem; overflow-wrap: anywhere; }
-.mine__row > .zoom-box, .mine__row > .zoom-soon { grid-column: 1 / -1; margin-top: 0; }
+.mine__row > .meet-box, .mine__row > .meet-soon { grid-column: 1 / -1; margin-top: 0; }
 
 /* volunteer hours + certificates (account page) */
 .hours { margin-top: 16px; padding: clamp(18px, 2.4vw, 26px); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow-paper); }
