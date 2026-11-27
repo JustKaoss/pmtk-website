@@ -25,13 +25,13 @@
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261128e">
+  <link rel="stylesheet" href="css/styles.css?v=20261128g">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
   <script src="js/classes.js?v=20261128" defer></script>
   <script src="js/main.js?v=20261128d" defer></script>
-  <script src="js/signup-gate.js?v=20261128b" type="module"></script>
+  <script src="js/signup-gate.js?v=20261128d" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +64,7 @@
         <span class="gate__step small-caps">Before you start</span>
         <h2>First, a free account.</h2>
         <p class="gate__why">It takes a few seconds. Your account is how you see your classes, times and spot status in <b>My classes</b>, and it fills in your details for you.</p>
+        <p class="acct-note email-tip"><b>Use a personal email</b> (like Gmail), not a school one. School email systems often block our emails, so you could miss your class details and Google Meet link.</p>
         <button class="btn btn--ghost btn--google" type="button" data-gate-google>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
           Continue with Google
@@ -76,6 +77,7 @@
       <div class="gate__in" data-gate-state="verify" hidden>
         <h2>Check your email.</h2>
         <p class="gate__why">We sent a link to <b data-gate-email-addr></b>. Click it, then come back to this page. Check spam if it's not there.</p>
+        <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss this link and your class details. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
         <button class="btn btn--block" type="button" data-gate-recheck><span class="spinner" aria-hidden="true"></span>I clicked the link</button>
         <p class="form-status" role="status" aria-live="polite" data-gate-verify-status></p>
         <p class="gate__small">Wrong email? <button class="link-btn" type="button" data-gate-signout>Sign out</button></p>
@@ -88,6 +90,7 @@
 
     <div class="signup" data-reveal style="--i:1" data-signup-body hidden>
       <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
+      <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss your class details and Google Meet link. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
       <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li><li></li></ol>
       <div class="form-card">
         <form id="signup-form" data-steps data-success="#signup-success" data-account-form data-email-field="contact_email" data-name-field="contact_name" novalidate>

@@ -422,6 +422,13 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 /* sign-up page: account link-ups */
 .acct-note { font-size: .92rem; color: var(--ink-soft); }
 .acct-note[hidden] { display: none; }
+.email-tip { margin: 0; line-height: 1.45; }
+.email-tip b, .school-note b { color: var(--ink); }
+.school-note { margin: 4px 0 0; padding: 10px 14px; border-radius: 12px; background: rgba(232, 97, 60, .08); border: 1px solid rgba(232, 97, 60, .28); line-height: 1.45; overflow-wrap: anywhere; }
+.school-note[hidden] { display: none; }
+[data-signup-body] > .school-note { margin: -4px 0 18px; }
+.acct__who + .school-note { margin: 0 0 clamp(36px, 5vw, 56px); max-width: 72ch; }
+.school-note .link-btn { padding: 0; min-height: 0; font: inherit; text-decoration: underline; }
 
 /* =========================================================================
    PROSE — privacy policy, 404

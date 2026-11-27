@@ -9,6 +9,7 @@ import {
   createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile,
   sendEmailVerification, sendPasswordResetEmail, signOut, deleteUser
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import { showSchoolNote } from "./email-check.js?v=1";
 
 const CFG = window.PMTK_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -424,6 +425,7 @@ function hoursBox(hours) {
 function route(user) {
   if (!user) { clearFlag(); show("out"); return; }
   $$("[data-user-email]").forEach((n) => (n.textContent = user.email || ""));
+  showSchoolNote(user.email);
   if (!user.emailVerified) { show("verify"); return; }
   saveFlag(user);
   if (NEXT) { location.replace(NEXT); return; }

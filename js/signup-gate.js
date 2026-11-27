@@ -6,6 +6,7 @@
    ========================================================================= */
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import { showSchoolNote } from "./email-check.js?v=1";
 
 const CFG = window.PMTK_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
@@ -44,6 +45,7 @@ function remember(user) {
 // The form says which of its fields hold the email and the name (data-email-field / data-name-field).
 function fill(user) {
   $$("[data-gate-email-addr]").forEach((el) => (el.textContent = user.email || ""));
+  showSchoolNote(user.email);
   const f = $("form[data-account-form]");
   if (!f) return;
   const email = f.elements[f.dataset.emailField], name = f.elements[f.dataset.nameField];
