@@ -1,7 +1,7 @@
 {
   "name": "PMTK — Free tutoring",
   "short_name": "PMTK",
-  "description": "Free online small-group tutoring in English, French and math.",
+  "description": "Free online small-group tutoring in English, French, math and science.",
   "start_url": "./",
   "scope": "./",
   "display": "browser",

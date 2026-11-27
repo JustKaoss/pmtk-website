@@ -3,31 +3,35 @@
 Static site, no build step:
 `index.html` (home), `classes.html`, `signup.html` (join a class), `volunteer.html`, `account.html` (parent sign-in + My classes), `privacy.html`, `404.html`.
 
-PMTK runs **free small-group classes** only. You control them from the Google Sheet; nobody needs to touch the code.
+PMTK runs **free small-group classes** online in four subjects: **English, French, Math and Science**. You set the class times in the Google Sheet; nobody needs to touch the code.
 
-## Manage your classes (the "Classes" tab)
-Open the **PMTK sign-ups** sheet → **Classes** tab. One row per class:
+## Class times (the "Classes" tab)
+Open the **PMTK sign-ups** sheet → **Classes** tab. **One row per class time.** A subject can have as many times as you like (e.g. two Math times).
 
 | Column | What it does on the website |
 |---|---|
-| **Show on website** | Tick to show the class, untick to hide it. |
-| **Class name** | The class title. Sign-ups are matched to classes by this name, so avoid renaming a class that already has sign-ups. |
-| **Subject** | English, French or Math (filters on the classes page). |
-| **Level** | e.g. Beginner, All levels, Any grade up to 10. |
-| **When** | e.g. "Tuesdays 4:30–5:30 PM". Empty shows "Time to be announced". |
-| **Where** | Always Online (PMTK only runs online classes). The website shows "Online" no matter what's typed here. |
+| **Show on website** | Tick to show this time, untick to hide it. |
+| **Subject** | English, French, Math or Science (dropdown). |
+| **Repeats** | **Weekly** (every week on the same day as the first class) or **Once** (a single class). |
+| **First class** | The date of the first class. |
+| **Last class** | Weekly only. The date of the last class, or leave empty if it keeps going. |
+| **Start time** / **End time** | e.g. 4:30 PM. In the sheet's time zone (File → Settings). Visitors see the time converted to their own time zone, so families in China see their local time. |
 | **Spots** | How many students fit. When it's full, the site says "Full · join the waitlist" and new sign-ups get the **Waitlist** status. |
-| **About** | One short line describing the class. |
-| Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
+| **Note** | Optional short line under the time, e.g. "No class Dec 21 – Jan 1". |
+| ID / Signed up / Spots left | Filled in automatically (grey columns). Don't type in them. |
 
-Add a class: fill in a new row and tick it. It appears on the site within about 2 minutes (visitors' browsers keep the list for 2 minutes).
+Add a time: fill in a new row and tick it. It appears on the site within about 2 minutes (visitors' browsers keep the list for 2 minutes). A row needs a Subject, First class and Start time to show. Times whose last class has passed hide themselves.
 
-A sign-up takes a spot while its Status is New, Contacted, Scheduled or Active. Set it to **Done** or **Waitlist** to free the spot. To move someone off the waitlist, change their Status to **Contacted**.
+The website shows each time with a calendar date, e.g. "Tuesdays · 4:30–5:30 PM EST · Weekly · starts Tue, Dec 8, 2026 · 6 spots left". A subject with no times shows "New times coming soon", and families can still sign up so you can email them when one opens.
+
+**Sign-up form:** families pick a subject, write what the student needs help with (shown in the **Needs help with** column), pick a time (or "None of these times work"), then fill in the student and parent details. After signing up they can add the class dates to their calendar.
+
+A sign-up takes a spot while its Status is New, Contacted, Scheduled or Active. Set it to **Done** or **Waitlist** to free the spot. To move someone off the waitlist, change their Status to **Contacted**. Sign-ups with no time picked come in as **Waitlist** with Class time "No time picked yet".
 
 ## Sign-ups
 Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **Volunteers**, **Messages**. You also get an email for each one.
 
-**Welcome emails:** everyone who signs up instantly gets a short email from your Gmail ("You're in: Math Help", or a waitlist version if the class is full; volunteers and contact messages get a thank-you). Replies come to you. To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`; to turn them off, set `WELCOME_EMAILS = false`. Then deploy a new version. Gmail lets a free account send about 100 of these a day.
+**Welcome emails:** everyone who signs up instantly gets a short email from your Gmail ("You're in: Math with PMTK", with the class time, the first class date in your time zone and in theirs, and what they need help with; a waitlist version if the time is full; volunteers and contact messages get a thank-you). Replies come to you. To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`; to turn them off, set `WELCOME_EMAILS = false`. Then deploy a new version. Gmail lets a free account send about 100 of these a day.
 
 **Spam and duplicates:** the script only saves the fields each form really has (junk can't add columns to your sheet), ignores a repeat from the same email for the same thing within 10 minutes (double taps, refreshes; siblings in the same class still both save), and keeps saving entries even after Gmail's daily email limit is reached.
 
@@ -40,7 +44,7 @@ Use the **Status** dropdown to track people: New → Contacted → Scheduled →
 ## Parent accounts
 Parents can sign in with **Google** or **email + password** on `account.html` (header: "Sign in" / "My classes").
 
-- **My classes** lists every class sign-up whose *Contact email* matches the parent's account email, with a friendly status: New/Contacted → "Spot saved", Scheduled → "Scheduled", Active → "In class", Waitlist → "Waitlist", Done → "Finished". Change the Status in the sheet and the parent sees it next time they look.
+- **My classes** lists every class sign-up whose *Contact email* matches the parent's account email, with the subject, the class time in their time zone, and a friendly status: New/Contacted → "Spot saved", Scheduled → "Scheduled", Active → "In class", Waitlist → "Waitlist", Done → "Finished". Change the Status in the sheet and the parent sees it next time they look.
 - Email accounts must click a verification link before they see anything, so nobody can see another family's classes by typing their email.
 - When signed in, the sign-up form fills in the parent's name and email for them.
 - Someone signed up with a different email? Change their *Contact email* in the sheet to their account email.
@@ -51,7 +55,8 @@ Parents can sign in with **Google** or **email + password** on `account.html` (h
 - `apps-script/Code.gs` runs in Google Apps Script (project "PMTK sign-ups"). It receives sign-ups, serves the class list, and answers My classes after checking the parent's sign-in with Google.
 - The web app link is in `js/config.js` as `sheets`.
 - **If you change the script:** paste it in, save, pick `authorize` in the function menu and press **Run** once (approve if Google asks), then Deploy → Manage deployments → pencil icon → Version: **New version** → Deploy. The link stays the same.
-- **Re-doing the sheet layout:** in Apps Script, pick `setupSheet` in the function menu and press **Run**. It rebuilds headers, dropdowns, checkboxes and formatting, keeps every real entry and class, and removes rows whose name starts with "TEST".
+- **Re-doing the sheet layout:** in Apps Script, pick `setupSheet` in the function menu and press **Run**. It rebuilds headers, dropdowns, checkboxes and formatting, keeps every real entry and class time, and removes rows whose name starts with "TEST".
+- **Adding a subject:** add it to `SUBJECTS` in both `apps-script/Code.gs` and `js/classes.js` (with a one-line description), deploy a new script version, and run `setupSheet` so the dropdown includes it.
 
 ## Run locally
 python3 -m http.server 4321 --directory .
@@ -66,7 +71,7 @@ The full web address is written in a few places for search engines and link prev
 
 ## What's where
 - `js/config.js`: email, Google Sheet link, sign-in settings
-- `js/classes.js`: loads the classes from the sheet and draws the classes page, the home page cards and the sign-up class picker
+- `js/classes.js`: the four subjects, loads the class times from the sheet, converts them to the visitor's time zone, and draws the schedule page, the home page cards, the sign-up subject + time steps and the calendar download
 - `js/account.js`: sign in, create account, password reset, My classes (account.html only)
 - `js/globe.js`: the home page globe (three.js). Countries are in `PLACES` at the top; to add one, add its name and its centre's latitude/longitude, plus a route in `ROUTES`. Also update the "Countries" number and names in `index.html`.
 - `js/main.js`: smooth scroll, reveal and count-up animations, forms, the multi-step sign-up, and the header "Sign in / My classes" link

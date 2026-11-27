@@ -168,14 +168,18 @@
 
   /* ---------- multi-step forms: student sign-up + volunteer application ---------- */
   const reviewers = {
-    "signup-form": (d) => [["Class", d.class_name], ["Student", `${d.student_name}, grade ${d.grade}${d.school ? ` · ${d.school}` : ""}`], ["Confidence", d.level], ["Help with", d.goals || "—"], ["Parent or guardian", `${d.contact_name} · ${d.contact_email}${d.contact_phone ? ` · ${d.contact_phone}` : ""}`]],
+    "signup-form": (d, f) => {
+      const t = $("input[name=class_id]:checked", f);
+      const time = !t ? "—" : t.dataset.none ? "No time yet. Email us when one opens." : `${t.dataset.label.replace(/^[^·]*·\s*/, "")}${t.dataset.first ? ` · first class ${t.dataset.first}` : ""}`;
+      return [["Subject", d.subject], ["Time", time], ["Help with", d.help_with], ["Student", `${d.student_name}, grade ${d.grade}${d.school ? ` · ${d.school}` : ""}`], ["Confidence", d.level], ["Parent or guardian", `${d.contact_name} · ${d.contact_email}${d.contact_phone ? ` · ${d.contact_phone}` : ""}`]];
+    },
     "volunteer-form": (d) => [["Name", d.name], ["Email", d.email], ["School", `${d.school} · ${d.grade}`], ["Can teach", d.subjects], ["Hours / week", d.hours_per_week], ["Days", d.days || "Flexible"], ["Languages", d.languages], ["Why", d.why]]
   };
   $$("form[data-steps]").forEach((stepForm) => {
     const panels = $$(".panel", stepForm), marks = $$(".progress li"), count = $(".step-count");
     let cur = 0;
     const review = () => {
-      const rowsOut = (reviewers[stepForm.id] || (() => []))(collect(stepForm));
+      const rowsOut = (reviewers[stepForm.id] || (() => []))(collect(stepForm), stepForm);
       const dl = $(".review", stepForm); dl.innerHTML = "";
       rowsOut.forEach(([k, v]) => { const div = document.createElement("div"); const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v || "—"; div.append(dt, dd); dl.append(div); });
     };

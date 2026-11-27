@@ -1,31 +1,140 @@
 /* =========================================================================
-   PMTK classes — read live from the "Classes" tab of the Google Sheet.
-   Add, edit, hide or resize a class there and the website follows.
-   Renders: [data-class-list] (classes page), [data-class-cards] (home),
-            [data-class-picker] (sign-up step 1).
+   PMTK schedule — read live from the "Classes" tab of the Google Sheet.
+   Four subjects; each row in the sheet is one class time (weekly or once).
+   Dates and times are shown in the visitor's own time zone.
+   Renders: [data-schedule] (classes page), [data-class-cards] (home),
+            [data-subject-picker] + [data-time-picker] (sign-up).
    ========================================================================= */
 (() => {
   const CFG = window.PMTK_CONFIG || {};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const slug = (s) => String(s || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-");
 
-  // Shown only if the sheet can't be reached (offline, or before setup).
-  const FALLBACK = [
-    { name: "English Essay Help", subject: "English", level: "All levels", when: "", where: "Online", about: "Plan, write and polish essays, step by step.", spots: 0, left: null },
-    { name: "English General Help", subject: "English", level: "All levels", when: "", where: "Online", about: "Reading, grammar, homework: whatever you're working on.", spots: 0, left: null },
-    { name: "French Basic Help", subject: "French", level: "Beginner", when: "", where: "Online", about: "Start from zero, or fill the gaps.", spots: 0, left: null },
-    { name: "Math Help", subject: "Math", level: "Any grade up to 10", when: "", where: "Online", about: "Homework, practice and test prep, for any grade up to 10.", spots: 0, left: null }
+  // Keep in step with SUBJECTS in apps-script/Code.gs.
+  const SUBJECTS = [
+    { key: "english", name: "English", blurb: "Essays, reading, grammar and writing.", ask: "e.g. Planning an essay, reading faster, or grammar for a test." },
+    { key: "french", name: "French", blurb: "Speaking, reading and grammar. Beginners welcome.", ask: "e.g. Starting from zero, verb tenses, or speaking with more confidence." },
+    { key: "math", name: "Math", blurb: "Homework, practice and test prep.", ask: "e.g. Fractions, algebra homework, or getting ready for a unit test." },
+    { key: "science", name: "Science", blurb: "Homework, big ideas and test prep.", ask: "e.g. Cells and biology, forces, chemistry basics, or a science fair project." }
   ];
+  const subjectOf = (name) => SUBJECTS.find((s) => s.name.toLowerCase() === String(name || "").toLowerCase());
 
-  const CACHE_KEY = "pmtk-classes-v1", CACHE_MS = 2 * 60 * 1000;
+  /* ---------- time zones ---------- */
+  const viewerTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; } })();
+  const validTz = (tz) => { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch { return false; } };
+  // Minutes the zone is ahead of UTC at that moment.
+  function offset(date, tz) {
+    const p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(date).forEach((x) => (p[x.type] = x.value));
+    const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+    return (asUtc - Math.floor(date.getTime() / 1000) * 1000) / 60000;
+  }
+  // "2026-12-08" + "16:30" in tz -> the real moment.
+  function zoned(ymd, hm, tz) {
+    const [y, m, d] = ymd.split("-").map(Number), [h, mi] = hm.split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, h, mi);
+    if (!validTz(tz)) return new Date(guess);
+    let t = guess - offset(new Date(guess), tz) * 60000;
+    t = guess - offset(new Date(t), tz) * 60000;
+    return new Date(t);
+  }
+  const addDays = (ymd, n) => { const [y, m, d] = ymd.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+  const dayGap = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
+
+  // Every class date as real moments: [{ start, end }] from `from` on, at most `max`.
+  function sessions(c, { from = Date.now(), max = 1 } = {}) {
+    const out = [];
+    const weekly = c.repeats === "weekly";
+    const firstStart = zoned(c.first, c.start, c.tz);
+    let k = weekly ? Math.max(0, Math.floor((from - firstStart) / (7 * 864e5)) - 1) : 0;
+    for (let guard = 0; out.length < max && guard < 600; guard++, k++) {
+      const day = weekly ? addDays(c.first, k * 7) : c.first;
+      if (c.last && day > c.last) break;
+      const start = zoned(day, c.start, c.tz);
+      const end = c.end ? zoned(day, c.end, c.tz) : new Date(+start + 60 * 60000);
+      if (+end > from) out.push({ start, end, timed: !!c.end });
+      if (!weekly) break;
+    }
+    return out;
+  }
+  const totalClasses = (c) => (c.repeats !== "weekly" ? 1 : c.last ? Math.floor(dayGap(c.first, c.last) / 7) + 1 : null);
+
+  /* ---------- formatting (always in the visitor's time zone) ---------- */
+  const thisYear = new Date().getFullYear();
+  const fmt = (d, o) => d.toLocaleString("en-US", { timeZone: viewerTz, ...o });
+  const yearOf = (d) => +fmt(d, { year: "numeric" });
+  const dateLong = (d) => fmt(d, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  const dateShort = (d) => fmt(d, { weekday: "short", month: "short", day: "numeric", ...(yearOf(d) !== thisYear ? { year: "numeric" } : {}) });
+  const dateNoDay = (d) => fmt(d, { month: "short", day: "numeric", year: "numeric" });
+  function timeRange(s) {
+    const o = { timeZone: viewerTz, hour: "numeric", minute: "2-digit", timeZoneName: "short" };
+    if (!s.timed) return s.start.toLocaleTimeString("en-US", o);
+    try { return new Intl.DateTimeFormat("en-US", o).formatRange(s.start, s.end).replace(/\s?–\s?/, "–"); }
+    catch { return `${s.start.toLocaleTimeString("en-US", { timeZone: viewerTz, hour: "numeric", minute: "2-digit" })}–${s.end.toLocaleTimeString("en-US", o)}`; }
+  }
+  const tzName = (() => {
+    const pick = (style) => { try { return new Intl.DateTimeFormat("en-US", { timeZone: viewerTz, timeZoneName: style }).formatToParts(new Date()).find((x) => x.type === "timeZoneName")?.value; } catch { return ""; } };
+    return pick("longGeneric") || pick("long") || viewerTz;
+  })();
+
+  // Everything a page needs to show one class time.
+  function describe(c) {
+    const next = sessions(c)[0];
+    if (!next) return null;
+    const weekly = c.repeats === "weekly";
+    const firstS = sessions(c, { from: 0 })[0] || next;
+    const started = +firstS.start < Date.now() && +firstS.start !== +next.start;
+    const lastS = c.last ? { start: zoned(c.last, c.start, c.tz) } : null;
+    const count = totalClasses(c);
+    const head = weekly
+      ? `${fmt(next.start, { weekday: "long" })}s · ${timeRange(next)}`
+      : `${dateLong(next.start)} · ${timeRange(next)}`;
+    let dates;
+    if (!weekly) dates = "One class";
+    else if (started) dates = `Weekly · next class ${dateShort(next.start)}${lastS ? ` · last class ${dateShort(lastS.start)}` : ""}`;
+    else dates = `Weekly · starts ${dateLong(next.start)}${lastS ? ` · ends ${dateNoDay(lastS.start)}` : ""}${count ? ` · ${count} classes` : ""}`;
+    return {
+      head, dates, next,
+      tile: { m: fmt(next.start, { month: "short" }), d: fmt(next.start, { day: "numeric" }), w: fmt(next.start, { weekday: "short" }) },
+      label: weekly ? `${c.subject} · ${fmt(next.start, { weekday: "long" })}s, ${timeRange(next)}` : `${c.subject} · ${dateShort(next.start)}, ${timeRange(next)}`,
+      first: dateLong(next.start)
+    };
+  }
+  function spotsLabel(c) {
+    if (c.left === null || c.left === undefined) return "";
+    if (c.left === 0) return "Full · join the waitlist";
+    if (c.left <= 3) return `Only ${c.left} ${c.left === 1 ? "spot" : "spots"} left`;
+    return `${c.left} spots left`;
+  }
+  const full = (c) => c.left === 0;
+  const tile = (t) => `<span class="date-tile" aria-hidden="true"><span class="date-tile__m">${esc(t.m)}</span><span class="date-tile__d">${esc(t.d)}</span><span class="date-tile__w">${esc(t.w)}</span></span>`;
+
+  /* ---------- add to calendar (.ics with every upcoming date) ---------- */
+  function icsFor(c) {
+    const list = sessions(c, { max: c.last ? 60 : 16 });
+    const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const escTxt = (s) => String(s).replace(/[\\;,]/g, (x) => "\\" + x).replace(/\n/g, "\\n");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PMTK//Classes//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    list.forEach((s) => lines.push(
+      "BEGIN:VEVENT", `UID:${c.id}-${stamp(s.start)}@pmtk`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${stamp(s.start)}`, `DTEND:${stamp(s.end)}`,
+      `SUMMARY:${escTxt(`PMTK ${c.subject} class`)}`,
+      `DESCRIPTION:${escTxt("Free online class with PMTK. We'll email you the class link.")}`,
+      "LOCATION:Online", "END:VEVENT"));
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  /* ---------- load ---------- */
+  const CACHE_KEY = "pmtk-schedule-v2", CACHE_MS = 2 * 60 * 1000;
   async function load() {
     try {
       const c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (c && Date.now() - c.t < CACHE_MS) return c.classes;
+      if (c && Date.now() - c.t < CACHE_MS) return { classes: c.classes, ok: true };
     } catch {}
-    if (!CFG.sheets) return FALLBACK;
+    if (!CFG.sheets) return { classes: [], ok: false };
     try {
       const ctl = new AbortController();
       const timer = setTimeout(() => ctl.abort(), 9000);
@@ -33,122 +142,196 @@
       clearTimeout(timer);
       const data = await res.json();
       if (!data.ok || !Array.isArray(data.classes)) throw new Error("bad reply");
-      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), classes: data.classes })); } catch {}
-      return data.classes;
+      const classes = data.classes.filter((c) => c && c.id && subjectOf(c.subject) && /^\d{4}-\d{2}-\d{2}$/.test(c.first) && /^\d{2}:\d{2}$/.test(c.start));
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), classes })); } catch {}
+      return { classes, ok: true };
     } catch {
-      return FALLBACK;
+      return { classes: [], ok: false };
     }
   }
+  // Upcoming times for one subject, soonest first.
+  const timesFor = (classes, subject) => classes
+    .filter((c) => c.subject === subject)
+    .map((c) => ({ c, d: describe(c) }))
+    .filter((x) => x.d)
+    .sort((a, b) => a.d.next.start - b.d.next.start);
 
-  const when = (c) => c.when || "Time to be announced";
-  const full = (c) => c.left === 0;
-  function spotsLabel(c) {
-    if (c.left === null || c.left === undefined) return "";
-    if (c.left === 0) return "Full · join the waitlist";
-    if (c.left <= 3) return `Only ${c.left} ${c.left === 1 ? "spot" : "spots"} left`;
-    return `${c.left} spots left`;
-  }
-  const joinHref = (c) => `signup.html?class=${encodeURIComponent(c.name)}`;
-  const meta = (c) => [c.subject, c.level].filter(Boolean).join(" · ");
+  const offline = `<p class="class-empty">The class times couldn't load right now. You can still sign up and we'll email you the times.</p>`;
 
   /* ---------- classes page ---------- */
-  function renderList(root, classes) {
-    const filters = $("[data-class-filters]");
-    if (!classes.length) {
-      root.innerHTML = `<p class="class-empty">No classes are open right now. Check back soon, or <a class="text-link" href="index.html#contact">send us a message</a>.</p>`;
-      filters && (filters.hidden = true);
-      return;
-    }
-    root.innerHTML = classes.map((c) => `
-      <article class="class-row" data-subject="${esc(slug(c.subject))}">
-        <div>
-          <h3>${esc(c.name)}</h3>
-          <span class="grade">${esc(meta(c))}</span>
-          ${c.about ? `<p class="class-about">${esc(c.about)}</p>` : ""}
+  function renderSchedule(root, classes, ok) {
+    $$("[data-tz-name]").forEach((el) => (el.textContent = tzName));
+    root.innerHTML = (ok ? "" : offline) + SUBJECTS.map((s) => {
+      const times = timesFor(classes, s.name);
+      const rows = times.length ? times.map(({ c, d }) => `
+        <li class="slot">
+          ${tile(d.tile)}
+          <div class="slot__main">
+            <b>${esc(d.head)}</b>
+            <span>${esc(d.dates)}</span>
+            ${c.note ? `<span class="slot__note">${esc(c.note)}</span>` : ""}
+          </div>
+          <div class="slot__side">
+            ${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}
+            <a class="btn btn--sm${full(c) ? " btn--ghost" : ""}" href="signup.html?subject=${s.key}&amp;time=${encodeURIComponent(c.id)}" aria-label="${esc(`${full(c) ? "Join the waitlist" : "Sign up"}: ${d.label}`)}">${full(c) ? "Waitlist" : "Sign up"}</a>
+          </div>
+        </li>`).join("") : `
+        <li class="slot slot--empty">
+          <div class="slot__main"><b>New times coming soon</b><span>Sign up now and we'll email you when a time opens.</span></div>
+          <div class="slot__side"><a class="btn btn--sm btn--ghost" href="signup.html?subject=${s.key}" aria-label="Get notified about ${esc(s.name)} times">Get notified</a></div>
+        </li>`;
+      return `
+      <section class="subj" id="${s.key}" data-subject="${s.key}" aria-labelledby="subj-${s.key}">
+        <div class="subj__head">
+          <h2 id="subj-${s.key}">${esc(s.name)}</h2>
+          <p>${esc(s.blurb)}</p>
+          <span class="subj__count">${times.length ? `${times.length} class ${times.length === 1 ? "time" : "times"}` : "Times coming soon"}</span>
         </div>
-        <p class="when"><b>${esc(when(c))}</b>Online${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}</p>
-        <a class="btn btn--sm${full(c) ? " btn--ghost" : ""}" href="${joinHref(c)}">${full(c) ? "Waitlist" : "Join"}</a>
-      </article>`).join("");
+        <ul class="slots" role="list">${rows}</ul>
+      </section>`;
+    }).join("");
 
+    const filters = $("[data-class-filters]");
     if (!filters) return;
-    const subjects = [...new Set(classes.map((c) => c.subject).filter(Boolean))];
-    filters.hidden = subjects.length < 2;
+    filters.hidden = false;
     filters.innerHTML = [`<button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>`]
-      .concat(subjects.map((s) => `<button class="filter-btn" type="button" data-filter="${esc(slug(s))}" aria-pressed="false">${esc(s)}</button>`)).join("");
-    const btns = $$("[data-filter]", filters), rows = $$(".class-row", root), live = $(".filter-live");
+      .concat(SUBJECTS.map((s) => `<button class="filter-btn" type="button" data-filter="${s.key}" aria-pressed="false">${esc(s.name)}</button>`)).join("");
+    const btns = $$("[data-filter]", filters), secs = $$(".subj", root), live = $(".filter-live");
     const apply = (val) => {
       let n = 0;
-      rows.forEach((r) => {
+      secs.forEach((r) => {
         const show = val === "all" || r.dataset.subject === val;
         r.classList.toggle("is-hidden", !show);
         r.classList.remove("is-entering");
         if (show) { r.style.setProperty("--i", n++); void r.offsetWidth; r.classList.add("is-entering"); }
       });
-      if (live) live.textContent = `${n} ${n === 1 ? "class" : "classes"} shown`;
+      if (live) live.textContent = val === "all" ? "All subjects shown" : `${SUBJECTS.find((s) => s.key === val).name} shown`;
     };
     btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); apply(b.dataset.filter); }));
-    const pre = slug(new URLSearchParams(location.search).get("subject"));
+    const pre = (new URLSearchParams(location.search).get("subject") || location.hash.slice(1)).toLowerCase();
     if (pre) btns.find((b) => b.dataset.filter === pre)?.click();
   }
 
-  /* ---------- home page cards (first four classes) ---------- */
-  // "English Essay Help" -> "Essay Help" (the subject is already on the tag), but keep "Math Help" whole.
-  const cardTitle = (c) => {
-    const subj = (c.subject || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const short = subj ? c.name.replace(new RegExp(`^${subj}\\s+`, "i"), "") : c.name;
-    return short.trim().split(/\s+/).length >= 2 ? short : c.name;
-  };
+  /* ---------- home page cards: one per subject ---------- */
   function renderCards(root, classes) {
-    if (!classes.length) return; // keep whatever is in the HTML
-    root.innerHTML = classes.slice(0, 4).map((c) => `
-      <a class="icard" href="${joinHref(c)}">
-        <span class="icard__tag">${esc(c.subject || "Class")}</span>
-        <h3>${esc(cardTitle(c))}</h3>
-        <span class="icard__meta">${esc(c.level || "")}${c.level ? "<br>" : ""}${esc(full(c) ? "Waitlist open" : spotsLabel(c) || when(c))}</span>
+    root.innerHTML = SUBJECTS.map((s) => {
+      const next = timesFor(classes, s.name)[0];
+      const meta = next ? `Next class<br>${esc(dateShort(next.d.next.start))}` : "Times<br>coming soon";
+      return `
+      <a class="icard" href="classes.html?subject=${s.key}">
+        <span class="icard__tag">Free · Online</span>
+        <h3>${esc(s.name)}</h3>
+        <span class="icard__about">${esc(s.blurb)}</span>
+        <span class="icard__meta">${meta}</span>
         <span class="icard__go" aria-hidden="true">→</span>
-      </a>`).join("");
+      </a>`;
+    }).join("");
   }
 
-  /* ---------- sign-up step 1: pick a class ---------- */
-  function renderPicker(root, classes) {
-    const wanted = new URLSearchParams(location.search).get("class");
-    if (!classes.length) {
-      root.innerHTML = `<p class="class-empty">No classes are open right now. Check back soon, or <a class="text-link" href="index.html#contact">send us a message</a>.</p>`;
-      return;
-    }
-    root.innerHTML = classes.map((c, i) => `
+  /* ---------- sign-up: subject, then a time ---------- */
+  // Subjects draw straight away; the times step waits for the schedule (its Next button is off until then).
+  function setupSignup(subjRoot, timeRoot) {
+    const form = subjRoot.closest("form");
+    const q = new URLSearchParams(location.search);
+    const wantSubj = subjectOf(q.get("subject"))?.key;
+    const wantTime = q.get("time") || "";
+    const timeNext = $("[data-next]", timeRoot.closest(".panel"));
+    if (form.elements.time_zone) form.elements.time_zone.value = viewerTz;
+    $$("[data-tz-name]").forEach((el) => (el.textContent = tzName));
+
+    subjRoot.innerHTML = SUBJECTS.map((s) => `
       <label class="pick">
-        <input type="radio" name="class_name" value="${esc(c.name)}" required${(wanted ? c.name === wanted : classes.length === 1) ? " checked" : ""} data-full="${full(c) ? "1" : ""}">
+        <input type="radio" name="subject" value="${esc(s.name)}" required${s.key === wantSubj ? " checked" : ""}>
         <span class="pick__card">
-          <span class="pick__top"><b>${esc(c.name)}</b><span class="pick__tick" aria-hidden="true"></span></span>
-          <span class="pick__meta">${esc(meta(c))}</span>
-          <span class="pick__when">${esc(when(c))} · Online</span>
-          ${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}
+          <span class="pick__top"><b>${esc(s.name)}</b><span class="pick__tick" aria-hidden="true"></span></span>
+          <span class="pick__when">${esc(s.blurb)}</span>
         </span>
       </label>`).join("");
-    const sync = () => {
-      const chosen = $("input:checked", root);
-      const name = chosen?.value || "";
-      const wait = chosen?.dataset.full === "1";
-      $$("[data-chosen-class]").forEach((el) => (el.textContent = name || "your class"));
-      $$("[data-if-waitlist]").forEach((el) => (el.hidden = !wait));
-      $$("[data-if-open]").forEach((el) => (el.hidden = wait));
-      const subj = $("input[name=_subject]", root.closest("form"));
-      if (subj) subj.value = `${wait ? "Waitlist" : "Class sign-up"}: ${name}`;
+
+    let classes = null, ok = true, shownFor = "";
+    const help = form.elements.help_with;
+    const drawTimes = () => {
+      const subj = $("input[name=subject]:checked", subjRoot)?.value || "";
+      $$("[data-chosen-subject]").forEach((el) => (el.textContent = subj || "this subject"));
+      if (help) help.placeholder = subjectOf(subj)?.ask || help.placeholder;
+      if (!subj) return;
+      if (!classes) { timeRoot.innerHTML = `<p class="class-empty class-loading">Loading times…</p>`; if (timeNext) timeNext.disabled = true; return; }
+      if (timeNext) timeNext.disabled = false;
+      if (subj === shownFor) return;
+      shownFor = subj;
+      const times = timesFor(classes, subj);
+      const pickMe = (id) => (wantTime && id === wantTime) || (!times.length && id === "");
+      timeRoot.innerHTML = (ok ? "" : offline) + times.map(({ c, d }) => `
+        <label class="pick">
+          <input type="radio" name="class_id" value="${esc(c.id)}" required${pickMe(c.id) ? " checked" : ""} data-full="${full(c) ? "1" : ""}" data-label="${esc(d.label)}" data-first="${esc(d.first)}">
+          <span class="pick__card pick__card--slot">
+            ${tile(d.tile)}
+            <span class="pick__body">
+              <b>${esc(d.head)}</b>
+              <span class="pick__when">${esc(d.dates)}</span>
+              ${c.note ? `<span class="pick__when">${esc(c.note)}</span>` : ""}
+              ${spotsLabel(c) ? `<span class="spots${full(c) || c.left <= 3 ? " spots--low" : ""}">${esc(spotsLabel(c))}</span>` : ""}
+            </span>
+            <span class="pick__tick" aria-hidden="true"></span>
+          </span>
+        </label>`).join("") + `
+        <label class="pick">
+          <input type="radio" name="class_id" value="" required${pickMe("") ? " checked" : ""} data-none="1" data-label="${esc(`${subj}: no time picked yet`)}">
+          <span class="pick__card pick__card--slot pick__card--none">
+            <span class="pick__body">
+              <b>${times.length ? "None of these times work" : `No ${esc(subj)} times posted yet`}</b>
+              <span class="pick__when">We'll email you when ${times.length ? "a new time" : "one"} opens.</span>
+            </span>
+            <span class="pick__tick" aria-hidden="true"></span>
+          </span>
+        </label>`;
+      timeRoot.closest(".fieldset")?.classList.remove("has-error");
+      sync();
     };
-    root.addEventListener("change", sync);
-    sync();
+    const sync = () => {
+      const chosen = $("input[name=class_id]:checked", timeRoot);
+      const none = chosen?.dataset.none === "1";
+      const wait = chosen?.dataset.full === "1";
+      const state = !chosen ? "open" : none ? "none" : wait ? "waitlist" : "open";
+      $$("[data-chosen-class]").forEach((el) => (el.textContent = chosen?.dataset.label || "your class"));
+      $$("[data-chosen-first]").forEach((el) => (el.textContent = chosen?.dataset.first || ""));
+      $$("[data-if-waitlist]").forEach((el) => (el.hidden = state !== "waitlist"));
+      $$("[data-if-none]").forEach((el) => (el.hidden = state !== "none"));
+      $$("[data-if-open]").forEach((el) => (el.hidden = state !== "open"));
+      if (form.elements._subject) form.elements._subject.value = `${state === "open" ? "Class sign-up" : "Waitlist"}: ${chosen?.dataset.label || ""}`;
+      const cal = $("[data-add-calendar]");
+      if (cal) {
+        const c = (classes || []).find((x) => x.id === chosen?.value);
+        cal.hidden = !(c && state === "open");
+        cal.onclick = c ? () => {
+          const blob = new Blob([icsFor(c)], { type: "text/calendar;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `PMTK-${c.subject}-class.ics`;
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        } : null;
+      }
+    };
+    subjRoot.addEventListener("change", drawTimes);
+    timeRoot.addEventListener("change", sync);
+    drawTimes();
+    return (list, loaded) => { classes = list; ok = loaded; drawTimes(); };
   }
 
   // After a sign-up, the spot counts have changed: drop the cached list.
   document.addEventListener("submit", () => { try { sessionStorage.removeItem(CACHE_KEY); } catch {} }, true);
 
-  const targets = { list: $("[data-class-list]"), cards: $("[data-class-cards]"), picker: $("[data-class-picker]") };
-  if (!targets.list && !targets.cards && !targets.picker) return;
-  load().then((classes) => {
-    if (targets.list) renderList(targets.list, classes);
-    if (targets.cards) renderCards(targets.cards, classes);
-    if (targets.picker) renderPicker(targets.picker, classes);
+  // account.js uses these to show "My classes" times in the visitor's time zone.
+  window.PMTK_SCHEDULE = { describe, subjectOf, tzName };
+
+  const t = { schedule: $("[data-schedule]"), cards: $("[data-class-cards]"), subj: $("[data-subject-picker]"), time: $("[data-time-picker]") };
+  if (!t.schedule && !t.cards && !t.subj) return;
+  const signupReady = t.subj && t.time ? setupSignup(t.subj, t.time) : null;
+  load().then(({ classes, ok }) => {
+    if (t.schedule) renderSchedule(t.schedule, classes, ok);
+    if (t.cards) renderCards(t.cards, classes);
+    if (signupReady) signupReady(classes, ok);
     document.dispatchEvent(new CustomEvent("pmtk:classes", { detail: classes }));
   });
 })();

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Classes — PMTK free group classes</title>
-  <meta name="description" content="Free online small-group classes from PMTK in English, French and math. Pick a class and save your spot.">
+  <meta name="description" content="The PMTK class schedule: free online small-group classes in English, French, math and science, with dates and times. Pick a time and save your spot.">
   <meta name="theme-color" content="#F6F1E7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Classes — PMTK">
-  <meta property="og:description" content="Small groups. Online. Free. Pick a class and save your spot.">
+  <meta property="og:description" content="English, French, math and science. Small groups, online, free. Pick a time and save your spot.">
   <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,12 +24,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261127b">
+  <link rel="stylesheet" href="css/styles.css?v=20261128">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261126" defer></script>
-  <script src="js/classes.js?v=20261126b" defer></script>
-  <script src="js/main.js?v=20261127" defer></script>
+  <script src="js/classes.js?v=20261128" defer></script>
+  <script src="js/main.js?v=20261128" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,13 +52,14 @@
     <div class="page-top">
       <h1 class="mega" data-reveal>Classes.</h1>
     </div>
-    <p class="page-lede" data-reveal style="--i:1"><b>Free small-group classes, all online.</b> Pick one, save your spot, and we'll email you the details.</p>
+    <p class="page-lede" data-reveal style="--i:1"><b>Free small-group classes, all online.</b> Pick a subject and a time, save your spot, and we'll email you the class link.</p>
+    <p class="tz-note" data-reveal style="--i:1">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
 
-    <div class="filters" role="group" aria-label="Filter classes" data-class-filters hidden></div>
+    <div class="filters" role="group" aria-label="Filter by subject" data-class-filters hidden></div>
     <p class="visually-hidden filter-live" aria-live="polite"></p>
 
-    <div class="class-list" data-class-list aria-live="polite">
-      <p class="class-empty class-loading">Loading classes…</p>
+    <div class="schedule" data-schedule>
+      <p class="class-empty class-loading">Loading the schedule…</p>
     </div>
   </main>
 

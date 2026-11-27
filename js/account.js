@@ -283,12 +283,16 @@ function renderMine(box, rows) {
     const li = el("li", "mine__row");
     li.style.setProperty("--i", i);
     const main = el("div");
-    main.append(el("h3", null, r.className || "Class"));
+    main.append(el("h3", null, r.subject || "Class"));
     const who = [r.student, r.grade ? `grade ${r.grade}` : ""].filter(Boolean).join(" · ");
     if (who) main.append(el("span", "grade", who));
+    if (r.help) main.append(el("p", "mine__help", r.help));
+    // Show the time in this visitor's own time zone when the class time is still on the schedule.
+    const live = r.slot && window.PMTK_SCHEDULE ? window.PMTK_SCHEDULE.describe(r.slot) : null;
     const when = el("div", "when");
-    when.append(el("b", null, r.when || "Time to be announced"));
-    when.append(document.createTextNode("Online"));
+    when.append(el("b", null, live ? live.head : (r.classTime && !/^No time picked/.test(r.classTime) ? r.classTime : "Time to be announced")));
+    if (live) when.append(el("span", "mine__date", live.dates));
+    when.append(el("span", "mine__date", "Online"));
     if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`));
     li.append(main, when, el("span", `pill pill--${tone}`, label));
     list.append(li);

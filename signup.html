@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Join a class — PMTK free group classes</title>
-  <meta name="description" content="Sign up for a free online PMTK group class in English, French or math. Takes about two minutes.">
+  <meta name="description" content="Sign up for a free online PMTK class in English, French, math or science. Pick a subject and a time. Takes about two minutes.">
   <meta name="theme-color" content="#F6F1E7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Join a class — PMTK">
@@ -24,12 +24,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261127b">
+  <link rel="stylesheet" href="css/styles.css?v=20261128">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261126" defer></script>
-  <script src="js/classes.js?v=20261126b" defer></script>
-  <script src="js/main.js?v=20261127" defer></script>
+  <script src="js/classes.js?v=20261128" defer></script>
+  <script src="js/main.js?v=20261128" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,33 +51,54 @@
   <main id="main" class="wrap">
     <div class="page-top" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
       <h1 class="mega" data-reveal>Join a class.</h1>
-      <p class="step-count small-caps" aria-live="polite" data-reveal>1 / 3</p>
+      <p class="step-count small-caps" aria-live="polite" data-reveal>1 / 4</p>
     </div>
-    <p class="page-lede" data-reveal style="--i:1"><b>Free, small groups, online.</b> About two minutes. A parent or guardian can fill this in, or a student with their permission.</p>
+    <p class="page-lede" data-reveal style="--i:1"><b>Free, small groups, online.</b> Pick a subject and a time. About two minutes. A parent or guardian can fill this in, or a student with their permission.</p>
     <p class="acct-note page-lede" data-acct-out hidden data-reveal style="--i:1">Have an account? <a class="text-link" href="account.html">Sign in</a> first and we'll fill in your details.</p>
 
     <div class="signup" data-reveal style="--i:1">
-      <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li></ol>
+      <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li><li></li></ol>
       <div class="form-card">
         <form id="signup-form" data-steps data-success="#signup-success" novalidate>
           <input type="hidden" name="_subject" value="Class sign-up">
           <input type="hidden" name="_form" value="class">
+          <input type="hidden" name="time_zone" value="">
           <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
-          <!-- 1 · class -->
+          <!-- 1 · subject + what they need -->
           <div class="panel">
-            <h2>Pick a class</h2>
+            <h2>What subject?</h2>
             <fieldset class="fieldset">
-              <legend class="visually-hidden">Class</legend>
-              <div class="picks" data-class-picker>
-                <p class="class-empty class-loading">Loading classes…</p>
-              </div>
-              <span class="error">Pick a class.</span>
+              <legend class="visually-hidden">Subject</legend>
+              <div class="picks" data-subject-picker></div>
+              <span class="error">Pick a subject.</span>
             </fieldset>
+            <div class="field">
+              <label for="s-help">What do they need help with?</label>
+              <textarea id="s-help" name="help_with" maxlength="1000" required placeholder="e.g. Fractions, essay writing, or getting ready for a test."></textarea>
+              <span class="error">Tell us what they need help with, so we can plan the class.</span>
+            </div>
             <div class="panel__nav"><button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button></div>
           </div>
 
-          <!-- 2 · student -->
+          <!-- 2 · time -->
+          <div class="panel" hidden>
+            <h2>Pick a time</h2>
+            <p class="tz-note">Times are in your time zone: <b data-tz-name>your local time</b>. All classes are online.</p>
+            <fieldset class="fieldset">
+              <legend class="visually-hidden">Class time for <span data-chosen-subject>this subject</span></legend>
+              <div class="picks picks--times" data-time-picker>
+                <p class="class-empty">Pick a subject first.</p>
+              </div>
+              <span class="error">Pick a time, or "None of these times work".</span>
+            </fieldset>
+            <div class="panel__nav">
+              <button class="btn btn--ghost" type="button" data-back>Back</button>
+              <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- 3 · student -->
           <div class="panel" hidden>
             <h2>About the student</h2>
             <div class="form-grid">
@@ -108,17 +129,13 @@
               </div>
               <span class="error">Pick one.</span>
             </fieldset>
-            <div class="field">
-              <label for="s-goals">What would they like help with? <span class="opt">(optional)</span></label>
-              <textarea id="s-goals" name="goals" placeholder="e.g. Essay structure, speaking French with more confidence, or fractions before a test."></textarea>
-            </div>
             <div class="panel__nav">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
               <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
             </div>
           </div>
 
-          <!-- 3 · parent / guardian -->
+          <!-- 4 · parent / guardian -->
           <div class="panel" hidden>
             <h2>Parent or guardian</h2>
             <p class="acct-note" data-acct-in hidden>Filled in from your account. Keep this email the same so the class shows up in My classes.</p>
@@ -162,11 +179,12 @@
           <!-- review -->
           <div class="panel" hidden>
             <h2>Look right?</h2>
-            <p class="waitlist-note" data-if-waitlist hidden>This class is full right now, so you'll go on the <b>waitlist</b>. We'll email you as soon as a spot opens.</p>
+            <p class="waitlist-note" data-if-waitlist hidden>This time is full right now, so you'll go on the <b>waitlist</b>. We'll email you as soon as a spot opens.</p>
+            <p class="waitlist-note" data-if-none hidden>No time picked yet. We'll save your sign-up and email you when a time opens.</p>
             <dl class="review"></dl>
             <div class="panel__nav">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span data-if-open>Save my spot</span><span data-if-waitlist hidden>Join the waitlist</span> <span class="arrow" aria-hidden="true">→</span></button>
+              <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span data-if-open>Save my spot</span><span data-if-waitlist hidden>Join the waitlist</span><span data-if-none hidden>Send sign-up</span> <span class="arrow" aria-hidden="true">→</span></button>
             </div>
             <p class="form-status" role="status" aria-live="polite"></p>
           </div>
@@ -174,13 +192,15 @@
 
         <div class="success" id="signup-success" hidden>
           <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
-          <h2><span data-if-open>You're in.</span><span data-if-waitlist hidden>You're on the waitlist.</span></h2>
-          <p data-if-open>We saved a spot in <b data-chosen-class>your class</b> and will email the details soon.</p>
-          <p data-if-waitlist hidden><b data-chosen-class>That class</b> is full, so we'll email you the moment a spot opens.</p>
+          <h2><span data-if-open>You're in.</span><span data-if-waitlist hidden>You're on the waitlist.</span><span data-if-none hidden>Got it.</span></h2>
+          <p data-if-open>We saved a spot in <b data-chosen-class>your class</b>. First class: <b data-chosen-first></b>. We'll email you the class link before then.</p>
+          <p data-if-waitlist hidden><b data-chosen-class>That time</b> is full, so we'll email you the moment a spot opens.</p>
+          <p data-if-none hidden>We'll email you as soon as a <b data-chosen-subject>class</b> class time opens.</p>
+          <button class="btn" type="button" data-add-calendar hidden>Add to calendar</button>
           <p data-mail-note hidden>Your email app opened. Press send.</p>
           <p data-acct-in hidden>You'll see it in <a class="text-link" href="account.html">My classes</a>.</p>
           <p data-acct-out hidden><a class="text-link" href="account.html?mode=up">Make an account</a> with the same email to see your classes anytime.</p>
-          <a class="btn btn--ghost" href="classes.html">See all classes</a>
+          <a class="btn btn--ghost" href="classes.html">See the schedule</a>
         </div>
       </div>
     </div>
