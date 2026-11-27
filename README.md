@@ -64,8 +64,10 @@ The full web address is written in a few places for search engines and link prev
 - `js/config.js`: email, Google Sheet link, sign-in settings
 - `js/classes.js`: loads the classes from the sheet and draws the classes page, the home page cards and the sign-up class picker
 - `js/account.js`: sign in, create account, password reset, My classes (account.html only)
-- `js/scene.js`, `js/subjects.js`: the 3D scroll scenes on the home page (three.js)
-- `js/main.js`: smooth scroll, scroll-linked motion, forms, the multi-step sign-up, and the header "Sign in / My classes" link
+- `js/globe.js`: the home page globe (three.js). Countries are in `PLACES` at the top; to add one, add its name and its centre's latitude/longitude, plus a route in `ROUTES`. Also update the "Countries" number and names in `index.html`.
+- `js/main.js`: smooth scroll, reveal and count-up animations, forms, the multi-step sign-up, and the header "Sign in / My classes" link
+
+**Home page numbers** ("1,000+ students", "3 countries", "$0") are plain text in the "Why we exist" section of `index.html`. To change the student count, edit both the `data-count` number and the text, e.g. `<b data-count="1500" data-suffix="+">1,500+</b>`.
 - `css/styles.css`: all styling (colors and fonts are at the top)
 
 **Privacy:** the sheet holds people's names and emails, some of them minors. Keep it private (don't share the link), only give access to teammates who need it, and delete entries you no longer need. The web app only lets people *send* entries, read the public class list, and (once signed in and verified) read their own sign-ups. `privacy.html` explains this to families in plain words; it isn't legal advice, so have someone check it if your school or region has extra rules.

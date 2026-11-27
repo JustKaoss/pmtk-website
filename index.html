@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PMTK — Free tutoring in English, French &amp; Math</title>
-  <meta name="description" content="PMTK is a nonprofit tutoring program. Free online small-group classes in English, French and math.">
+  <meta name="description" content="PMTK is a nonprofit giving free online tutoring to every student who needs it: 1,000+ students in Canada, the United States and China. English, French and math.">
   <meta name="theme-color" content="#F6F1E7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PMTK — Free tutoring in English, French &amp; Math">
@@ -20,15 +20,14 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261126">
+  <link rel="stylesheet" href="css/styles.css?v=20261127">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261126" defer></script>
   <script src="js/classes.js?v=20261126b" defer></script>
-  <script src="js/main.js?v=20261126b" defer></script>
-  <script src="js/scene.js" type="module"></script>
-  <script src="js/subjects.js?v=20261125n" type="module"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit tutoring program. Free online small-group classes in English, French and math, taught by volunteers.", "knowsAbout": ["English", "French", "Math"]}</script>
+  <script src="js/main.js?v=20261127" defer></script>
+  <script src="js/globe.js?v=20261127" type="module"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French and math, taught by volunteers.", "knowsAbout": ["English", "French", "Math"], "areaServed": ["Canada", "United States", "China"]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,67 +48,48 @@
   </header>
 
   <main id="main">
-    <h1 class="visually-hidden">PMTK: free tutoring in English, French and math</h1>
-
-    <!-- Scroll story: a stuck homework page folds into a plane and flies -->
-    <section class="scene" data-scene aria-label="Introduction">
-      <div class="scene__stage">
-        <canvas class="scene__trail" aria-hidden="true"></canvas>
-        <canvas class="scene__gl" aria-hidden="true"></canvas>
-        <div class="scene__copy">
-          <div class="wrap">
-            <p class="phase mega" data-phase="0 0.2" aria-hidden="true">Stuck?</p>
-            <p class="phase mega" data-phase="0.26 0.56" aria-hidden="true"><span class="hl">Unstuck.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></p>
-            <div class="phase phase--end" data-phase="0.64 1">
-              <h2 class="big">Free<br><em>tutoring.</em></h2>
-              <span class="hand">English · French · Math</span>
-              <div class="actions">
-                <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn--ghost" href="classes.html">See classes</a>
-              </div>
-            </div>
+    <!-- Hero: one short animation, a dotted globe with our countries and paper planes -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="small-caps hero__k" data-reveal>Nonprofit · Free · Online</p>
+          <h1 class="big hero__title" id="hero-title" data-reveal style="--i:1">Free tutoring for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span> student.</h1>
+          <span class="hand hero__hand" data-reveal style="--i:2">English · French · Math</span>
+          <div class="hero__actions" data-reveal style="--i:3">
+            <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="classes.html">See classes</a>
           </div>
         </div>
-        <div class="scene__hint" aria-hidden="true">Scroll<i></i></div>
-      </div>
-    </section>
-
-    <!-- How: pinned; the three lines play in sequence -->
-    <section class="how" data-how aria-label="How it works">
-      <div class="how__stage">
-        <div class="wrap">
-          <p class="how__line big"><span class="how__num">01</span>Pick a <em>class.</em></p>
-          <p class="how__line big"><span class="how__num">02</span>Save your spot.</p>
-          <p class="how__line big"><span class="how__num">03</span><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></p>
+        <div class="globe" data-globe role="img" aria-label="A globe with Canada, the United States and China lit up, and paper planes flying between them">
+          <canvas aria-hidden="true"></canvas>
+          <div class="globe__labels" data-globe-labels aria-hidden="true"></div>
+          <p class="globe__hint" aria-hidden="true">Drag to spin</p>
         </div>
       </div>
     </section>
 
-    <!-- Subjects: pinned 3D chapters -->
-    <section class="subjects" data-subjects aria-label="Subjects">
-      <div class="subjects__stage">
-        <canvas class="subjects__gl" aria-hidden="true"></canvas>
-        <div class="wrap subjects__copy">
-          <div class="sub" data-sub>
-            <p class="small-caps sub__k">Subject 01</p>
-            <h2 class="mega">English.</h2>
-            <span class="hand">Read it. Write it.</span>
-          </div>
-          <div class="sub" data-sub>
-            <p class="small-caps sub__k">Subject 02</p>
-            <h2 class="mega">French.</h2>
-            <span class="hand">Bonjour, ça va ?</span>
-          </div>
-          <div class="sub" data-sub>
-            <p class="small-caps sub__k">Subject 03</p>
-            <h2 class="mega">Math.</h2>
-            <span class="hand">Step by step.</span>
-          </div>
-        </div>
-        <ol class="sub-dots" aria-hidden="true">
-          <li data-sub-dot>English</li><li data-sub-dot>French</li><li data-sub-dot>Math</li>
+    <!-- Why we exist -->
+    <section class="mission" aria-labelledby="mission-title">
+      <div class="wrap">
+        <p class="small-caps mission__k" data-reveal>Why we exist</p>
+        <h2 class="mission__text" id="mission-title" data-reveal style="--i:1">PMTK is a nonprofit with one goal: <em>free tutoring for every student who needs it.</em> Volunteers teach small online classes, so where you live or what you can pay never gets in the way.</h2>
+        <dl class="stats">
+          <div class="stat" data-reveal style="--i:1"><dt>Students helped</dt><dd><b data-count="1000" data-suffix="+">1,000+</b></dd></div>
+          <div class="stat" data-reveal style="--i:2"><dt>Countries</dt><dd><b data-count="3">3</b><span class="hand">Canada · United States · China</span></dd></div>
+          <div class="stat" data-reveal style="--i:3"><dt>Cost to families</dt><dd><b>$0</b><span class="hand">always</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="steps-title">How it works</h2>
+        <ol class="steps__list" role="list">
+          <li class="steps__line big" data-reveal><span class="how__num">01</span>Pick a <em>class.</em></li>
+          <li class="steps__line big" data-reveal><span class="how__num">02</span>Save your spot.</li>
+          <li class="steps__line big" data-reveal><span class="how__num">03</span><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></li>
         </ol>
-        <div class="sub-bar" aria-hidden="true"><i></i></div>
       </div>
     </section>
 
@@ -125,39 +105,17 @@
     </section>
 
     <!-- Classes -->
-    <section class="fan" data-fan-pin aria-labelledby="classes-title">
-      <div class="fan__stage">
-        <div class="wrap">
-          <div class="fan__head">
-            <h2 class="big" id="classes-title">Classes.</h2>
-            <a class="btn btn--ghost" href="classes.html">All classes <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <div class="fan__deck" data-fan data-class-cards>
-            <a class="icard" href="classes.html?subject=english">
-              <span class="icard__tag">English</span>
-              <h3>Essay Help</h3>
-              <span class="icard__meta">Plan it, write it,<br>fix it</span>
-              <span class="icard__go" aria-hidden="true">→</span>
-            </a>
-            <a class="icard" href="classes.html?subject=english">
-              <span class="icard__tag">English</span>
-              <h3>General Help</h3>
-              <span class="icard__meta">Whatever<br>you need</span>
-              <span class="icard__go" aria-hidden="true">→</span>
-            </a>
-            <a class="icard" href="classes.html?subject=french">
-              <span class="icard__tag">French</span>
-              <h3>Basic Help</h3>
-              <span class="icard__meta">Beginners<br>welcome</span>
-              <span class="icard__go" aria-hidden="true">→</span>
-            </a>
-            <a class="icard" href="classes.html?subject=math">
-              <span class="icard__tag">Math</span>
-              <h3>Math Help</h3>
-              <span class="icard__meta">Up to grade 10<br>Homework &amp; tests</span>
-              <span class="icard__go" aria-hidden="true">→</span>
-            </a>
-          </div>
+    <section class="home-classes" aria-labelledby="classes-title">
+      <div class="wrap">
+        <div class="fan__head">
+          <h2 class="big" id="classes-title" data-reveal>Classes.</h2>
+          <a class="btn btn--ghost" href="classes.html" data-reveal>All classes <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="cards" data-class-cards>
+          <a class="icard" href="classes.html?subject=english"><span class="icard__tag">English</span><h3>Essay Help</h3><span class="icard__meta">Plan it, write it,<br>fix it</span><span class="icard__go" aria-hidden="true">→</span></a>
+          <a class="icard" href="classes.html?subject=english"><span class="icard__tag">English</span><h3>General Help</h3><span class="icard__meta">Whatever<br>you need</span><span class="icard__go" aria-hidden="true">→</span></a>
+          <a class="icard" href="classes.html?subject=french"><span class="icard__tag">French</span><h3>Basic Help</h3><span class="icard__meta">Beginners<br>welcome</span><span class="icard__go" aria-hidden="true">→</span></a>
+          <a class="icard" href="classes.html?subject=math"><span class="icard__tag">Math</span><h3>Math Help</h3><span class="icard__meta">Up to grade 10<br>Homework &amp; tests</span><span class="icard__go" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

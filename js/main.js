@@ -23,14 +23,9 @@
   const io = "IntersectionObserver" in window && !reduce
     ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.15 })
     : null;
-  $$("[data-reveal], [data-inview], .hl:not(.phase .hl):not(.how .hl)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+  $$("[data-reveal], [data-inview], .hl, .cards").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
 
   /* ---------- scroll-linked elements ---------- */
-  const how = $("[data-how]");
-  const howLines = how ? $$(".how__line", how) : [];
-  const fanPin = $("[data-fan-pin]");
-  const fan = $("[data-fan]");
-  const pinProgress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   const rows = $$("[data-marquee]").map((el) => ({ el, dir: +el.dataset.marquee, x: 0, w: 0 }));
   // duplicate marquee content for a seamless loop
   rows.forEach((r) => { const s = r.el.firstElementChild; r.el.append(s.cloneNode(true), s.cloneNode(true)); });
@@ -56,22 +51,6 @@
       else if (y < lastY - 3 || y < 200) header.classList.remove("is-hidden");
     }
 
-    // how: pinned — each line slides in on its own stretch of scroll
-    if (how && !reduce) {
-      const P = pinProgress(how);
-      howLines.forEach((el, i) => {
-        const p = easeOut(seg(P, 0.04 + i * 0.27, 0.04 + i * 0.27 + 0.26));
-        el.style.setProperty("--p", p.toFixed(4));
-        if (p > 0.95) $(".hl", el)?.classList.add("is-in");
-      });
-    }
-
-    // classes: index cards fan out across the pinned stretch
-    if (fanPin && fan && !reduce) {
-      const P = innerWidth > 760 ? pinProgress(fanPin) : 1;
-      fan.style.setProperty("--p", easeOut(seg(P, 0.05, 0.75)).toFixed(4));
-    }
-
     // marquee: steady drift + scroll velocity
     rows.forEach((r) => {
       if (!r.w) return;
@@ -84,6 +63,26 @@
     lastY = y;
   }
   requestAnimationFrame(tick);
+
+  /* ---------- numbers count up when they scroll into view ---------- */
+  const countUp = (el) => {
+    const to = +el.dataset.count, suffix = el.dataset.suffix || "";
+    const fmt = (n) => n.toLocaleString("en-US") + suffix;
+    const t0 = performance.now(), dur = 1600;
+    const step = (now) => {
+      const k = easeOut(clamp((now - t0) / dur));
+      el.textContent = fmt(Math.round(to * k));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = fmt(0);
+    requestAnimationFrame(step);
+  };
+  if ("IntersectionObserver" in window && !reduce) {
+    const cio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    $$("[data-count]").forEach((el) => cio.observe(el));
+  }
 
   /* ---------- buttons: marker fill starts where the pointer enters ---------- */
   $$(".btn").forEach((b) => b.addEventListener("pointerenter", (e) => {
