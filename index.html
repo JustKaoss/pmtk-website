@@ -25,15 +25,15 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261128">
+  <link rel="stylesheet" href="css/styles.css?v=20261128b">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261126" defer></script>
   <script src="js/classes.js?v=20261128" defer></script>
-  <script src="js/main.js?v=20261128" defer></script>
+  <script src="js/main.js?v=20261128b" defer></script>
   <script src="js/globe.js?v=20261127" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French, math and science, taught by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States", "China"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. No fees, no catch. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian fills in the sign-up, or the student does with their permission."}}, {"@type": "Question", "name": "How do online classes work?", "acceptedAnswer": {"@type": "Answer", "text": "A volunteer tutor teaches a small group live, online. We email you the class time and the link before the first class, so all you need is a device and an internet connection."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set class times, most of them weekly. The classes page lists every time with its dates and the spots left, shown in your own time zone. You pick one when you sign up."}}, {"@type": "Question", "name": "What if a time is full?", "acceptedAnswer": {"@type": "Answer", "text": "Join the waitlist for that time, or pick another one. We'll email you the moment a spot opens. If no time works, sign up anyway and we'll email you when a new one opens."}}, {"@type": "Question", "name": "Who teaches the classes?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers who want to help others learn. Want to teach? Apply to volunteer."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. An account just lets you see your classes in one place and sign up faster. Make an account with the same email you sign up with."}}, {"@type": "Question", "name": "How do I cancel or change a class?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to any email from us, or send us a message, and we'll sort it out."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. No fees, no catch. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian fills in the sign-up, or the student does with their permission."}}, {"@type": "Question", "name": "How do online classes work?", "acceptedAnswer": {"@type": "Answer", "text": "A volunteer tutor teaches a small group live, online. We email you the class time and the link before the first class, so all you need is a device and an internet connection."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set class times, most of them weekly. The classes page lists every time with its dates and the spots left, shown in your own time zone. You pick one when you sign up."}}, {"@type": "Question", "name": "What if a time is full?", "acceptedAnswer": {"@type": "Answer", "text": "Join the waitlist for that time, or pick another one. We'll email you the moment a spot opens. If no time works, sign up anyway and we'll email you when a new one opens."}}, {"@type": "Question", "name": "Who teaches the classes?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers who want to help others learn. Want to teach? Apply to volunteer."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for classes. A free account (Google or email, a few seconds) is how you see your classes, times and spot status in My classes. Volunteers don't need one."}}, {"@type": "Question", "name": "How do I cancel or change a class?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to any email from us, or send us a message, and we'll sort it out."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,6 +65,7 @@
             <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn--ghost" href="classes.html">See classes</a>
           </div>
+          <p class="hero__vol" data-reveal style="--i:4">Want to teach? <a class="text-link" href="volunteer.html">Volunteer with us</a></p>
         </div>
         <div class="globe" data-globe role="img" aria-label="A globe with Canada, the United States and China lit up, and paper planes flying between them">
           <canvas aria-hidden="true"></canvas>
@@ -160,7 +161,7 @@
           </details>
           <details class="faq__item">
             <summary>Do I need an account?</summary>
-            <p>No. An account just lets you see your classes in one place and sign up faster. <a class="text-link" href="account.html">Make an account</a> with the same email you sign up with.</p>
+            <p>Yes, for classes. A free account (Google or email, a few seconds) is how you see your classes, times and spot status in <a class="text-link" href="account.html">My classes</a>. Volunteers don't need one.</p>
           </details>
           <details class="faq__item">
             <summary>How do I cancel or change a class?</summary>

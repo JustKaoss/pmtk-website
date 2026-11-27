@@ -120,6 +120,15 @@
   async function send(form) {
     if (form.elements._gotcha?.value) return;
     const fields = collect(form);
+    // Class sign-ups need a signed-in account (signup-gate.js); the script checks the token and reads the reply.
+    if (form.id === "signup-form" && CFG.sheets) {
+      const token = await window.PMTK_AUTH?.token();
+      if (!token) throw Object.assign(new Error("signed out"), { code: "signed out" });
+      const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "signup", idToken: token, fields }) });
+      const data = await res.json();
+      if (!data.ok) throw Object.assign(new Error(data.error || "failed"), { code: data.error });
+      return;
+    }
     if (CFG.sheets) {
       // Google Apps Script web app: the reply is opaque (no-cors), so a network error is the only failure we can see.
       await fetch(CFG.sheets, { method: "POST", mode: "no-cors", body: new URLSearchParams(fields) });
@@ -157,8 +166,14 @@
       btn.setAttribute("aria-busy", "true");
       if (status) { status.textContent = ""; status.classList.remove("is-error"); }
       try { await send(form); onSuccess(form); }
-      catch {
-        if (status) { status.innerHTML = `Didn't send. Try again or email <a class="text-link" href="mailto:${CFG.email}">${CFG.email}</a>.`; status.classList.add("is-error"); }
+      catch (err) {
+        const signedOut = ["signed out", "unverified", "account required"].includes(err?.code);
+        if (status) {
+          status.innerHTML = signedOut
+            ? `Your sign-in ran out. <a class="text-link" href="${location.pathname.split("/").pop()}${location.search}">Refresh the page</a>, sign in again, and send it.`
+            : `Didn't send. Try again or email <a class="text-link" href="mailto:${CFG.email}">${CFG.email}</a>.`;
+          status.classList.add("is-error");
+        }
       } finally { btn.removeAttribute("aria-busy"); }
     });
   }
@@ -227,6 +242,17 @@
   paintAccount();
   addEventListener("pmtk:account", paintAccount);
   addEventListener("storage", (e) => { if (e.key === "pmtk-account") paintAccount(); });
+
+  /* ---------- phones: "Join a class" and "Volunteer" always one tap away ---------- */
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (!/^(signup|volunteer)\.html$/.test(page)) {
+    const bar = document.createElement("nav");
+    bar.className = "mbar";
+    bar.setAttribute("aria-label", "Get started");
+    bar.innerHTML = `<a class="btn" href="signup.html">Join a class</a><a class="btn btn--ghost" href="volunteer.html">Volunteer</a>`;
+    document.body.append(bar);
+    document.body.classList.add("has-mbar");
+  }
 
   if (CFG.email) $$("[data-email-link]").forEach((a) => { a.href = `mailto:${CFG.email}`; a.textContent = CFG.email; });
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

@@ -17,7 +17,17 @@ const FLAG = "pmtk-account";
 
 const auth = getAuth(initializeApp(CFG.firebase));
 auth.useDeviceLanguage();
-const actionSettings = () => ({ url: new URL("account.html", location.href).href });
+// ?next=signup.html?... : where to go once signed in (only our own pages, never another site).
+const NEXT = (() => {
+  const n = new URLSearchParams(location.search).get("next") || "";
+  return /^[a-z0-9-]+\.html(\?[^#\s<>"']*)?$/i.test(n) ? n : "";
+})();
+const actionSettings = () => {
+  const u = new URL("account.html", location.href);
+  if (NEXT) u.searchParams.set("next", NEXT);
+  return { url: u.href };
+};
+if (NEXT) $$("[data-next-note]").forEach((el) => (el.hidden = false));
 
 /* ---------- views ---------- */
 let view = "loading";
@@ -306,6 +316,7 @@ function route(user) {
   $$("[data-user-email]").forEach((n) => (n.textContent = user.email || ""));
   if (!user.emailVerified) { show("verify"); return; }
   saveFlag(user);
+  if (NEXT) { location.replace(NEXT); return; }
   const first = (user.displayName || "").trim().split(/\s+/)[0] || "there";
   $("[data-user-first]").textContent = first;
   const google = user.providerData.some((p) => p.providerId === "google.com");

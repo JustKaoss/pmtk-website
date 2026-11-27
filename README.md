@@ -24,7 +24,7 @@ Add a time: fill in a new row and tick it. It appears on the site within about 2
 
 The website shows each time with a calendar date, e.g. "Tuesdays · 4:30–5:30 PM EST · Weekly · starts Tue, Dec 8, 2026 · 6 spots left". A subject with no times shows "New times coming soon", and families can still sign up so you can email them when one opens.
 
-**Sign-up form:** families pick a subject, write what the student needs help with (shown in the **Needs help with** column), pick a time (or "None of these times work"), then fill in the student and parent details. After signing up they can add the class dates to their calendar.
+**Sign-up form:** families make a free account (or sign in), then pick a subject, write what the student needs help with (shown in the **Needs help with** column), pick a time (or "None of these times work"), then fill in the student and parent details. After signing up they can add the class dates to their calendar.
 
 A sign-up takes a spot while its Status is New, Contacted, Scheduled or Active. Set it to **Done** or **Waitlist** to free the spot. To move someone off the waitlist, change their Status to **Contacted**. Sign-ups with no time picked come in as **Waitlist** with Class time "No time picked yet".
 
@@ -49,10 +49,11 @@ Use the **Status** dropdown to track people: New → Contacted → Scheduled →
 ## Parent accounts
 Parents can sign in with **Google** or **email + password** on `account.html` (header: "Sign in" / "My classes").
 
+**An account is required to sign up for a class** (volunteers and contact messages don't need one). `signup.html` first shows "First, a free account": Continue with Google (one tap), or Use my email (goes to `account.html`, which sends them straight back to the sign-up once their email is verified, keeping the subject and time they picked). The script checks the sign-in with Google before saving, and the class's Contact email is always the account's email, so nobody can sign up under someone else's email, and every class shows up in that parent's My classes. Sign-ups sent without a valid sign-in are refused.
+
 - **My classes** lists every class sign-up whose *Contact email* matches the parent's account email, with the subject, the class time in their time zone, and a friendly status: New/Contacted → "Spot saved", Scheduled → "Scheduled", Active → "In class", Waitlist → "Waitlist", Done → "Finished". Change the Status in the sheet and the parent sees it next time they look.
 - Email accounts must click a verification link before they see anything, so nobody can see another family's classes by typing their email.
-- When signed in, the sign-up form fills in the parent's name and email for them.
-- Someone signed up with a different email? Change their *Contact email* in the sheet to their account email.
+- The sign-up form fills in the parent's name and locks the email to their account email.
 - Accounts are run by **Firebase Authentication** (project `pmtk-39402`, in the same Google account as the Apps Script). See or remove accounts at console.firebase.google.com → PMTK → Authentication → Users. Passwords never touch PMTK.
 - The sign-in settings are in `js/config.js` (`firebase`). These values are public by design. What protects accounts is **Authentication → Settings → Authorized domains**: if the site ever moves to a new web address (e.g. your own domain), add it there or Google sign-in will stop working on it.
 
