@@ -1,0 +1,14 @@
+{
+  "name": "PMTK — Free tutoring",
+  "short_name": "PMTK",
+  "description": "Free online small-group tutoring in English, French and math.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#F6F1E7",
+  "theme_color": "#F6F1E7",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

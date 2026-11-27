@@ -519,3 +519,19 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   .js .steps__line[data-reveal], .js .cards .icard { translate: none !important; opacity: 1 !important; }
 }
+
+/* ---------- FAQ ---------- */
+.faq { padding-block: clamp(90px, 10vw, 150px); border-top: 1.5px solid var(--ink); }
+.faq__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.faq__more { margin-top: 18px; color: var(--ink-soft); }
+.faq__list { border-top: 1px solid var(--paper-3); }
+.faq__item { border-bottom: 1px solid var(--paper-3); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 64px; padding: 16px 0; font-family: var(--f-display); font-size: clamp(1.3rem, 1.1rem + .6vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) center / 12px 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.5px 12px no-repeat; transition: rotate .45s var(--ease-out), background-color .3s; }
+.faq__item[open] summary::after { rotate: 45deg; background-color: var(--marker); }
+.faq__item summary:hover::after { background-color: color-mix(in srgb, var(--marker) 30%, transparent); }
+.faq__item p { padding: 0 48px 22px 0; color: var(--ink-soft); max-width: 60ch; }
+.faq__item[open] p { animation: faqIn .5s var(--ease-out); }
+@keyframes faqIn { from { opacity: 0; translate: 0 -6px; } }
+@media (max-width: 860px) { .faq__grid { grid-template-columns: 1fr; } .faq__item p { padding-right: 0; } }
