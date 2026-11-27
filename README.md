@@ -60,6 +60,16 @@ Volunteers make a free account before applying (same as families), so their acco
 
 To give a volunteer a class, put their account email in **Tutor email** on that class time's row. When they sign in, their account shows **Classes you teach**: the schedule in their time zone, the Zoom details, the **Lesson plan**, and each approved student's name, grade, confidence and what they need help with. Tutors never see parents' emails or phone numbers. An approved volunteer with no class yet sees "No class is assigned to you yet"; one you haven't approved sees "We're reviewing your application".
 
+## Volunteer hours and certificates
+After each class a volunteer teaches (anyone in that class time's **Tutor email**), the script adds a row to the **Volunteer hours** tab within the hour: date, volunteer name and email, subject, class, time and hours (from the class's start and end time).
+
+- Check they really taught it, then tick **Verified**. The row gets a **Certificate no.** (PMTK-2026-001, -002…, numbered per year) and today's date as **Date issued**.
+- The volunteer then sees that day in their account under **Volunteer hours**, with a **Certificate** button. It opens `certificate.html` with your PMTK Community Service certificate filled in: their name, the date, hours, role ("Volunteer Tutor, Math"), what they did, date issued and certificate number. They print it or save it as a PDF (US Letter, one page).
+- Unticked days show "Waiting to be verified". Only the volunteer themself can open their certificates (they must be signed in).
+- Fix the **Volunteer name** or **Hours** in the sheet if needed; the certificate always uses what's in the sheet. Unticking Verified hides the certificate but keeps its number.
+- If someone asks you to confirm a certificate, look up its number in the Volunteer hours tab.
+- The certificate's header and signature lines are set in `js/config.js` → `certificate` (organization line, address, phone, website, signer name and title). Leave one empty to leave it off.
+
 ## Parent accounts
 Parents can sign in with **Google** or **email + password** on `account.html` (header: "Sign in" / "My classes").
 

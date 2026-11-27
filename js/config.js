@@ -18,5 +18,15 @@ window.PMTK_CONFIG = {
     authDomain: "pmtk-39402.firebaseapp.com",
     projectId: "pmtk-39402",
     appId: "1:193562932029:web:ba7d4d5c29c8aa3bfacb54"
+  },
+
+  // Community service certificate (certificate.html). Leave a line "" to leave it off the certificate.
+  certificate: {
+    orgLine: "Free online tutoring",                        // next to "Nonprofit Organization" under PMTK
+    address: "Online classes · Canada · United States · China",
+    phone: "",                                               // e.g. "(555) 123-4567"
+    website: "justkaoss.github.io/pmtk-website",
+    signer: "",                                              // supervisor's full name; "" prints "PMTK Volunteer Program"
+    signerTitle: ""                                          // e.g. "Founder" or "Volunteer Coordinator"
   }
 };

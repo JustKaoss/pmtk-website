@@ -341,6 +341,7 @@ function renderTeach(t, parentCount) {
     list.replaceChildren(el("p", "class-empty", t.approved
       ? "You're an approved PMTK volunteer. No class is assigned to you yet. We'll email you when there is one, and it'll show up here."
       : "Thanks for applying to teach. We're reviewing your application and will email you. Once you're approved and given a class, it shows up here."));
+    if (t.hours?.length) list.append(hoursBox(t.hours));
     return;
   }
   const S = window.PMTK_SCHEDULE;
@@ -383,6 +384,41 @@ function renderTeach(t, parentCount) {
     ul.append(li);
   });
   list.replaceChildren(ul);
+  if (t.hours?.length) list.append(hoursBox(t.hours));
+}
+
+/* ---------- volunteers: hours taught + community service certificates ---------- */
+const dayLabel = (ymd) => {
+  const [y, m, d] = String(ymd).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" });
+};
+const hrs = (h) => { const r = Math.round((+h || 0) * 100) / 100; return Number.isInteger(Math.round(r * 100) / 10) ? r.toFixed(1) : r.toFixed(2); };
+function hoursBox(hours) {
+  const box = el("section", "hours");
+  const total = hours.filter((h) => h.verified).reduce((s, h) => s + (+h.hours || 0), 0);
+  const head = el("div", "hours__head");
+  head.append(el("h3", null, "Volunteer hours"), el("span", "hours__total", `${hrs(total)} verified ${Math.round(total * 100) === 100 ? "hour" : "hours"}`));
+  box.append(head, el("p", "hours__note", "After each class you teach, PMTK checks it and marks it verified. Then you can print a community service certificate for that day."));
+  const ul = el("ul", "hours__list");
+  ul.setAttribute("role", "list");
+  hours.forEach((h) => {
+    const li = el("li", "hours__row");
+    const info = el("div");
+    info.append(el("b", null, dayLabel(h.date)), el("span", null, [h.subject, h.time, `${hrs(h.hours)} h`].filter(Boolean).join(" · ")));
+    li.append(info);
+    if (h.verified && h.certNo) {
+      const a = el("a", "btn btn--sm", "Certificate");
+      a.href = `certificate.html?no=${encodeURIComponent(h.certNo)}`;
+      a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", `Certificate for ${dayLabel(h.date)} (${h.certNo})`);
+      li.append(a);
+    } else {
+      li.append(el("span", "pill pill--wait", "Waiting to be verified"));
+    }
+    ul.append(li);
+  });
+  box.append(ul);
+  return box;
 }
 
 /* ---------- route on sign-in state ---------- */

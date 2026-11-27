@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Service Certificate — PMTK</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6F1E7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/certificate.css?v=20261128d">
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="js/config.js?v=20261128" defer></script>
+  <script src="js/certificate.js?v=20261128b" type="module"></script>
+</head>
+<body>
+  <!-- Toolbar (not printed) -->
+  <div class="bar">
+    <a class="bar__back" href="account.html">← My account</a>
+    <button class="bar__print" type="button" data-print hidden>Print or save as PDF</button>
+  </div>
+
+  <p class="msg" data-msg>Loading your certificate…</p>
+
+  <div class="stage" data-stage hidden>
+    <article class="page" data-page aria-label="Certificate of Community Service">
+      <div class="frame">
+        <header class="org">
+          <p class="org__name">PMTK</p>
+          <p class="org__line"><span data-c="orgLine"></span><span class="dot" data-if="orgLine"> · </span>Nonprofit Organization</p>
+          <p class="org__line org__small" data-c="address"></p>
+          <p class="org__line org__small" data-c="contact"></p>
+        </header>
+        <hr class="rule">
+
+        <p class="kicker">Certificate of</p>
+        <h1 class="title">Community Service</h1>
+        <p class="sub">Verification of Volunteer Hours</p>
+
+        <p class="certifies">This certifies that</p>
+        <p class="name" data-c="name"></p>
+        <p class="lead">has completed volunteer community service with PMTK as recorded below.</p>
+
+        <section class="facts">
+          <div class="facts__row">
+            <div class="cell"><span class="label">Service start date</span><b data-c="start"></b></div>
+            <div class="cell"><span class="label">Service through</span><b data-c="end"></b></div>
+            <div class="cell cell--total"><span class="label">Total volunteer hours</span><b><span data-c="hours"></span> <small>hours</small></b></div>
+          </div>
+          <div class="facts__more">
+            <span class="label">Volunteer role</span>
+            <p data-c="role"></p>
+            <span class="label">Service performed</span>
+            <p data-c="service"></p>
+          </div>
+        </section>
+
+        <p class="statement">I certify that the volunteer named above completed the hours recorded on this certificate in unpaid service to PMTK, that the service was performed under the supervision of PMTK staff or designated volunteer leaders, and that our attendance records for this service are available for verification upon request.</p>
+
+        <footer class="sign">
+          <div class="sign__col">
+            <span class="sign__line"></span>
+            <b data-c="signer"></b>
+            <span data-c="signerTitle"></span>
+            <i>Authorized signature</i>
+          </div>
+          <div class="sign__col sign__col--right">
+            <span class="sign__line"></span>
+            <b data-c="issued"></b>
+            <span>Date issued</span>
+            <i>Certificate No. <span data-c="certNo"></span></i>
+          </div>
+        </footer>
+
+        <p class="verify">To verify this certificate, contact PMTK at <span data-c="verifyContact"></span>. Please quote the certificate number.</p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

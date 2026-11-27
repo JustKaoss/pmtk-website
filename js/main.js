@@ -243,6 +243,12 @@
   addEventListener("pmtk:account", paintAccount);
   addEventListener("storage", (e) => { if (e.key === "pmtk-account") paintAccount(); });
 
+  /* ---------- page fades: a page that opts out (the certificate) just skips the fade, quietly ---------- */
+  ["pageswap", "pagereveal"].forEach((type) => addEventListener(type, (e) => {
+    const t = e.viewTransition;
+    if (t) [t.ready, t.finished, t.updateCallbackDone].forEach((pr) => pr?.catch(() => {}));
+  }));
+
   /* ---------- phones: "Join a class" and "Volunteer" always one tap away ---------- */
   const page = location.pathname.split("/").pop() || "index.html";
   if (!/^(signup|volunteer)\.html$/.test(page)) {
