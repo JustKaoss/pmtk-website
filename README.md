@@ -29,6 +29,10 @@ Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **V
 
 **Welcome emails:** everyone who signs up instantly gets a short email from your Gmail ("You're in: Math Help", or a waitlist version if the class is full; volunteers and contact messages get a thank-you). Replies come to you. To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`; to turn them off, set `WELCOME_EMAILS = false`. Then deploy a new version. Gmail lets a free account send about 100 of these a day.
 
+**Spam and duplicates:** the script only saves the fields each form really has (junk can't add columns to your sheet), ignores a repeat from the same email for the same thing within 10 minutes (double taps, refreshes; siblings in the same class still both save), and keeps saving entries even after Gmail's daily email limit is reached.
+
+**FAQ:** the questions on the home page are plain text in the "Questions" section of `index.html`. If you change one, also change the matching text in the `FAQPage` block near the top of the file (Google shows it in search results).
+
 **Replying to people:** the notification email you get for each sign-up has its Reply-To set to the family's email, so just press Reply.
 
 Use the **Status** dropdown to track people: New → Contacted → Scheduled → Active → Done, plus **Waitlist** (each has its own colour). Use **Notes** for anything your team wants to remember; the website never shows it to anyone.
