@@ -19,11 +19,20 @@
     }));
   }
 
-  /* ---------- reveal on enter ---------- */
-  const io = "IntersectionObserver" in window && !reduce
+  // When motion.js (GSAP) is running, smooth scroll runs on GSAP's clock so scroll animations never
+  // read a stale position: one loop drives both, and ScrollTrigger updates on every Lenis scroll.
+  const gsapDrivesScroll = !!(lenis && window.PMTK_MOTION && window.gsap && window.ScrollTrigger);
+  if (gsapDrivesScroll) {
+    lenis.on("scroll", window.ScrollTrigger.update);
+    window.gsap.ticker.add((t) => lenis.raf(t * 1000)); // ticker time is seconds, Lenis wants ms
+    window.gsap.ticker.lagSmoothing(0);
+  }
+
+  /* ---------- reveal on enter (CSS; used when GSAP didn't load) ---------- */
+  const io = "IntersectionObserver" in window && !reduce && !window.PMTK_MOTION
     ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.15 })
     : null;
-  $$("[data-reveal], [data-inview], .hl, .cards").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+  if (!window.PMTK_MOTION) $$("[data-reveal], [data-inview], .hl, .cards").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
 
   /* ---------- scroll-linked elements ---------- */
   const rows = $$("[data-marquee]").map((el) => ({ el, dir: +el.dataset.marquee, x: 0, w: 0 }));
@@ -39,7 +48,7 @@
 
   function tick(now) {
     requestAnimationFrame(tick);
-    lenis?.raf(now);
+    if (!gsapDrivesScroll) lenis?.raf(now);
     const y = scrollY, vh = innerHeight;
     const dt = Math.min(64, now - prev); prev = now;
     velocity += ((y - lastY) / Math.max(dt, 1) - velocity) * 0.2;

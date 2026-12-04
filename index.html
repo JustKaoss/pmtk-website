@@ -24,14 +24,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261128g">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261204b">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
   <script src="js/classes.js?v=20261128" defer></script>
-  <script src="js/main.js?v=20261128d" defer></script>
-  <script src="js/globe.js?v=20261127" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="js/motion.js?v=20261204b" defer></script>
+  <script src="js/main.js?v=20261204" defer></script>
+  <script src="js/globe.js?v=20261203b" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French, math and science, taught by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States", "China"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. No fees, no catch. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian fills in the sign-up, or the student does with their permission."}}, {"@type": "Question", "name": "How do online classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Classes are live on Google Meet: a volunteer tutor and a small group. We email you the Google Meet link before your first class, and it is in My classes too. All you need is a computer, tablet or phone with internet, signed in to a Google account (a parent's is fine)."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set class times, most of them weekly. The classes page lists every time with its dates and the spots left, shown in your own time zone. You pick one when you sign up."}}, {"@type": "Question", "name": "What if a time is full?", "acceptedAnswer": {"@type": "Answer", "text": "Join the waitlist for that time, or pick another one. We'll email you the moment a spot opens. If no time works, sign up anyway and we'll email you when a new one opens."}}, {"@type": "Question", "name": "Who teaches the classes?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers who want to help others learn. Once approved, tutors sign in to see their classes, students and lesson plan. Want to teach? Apply to volunteer."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A free account (Google or email, a few seconds) is how families see their classes, times and Google Meet link in My classes, and how volunteers see the classes they teach. Use a personal email (like Gmail), not a school one: school email systems often block our emails."}}, {"@type": "Question", "name": "How do I cancel or change a class?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to any email from us, or send us a message, and we'll sort it out."}}]}</script>
 </head>
@@ -54,19 +58,20 @@
   </header>
 
   <main id="main">
-    <!-- Hero: one short animation, a dotted globe with our countries and paper planes -->
+    <!-- Hero: a calm, centered opening; the globe sits below and grows as you scroll -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="small-caps hero__k" data-reveal>Nonprofit · Free · Online</p>
-          <h1 class="big hero__title" id="hero-title" data-reveal style="--i:1">Free tutoring for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span> student.</h1>
-          <span class="hand hero__hand" data-reveal style="--i:2">English · French · Math · Science</span>
-          <div class="hero__actions" data-reveal style="--i:3">
-            <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="classes.html">See classes</a>
-          </div>
-          <p class="hero__vol" data-reveal style="--i:4">Want to teach? <a class="text-link" href="volunteer.html">Volunteer with us</a></p>
+      <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap hero__copy">
+        <p class="small-caps hero__k" data-reveal>Nonprofit · Free · Online</p>
+        <h1 class="hero__title" id="hero-title" data-reveal style="--i:1">Free tutoring for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span> student.</h1>
+        <p class="hero__sub" data-reveal style="--i:2">English, French, math and science. Small live classes with volunteer tutors, wherever you live.</p>
+        <div class="hero__actions" data-reveal style="--i:3">
+          <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="classes.html">See classes</a>
         </div>
+        <p class="hero__vol" data-reveal style="--i:4">Want to teach? <a class="text-link" href="volunteer.html">Volunteer with us</a></p>
+      </div>
+      <div class="hero__stage">
         <div class="globe" data-globe role="img" aria-label="A globe with Canada, the United States and China lit up, and paper planes flying between them">
           <canvas aria-hidden="true"></canvas>
           <div class="globe__labels" data-globe-labels aria-hidden="true"></div>
@@ -81,33 +86,74 @@
         <p class="small-caps mission__k" data-reveal>Why we exist</p>
         <h2 class="mission__text" id="mission-title" data-reveal style="--i:1">PMTK is a nonprofit with one goal: <em>free tutoring for every student who needs it.</em> Volunteers teach small classes live on Google Meet, so where you live or what you can pay never gets in the way.</h2>
         <dl class="stats">
-          <div class="stat" data-reveal style="--i:1"><dt>Students helped</dt><dd><b data-count="1000" data-suffix="+">1,000+</b></dd></div>
-          <div class="stat" data-reveal style="--i:2"><dt>Countries</dt><dd><b data-count="3">3</b><span class="hand">Canada · United States · China</span></dd></div>
-          <div class="stat" data-reveal style="--i:3"><dt>Cost to families</dt><dd><b>$0</b><span class="hand">always</span></dd></div>
+          <div class="stat" data-reveal style="--i:1"><dt>Students helped</dt><dd><b data-count="1000" data-suffix="+">1,000+</b><span class="stat__note">and counting</span></dd></div>
+          <div class="stat" data-reveal style="--i:2"><dt>Countries</dt><dd><b data-count="3">3</b><span class="stat__note">Canada, the United States and China</span></dd></div>
+          <div class="stat" data-reveal style="--i:3"><dt>Cost to families</dt><dd><b>$0</b><span class="stat__note">Always. No fees, no catch.</span></dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="steps" aria-labelledby="steps-title">
-      <div class="wrap">
-        <h2 class="visually-hidden" id="steps-title">How it works</h2>
-        <ol class="steps__list" role="list">
-          <li class="steps__line big" data-reveal><span class="how__num">01</span>Pick a <em>class.</em></li>
-          <li class="steps__line big" data-reveal><span class="how__num">02</span>Save your spot.</li>
-          <li class="steps__line big" data-reveal><span class="how__num">03</span><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></li>
+    <!-- How it works: a pinned scroll scene on wide screens; a simple list everywhere else.
+         The pictures are drawn in HTML/CSS (placeholders); swap in real screenshots or photos any time. -->
+    <section class="how" aria-labelledby="how-title">
+      <div class="wrap how__head">
+        <p class="small-caps how__k" data-reveal>How it works</p>
+        <h2 class="big how__title" id="how-title" data-reveal style="--i:1">Three steps. <em>That's it.</em></h2>
+      </div>
+      <div class="wrap how__scene" data-how>
+        <ol class="how__steps" role="list">
+          <li class="how__step">
+            <div class="how__text">
+              <span class="how__n">01</span>
+              <h3>Pick a class.</h3>
+              <p>English, French, math or science. Every class time is shown in your own time zone.</p>
+            </div>
+            <div class="how__art how__art--pick" aria-hidden="true">
+              <div class="mock">
+                <div class="mock__bar"><i></i><i></i><i></i><span>Pick a subject</span></div>
+                <ul class="mock__list">
+                  <li><b class="dot dot--en"></b>English<em>3 times</em></li>
+                  <li><b class="dot dot--fr"></b>French<em>2 times</em></li>
+                  <li class="is-on"><b class="dot dot--ma"></b>Math<em>4 times</em><span class="tick"></span></li>
+                  <li><b class="dot dot--sc"></b>Science<em>2 times</em></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="how__step">
+            <div class="how__text">
+              <span class="how__n">02</span>
+              <h3>Save your spot.</h3>
+              <p>Make a free account and choose a time. It takes about two minutes.</p>
+            </div>
+            <div class="how__art how__art--save" aria-hidden="true">
+              <div class="mock mock--ticket">
+                <div class="mock__date"><span>Dec</span><b>8</b><span>Tue</span></div>
+                <div class="mock__info"><b>Math</b><span>Tuesdays · 4:30–5:30 PM</span><span>Small group · weekly</span></div>
+                <div class="mock__pill">Spot saved</div>
+                <div class="mock__progress"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </li>
+          <li class="how__step">
+            <div class="how__text">
+              <span class="how__n">03</span>
+              <h3><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></h3>
+              <p>Join live on Google Meet with a volunteer tutor and a few other students.</p>
+            </div>
+            <div class="how__art how__art--learn" aria-hidden="true">
+              <div class="mock mock--call">
+                <div class="mock__bar"><i></i><i></i><i></i><span>Live class</span><b class="live">Live</b></div>
+                <div class="call">
+                  <div class="call__main"><div class="board"><span class="board__line">x² + 3x = 10</span><span class="board__line">(x + 5)(x − 2) = 0</span><span class="board__line board__ans">x = −5 or x = 2</span></div><span class="call__name">Tutor</span></div>
+                  <div class="call__tile t1"><span>A</span></div>
+                  <div class="call__tile t2"><span>M</span></div>
+                  <div class="call__tile t3"><span>J</span></div>
+                </div>
+              </div>
+            </div>
+          </li>
         </ol>
-      </div>
-    </section>
-
-    <!-- Verbs -->
-    <section class="marquee" aria-label="What you'll do">
-      <p class="visually-hidden">Read, write, speak, listen, solve, explore.</p>
-      <div class="marquee__row" data-marquee="1" aria-hidden="true">
-        <span>English<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Français<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>French<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Anglais<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Math<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>Science<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg></span>
-      </div>
-      <div class="marquee__row marquee__row--b" data-marquee="-1" aria-hidden="true">
-        <span>read<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>write<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>speak<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>listen<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>solve<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg>explore<svg viewBox="0 0 40 40" class="doodle"><path d="M20 3 C 21 14, 26 19, 37 20 C 26 21, 21 26, 20 37 C 19 26, 14 21, 3 20 C 14 19, 19 14, 20 3 Z" fill="currentColor"/></svg></span>
       </div>
     </section>
 
