@@ -117,7 +117,8 @@ The full web address is written in a few places for search engines and link prev
 - `js/config.js`: email, Google Sheet link, sign-in settings
 - `js/classes.js`: the four subjects, loads the class times from the sheet, converts them to the visitor's time zone, and draws the schedule page, the home page cards, the sign-up subject + time steps and the calendar download
 - `js/account.js`: sign in, create account, password reset, My classes (account.html only)
-- `js/globe.js`: the home page globe (three.js). Countries are in `PLACES` at the top; to add one, add its name and its centre's latitude/longitude, plus a route in `ROUTES`. Also update the "Countries" number and names in `index.html`.
+- `js/globe.js`: the home page globe (three.js). Countries are in `PLACES` at the top. If three.js can't load (or the device has no WebGL), a still dotted globe with the same three labels shows instead; to add one, add its name and its centre's latitude/longitude, plus a route in `ROUTES`. Also update the "Countries" number and names in `index.html`.
+- `js/motion.js`: page motion with GSAP + ScrollTrigger (loaded from jsDelivr): the home hero entrance, scroll reveals, the reading-progress line and hover touches. If GSAP can't load, or a visitor has "reduce motion" turned on, it does nothing and the page shows normally (main.js's simple fade-ins take over).
 - `js/main.js`: smooth scroll, reveal and count-up animations, forms, the multi-step sign-up, and the header "Sign in / My classes" link
 
 **Home page numbers** ("1,000+ students", "3 countries", "$0") are plain text in the "Why we exist" section of `index.html`. To change the student count, edit both the `data-count` number and the text, e.g. `<b data-count="1500" data-suffix="+">1,500+</b>`.

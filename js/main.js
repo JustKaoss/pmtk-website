@@ -19,11 +19,14 @@
     }));
   }
 
-  /* ---------- reveal on enter ---------- */
-  const io = "IntersectionObserver" in window && !reduce
+  // motion.js (GSAP) moves the page when it loaded; this keeps scroll positions in step with smooth scroll
+  if (lenis && window.ScrollTrigger) lenis.on("scroll", () => window.ScrollTrigger.update());
+
+  /* ---------- reveal on enter (CSS; used when GSAP didn't load) ---------- */
+  const io = "IntersectionObserver" in window && !reduce && !window.PMTK_MOTION
     ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.15 })
     : null;
-  $$("[data-reveal], [data-inview], .hl, .cards").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+  if (!window.PMTK_MOTION) $$("[data-reveal], [data-inview], .hl, .cards").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
 
   /* ---------- scroll-linked elements ---------- */
   const rows = $$("[data-marquee]").map((el) => ({ el, dir: +el.dataset.marquee, x: 0, w: 0 }));
