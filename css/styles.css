@@ -562,7 +562,8 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 .call { display: grid; grid-template-columns: 2.2fr 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; aspect-ratio: 16 / 10; }
 .call__main { grid-row: 1 / -1; position: relative; display: grid; place-items: center; border-radius: 14px; background: var(--paper); color: var(--ink); }
 .board { font-family: var(--f-display); font-size: clamp(1.1rem, .9rem + 1vw, 1.7rem); line-height: 1.5; text-align: center; }
-.board span { color: var(--marker-deep); }
+.board__line + .board__line { color: var(--marker-deep); }
+.board__ans { font-size: .78em; color: var(--sage-deep) !important; }
 .call__name { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(27, 35, 64, .8); color: var(--paper); font-size: .72rem; font-weight: 600; }
 .call__tile { display: grid; place-items: center; border-radius: 12px; background: #252D4D; }
 .call__tile span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: .95rem; color: #fff; }
@@ -776,3 +777,44 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 .how__scene.is-pinned .how__dots { display: flex; position: absolute; left: 0; bottom: max(5svh, 28px); gap: 10px; }
 .how__dots i { width: 28px; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); overflow: hidden; position: relative; }
 .how__dots i b { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* =========================================================================
+   MORE MOTION — ambient light, card spotlight, the "How it works" pictures,
+   page-to-page transitions. All of it stops for reduced motion.
+   ========================================================================= */
+/* soft light drifting behind the hero (transform only; the blur is drawn once) */
+.hero__glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hero { isolation: isolate; }
+.hero__glow i { position: absolute; width: 46vmax; aspect-ratio: 1; border-radius: 50%; filter: blur(70px); opacity: .32; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
+.hero__glow i:nth-child(1) { background: #F7B69C; left: -14vmax; top: -10vmax; }
+.hero__glow i:nth-child(2) { background: #C9D9F2; right: -16vmax; top: 8vmax; animation-duration: 32s; animation-delay: -8s; }
+.hero__glow i:nth-child(3) { background: #D3E2CF; left: 30%; top: 44vmax; width: 38vmax; animation-duration: 29s; animation-delay: -15s; }
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+  100% { transform: translate3d(-4vmax, 7vmax, 0) scale(.94); }
+}
+@media (prefers-reduced-motion: reduce) { .hero__glow i { animation: none; } }
+
+/* class cards: a soft light follows the pointer */
+.icard::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(240px circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 255, 255, .8), transparent 65%); opacity: 0; transition: opacity .3s var(--ease-out); pointer-events: none; }
+@media (hover: hover) { .icard:hover::before { opacity: 1; } }
+
+/* the closing section: a warm light rises as you arrive */
+.end::before { content: ""; position: absolute; z-index: 0; width: 70vmax; aspect-ratio: 1; left: 50%; top: 0; margin-left: -35vmax; border-radius: 50%; background: radial-gradient(circle, rgba(232, 97, 60, .28), transparent 62%); translate: 0 var(--glow-y, -30%); pointer-events: none; }
+.end > .wrap { position: relative; z-index: 1; }
+
+/* "How it works" pictures: the live badge breathes a few times */
+.mock__bar .live { position: relative; }
+.mock__bar .live::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--marker); animation: livePulse 1.8s var(--ease-out) 4; z-index: -1; }
+@keyframes livePulse { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.6 1.9; } }
+.board .board__line { display: block; }
+
+/* page to page: the old page lifts away, the new one settles in; the header stays put */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vtOut .25s var(--ease-ink) both; }
+  ::view-transition-new(root) { animation: vtIn .55s var(--ease-out) both; }
+  .site-header { view-transition-name: site-header; }
+}
+@keyframes vtOut { to { opacity: 0; translate: 0 -14px; } }
+@keyframes vtIn { from { opacity: 0; translate: 0 22px; } }

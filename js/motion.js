@@ -74,14 +74,16 @@
       $$("[data-reveal]", hero).forEach((el) => done.add(el));
       gsap.set([k, sub, vol, stage, title].filter(Boolean), { autoAlpha: 0 });
       if (actions) { gsap.set(actions, { autoAlpha: 1 }); gsap.set(actions.children, { autoAlpha: 0 }); }
-      gsap.set(".site-header", { yPercent: -100, autoAlpha: 0 });
+      // the header slides in on a first visit; coming from another PMTK page it simply stays put
+      const fromSite = (() => { try { return new URL(document.referrer).origin === location.origin; } catch { return false; } })();
+      if (!fromSite) gsap.set(".site-header", { yPercent: -100, autoAlpha: 0 });
 
       self.add("intro", () => {
         const split = splitLines(title);
         gsap.set(title, { autoAlpha: 1 });
         const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.1 }, delay: 0.1 });
-        tl.to(".site-header", { yPercent: 0, autoAlpha: 1, duration: 1, ease: "power3.out", clearProps: "transform,opacity,visibility" }, 0)
-          .fromTo(k, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.05)
+        if (!fromSite) tl.to(".site-header", { yPercent: 0, autoAlpha: 1, duration: 1, ease: "power3.out", clearProps: "transform,opacity,visibility" }, 0);
+        tl.fromTo(k, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.05)
           .from(split.lines, { yPercent: 110, autoAlpha: SplitText ? 1 : 0, stagger: 0.12, duration: 1.15 }, 0.15)
           .add(() => { split.revert(); title.classList.add("is-in"); }, ">-0.1") // the highlighter draws under "every"
           .fromTo(sub, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, ease: "power3.out" }, 0.55)
@@ -145,6 +147,29 @@
     const howMark = scene && $(".hl", scene); // the underline under "Learn."
     if (scene) {
       const steps = $$(".how__step", scene);
+
+      // each picture plays a short scene of its own when its step comes up
+      const artScene = (art) => {
+        const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", duration: 0.6 } });
+        if (!art) return tl;
+        if (art.matches(".how__art--pick")) {
+          tl.from($$(".mock__list li", art), { autoAlpha: 0, x: -28, stagger: 0.08 })
+            .from($(".is-on", art), { scale: 0.94, duration: 0.5, ease: "back.out(2)" }, "+=0.05")
+            .from($(".tick", art), { scale: 0, rotation: -90, duration: 0.5, ease: "back.out(2.4)" }, "<0.1");
+        } else if (art.matches(".how__art--save")) {
+          tl.from($(".mock__date", art), { autoAlpha: 0, y: -26, rotation: -8, duration: 0.7, ease: "back.out(1.8)" })
+            .from($(".mock__info", art), { autoAlpha: 0, x: 24 }, "<0.1")
+            .from($$(".mock__progress i", art), { scaleX: 0, transformOrigin: "0 50%", stagger: 0.15, duration: 0.45, ease: "power2.inOut" }, "-=0.2")
+            .from($(".mock__pill", art), { autoAlpha: 0, scale: 0.6, duration: 0.55, ease: "back.out(2.2)" }, "-=0.1");
+        } else if (art.matches(".how__art--learn")) {
+          tl.from($(".call__main", art), { autoAlpha: 0, scale: 0.94, duration: 0.7 })
+            .from($$(".call__tile", art), { autoAlpha: 0, scale: 0.7, stagger: 0.1, duration: 0.5, ease: "back.out(1.8)" }, "<0.15")
+            .from($$(".board__line", art), { autoAlpha: 0, y: 10, stagger: 0.45, duration: 0.5 }, "-=0.1");
+        }
+        return tl;
+      };
+      const arts = steps.map((st) => artScene($(".how__art", st)));
+
       mm.add("(min-width: 861px)", () => {
         scene.classList.add("is-pinned");
         const dots = document.createElement("div");
@@ -159,6 +184,8 @@
           defaults: { ease: "none" },
           scrollTrigger: { trigger: scene, start: "top top", end: () => `+=${innerHeight * steps.length}`, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
         });
+        // the first picture plays as the section arrives
+        ScrollTrigger.create({ trigger: scene, start: "top 60%", once: true, onEnter: () => arts[0].play() });
         steps.forEach((st, i) => {
           tl.to(fills[i], { scaleX: 1, duration: 1 }, i);
           const next = steps[i + 1];
@@ -168,7 +195,8 @@
             .to($(".how__art", st), { autoAlpha: 0, y: -30, scale: 0.95, duration: 0.35, ease: "power2.in" }, at)
             .set(next, { autoAlpha: 1 }, at + 0.3)
             .fromTo($(".how__text", next), { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, at + 0.35)
-            .fromTo($(".how__art", next), { autoAlpha: 0, y: 40, scale: 1.05 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, at + 0.35);
+            .fromTo($(".how__art", next), { autoAlpha: 0, y: 40, scale: 1.05 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, at + 0.35)
+            .add(() => { if (tl.scrollTrigger.direction > 0) arts[i + 1].restart(); else arts[i].progress(1); }, at + 0.4);
           if (howMark && !steps[i + 2]) tl.add(() => howMark.classList.toggle("is-in", tl.scrollTrigger.direction > 0), at + 0.6);
         });
 
@@ -182,7 +210,13 @@
       mm.add("(max-width: 860px)", () => {
         const parts = $$(".how__text, .how__art", scene);
         gsap.set(parts, { autoAlpha: 0, y: 40 });
-        ScrollTrigger.batch(parts, { start: "top 90%", once: true, onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.1, clearProps: "transform" }) });
+        ScrollTrigger.batch(parts, {
+          start: "top 90%", once: true,
+          onEnter: (els) => {
+            gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.1, clearProps: "transform" });
+            els.forEach((el) => { const i = steps.indexOf(el.closest(".how__step")); if (el.matches(".how__art") && arts[i]) gsap.delayedCall(0.35, () => arts[i].play()); });
+          }
+        });
         if (howMark) ScrollTrigger.create({ trigger: howMark, start: "top 85%", once: true, onEnter: () => howMark.classList.add("is-in") });
       });
     }
@@ -213,9 +247,66 @@
       });
     }
 
+    /* ---------- section titles ("Classes.", "Questions.") rise line by line ---------- */
+    $$("h2.big[data-reveal]").forEach((h) => {
+      done.add(h);
+      gsap.set(h, { autoAlpha: 0 });
+      ScrollTrigger.create({
+        trigger: h, start: "top 88%", once: true,
+        onEnter: () => {
+          const split = splitLines(h);
+          gsap.set(h, { autoAlpha: 1 });
+          h.classList.add("is-in");
+          gsap.from(split.lines, { yPercent: 110, autoAlpha: SplitText ? 1 : 0, duration: 1.1, ease: "power4.out", stagger: 0.1, onComplete: () => split.revert() });
+        }
+      });
+    });
+
+    /* ---------- long text (privacy): paragraphs arrive one by one, not as one block ---------- */
+    $$(".prose[data-reveal]").forEach((p) => {
+      done.add(p);
+      gsap.set(p, { autoAlpha: 1 });
+      p.classList.add("is-in");
+      const kids = [...p.children];
+      gsap.set(kids, { autoAlpha: 0, y: 24 });
+      ScrollTrigger.batch(kids, { start: "top 92%", once: true, onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.06, clearProps: "transform" }) });
+    });
+
+    /* ---------- the closing section: a warm light rises as you arrive ---------- */
+    const end = $(".end");
+    if (end) gsap.fromTo(end, { "--glow-y": "-55%" }, { "--glow-y": "-10%", ease: "none", scrollTrigger: { trigger: end, start: "top bottom", end: "bottom bottom", scrub: 0.5 } });
+
+    /* ---------- things drawn later from the Google Sheet (class times, sign-up choices) ---------- */
+    const fresh = new WeakSet();
+    const arrive = (els) => {
+      els = els.filter((el) => !fresh.has(el) && el.offsetParent);
+      if (!els.length) return;
+      els.forEach((el) => fresh.add(el));
+      gsap.fromTo(els, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.05, clearProps: "transform,opacity,visibility" });
+    };
+    const watch = (rootEl) => {
+      const mo = new MutationObserver((list) => {
+        const added = [];
+        list.forEach((m) => {
+          if (m.type === "attributes" && m.target.matches(".panel") && !m.target.hidden) added.push(...$$(".pick, .chip, .field", m.target));
+          m.addedNodes.forEach((n) => { if (n.nodeType === 1) added.push(...(n.matches(".slot, .pick") ? [n] : []), ...$$(".slot, .pick", n)); });
+        });
+        if (!added.length) return;
+        // slots further down the page wait until they scroll into view
+        const visible = added.filter((el) => el.getBoundingClientRect().top < innerHeight);
+        arrive(visible);
+        const later = added.filter((el) => !visible.includes(el) && !fresh.has(el));
+        if (later.length) ScrollTrigger.batch(later, { start: "top 92%", once: true, onEnter: arrive });
+      });
+      mo.observe(rootEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      undo.push(() => mo.disconnect());
+    };
+    const sheetRoot = $("main");
+    if (sheetRoot && $("[data-schedule], [data-subject-picker], [data-time-picker], form[data-steps]")) watch(sheetRoot);
+
     /* ---------- everything else marked data-reveal: rise and fade in ---------- */
     const rest = $$("[data-reveal]").filter((el) => !done.has(el));
-    gsap.set(rest, { autoAlpha: 0, y: 36 });
+    if (rest.length) gsap.set(rest, { autoAlpha: 0, y: 36 });
     ScrollTrigger.batch(rest, {
       start: "top 90%", once: true,
       onEnter: (els) => {
@@ -260,7 +351,27 @@
       const brand = $(".brand"), dot = brand && $("i", brand);
       const hop = () => gsap.fromTo(dot, { y: 0 }, { y: -9, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, overwrite: true });
       brand?.addEventListener("pointerenter", hop);
-      return () => { off.forEach((f) => f()); brand?.removeEventListener("pointerenter", hop); };
+      // class cards: a soft light follows the pointer (cards can be redrawn, so listen on the row)
+      const spot = (e) => {
+        const c = e.target.closest?.(".icard");
+        if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--sx", `${e.clientX - r.left}px`);
+        c.style.setProperty("--sy", `${e.clientY - r.top}px`);
+      };
+      cards?.addEventListener("pointermove", spot);
+      // the hero's light leans gently toward the pointer
+      const glow = $(".hero__glow");
+      const gx = glow && gsap.quickTo(glow, "x", { duration: 1.6, ease: "power3.out" });
+      const gy = glow && gsap.quickTo(glow, "y", { duration: 1.6, ease: "power3.out" });
+      const lean = (e) => { gx((e.clientX / innerWidth - 0.5) * 60); gy((e.clientY / innerHeight - 0.5) * 40); };
+      if (glow) hero.addEventListener("pointermove", lean);
+      return () => {
+        off.forEach((f) => f());
+        brand?.removeEventListener("pointerenter", hop);
+        cards?.removeEventListener("pointermove", spot);
+        if (glow) { hero.removeEventListener("pointermove", lean); gsap.set(glow, { clearProps: "transform" }); }
+      };
     });
 
     return () => undo.reverse().forEach((f) => f());
@@ -273,7 +384,7 @@
     root.classList.add("calm");
     $$(".hl, [data-inview], .cards").forEach((el) => el.classList.add("is-in"));
     const items = $$("[data-reveal]");
-    gsap.set(items, { autoAlpha: 0 });
+    if (items.length) gsap.set(items, { autoAlpha: 0 });
     ScrollTrigger.batch(items, {
       start: "top 95%", once: true,
       onEnter: (els) => { els.forEach((el) => el.classList.add("is-in")); gsap.to(els, { autoAlpha: 1, duration: 0.15, ease: "power1.out" }); }

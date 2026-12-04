@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261204">
+  <link rel="stylesheet" href="css/styles.css?v=20261204b">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
@@ -33,7 +33,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261204" defer></script>
+  <script src="js/motion.js?v=20261204b" defer></script>
   <script src="js/main.js?v=20261204" defer></script>
   <script src="js/globe.js?v=20261203b" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French, math and science, taught by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States", "China"]}</script>
@@ -60,6 +60,7 @@
   <main id="main">
     <!-- Hero: a calm, centered opening; the globe sits below and grows as you scroll -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap hero__copy">
         <p class="small-caps hero__k" data-reveal>Nonprofit · Free · Online</p>
         <h1 class="hero__title" id="hero-title" data-reveal style="--i:1">Free tutoring for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span> student.</h1>
@@ -144,7 +145,7 @@
               <div class="mock mock--call">
                 <div class="mock__bar"><i></i><i></i><i></i><span>Live class</span><b class="live">Live</b></div>
                 <div class="call">
-                  <div class="call__main"><div class="board">x² + 3x = 10<br><span>(x + 5)(x − 2) = 0</span></div><span class="call__name">Tutor</span></div>
+                  <div class="call__main"><div class="board"><span class="board__line">x² + 3x = 10</span><span class="board__line">(x + 5)(x − 2) = 0</span><span class="board__line board__ans">x = −5 or x = 2</span></div><span class="call__name">Tutor</span></div>
                   <div class="call__tile t1"><span>A</span></div>
                   <div class="call__tile t2"><span>M</span></div>
                   <div class="call__tile t3"><span>J</span></div>
