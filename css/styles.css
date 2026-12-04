@@ -72,12 +72,12 @@ em { font-style: italic; font-weight: 300; }
 /* ---------- signature: highlighter + circle ---------- */
 .hl { position: relative; display: inline-block; white-space: nowrap; isolation: isolate; }
 .hl svg { position: absolute; left: -3%; width: 106%; bottom: -.04em; height: .3em; z-index: -1; overflow: visible; pointer-events: none; }
-.hl path { fill: none; stroke: var(--marker); stroke-linecap: round; stroke-width: var(--hl-w, 22px); opacity: .55; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease-ink) .15s; }
-.is-in .hl path, .hl.is-in path { stroke-dashoffset: 0; }
+.hl path { fill: none; stroke: var(--marker); stroke-linecap: round; stroke-width: var(--hl-w, 22px); opacity: 0; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease-ink) .15s, opacity .1s linear .15s; }
+.is-in .hl path, .hl.is-in path { stroke-dashoffset: 0; opacity: .55; } /* hidden until drawn: a round cap would show a dot */
 .circled { position: relative; display: inline-block; white-space: nowrap; }
 .circled svg { position: absolute; inset: -16% -8% -20% -6%; width: 114%; height: 136%; overflow: visible; pointer-events: none; }
-.circled path { fill: none; stroke: var(--marker); stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-ink) .2s; }
-.is-in .circled path { stroke-dashoffset: 0; }
+.circled path { fill: none; stroke: var(--marker); stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.3s var(--ease-ink) .2s, opacity .1s linear .2s; }
+.is-in .circled path { stroke-dashoffset: 0; opacity: 1; }
 .doodle { fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
 .doodle * { vector-effect: non-scaling-stroke; }
 
@@ -93,7 +93,7 @@ em { font-style: italic; font-weight: 300; }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--marker); clip-path: circle(0% at var(--mx, 50%) var(--my, 50%)); transition: clip-path .6s var(--ease-ink); }
 .btn:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 16px 28px -16px rgba(27, 35, 64, .7); }
 .btn:hover::before { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); }
-.btn:active { transform: scale(.97); }
+.btn:active { transform: scale(.96); transition-duration: .12s; }
 .btn .arrow { transition: translate .45s var(--ease-out); }
 .btn:hover .arrow { translate: 5px 0; }
 .btn--ghost { --bg: transparent; --fg: var(--ink); border-color: var(--ink); }
@@ -131,14 +131,16 @@ em { font-style: italic; font-weight: 300; }
 .fan__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(48px, 6vw, 90px); }
 .icard {
   --g: var(--marker);
-  position: relative; isolation: isolate; overflow: hidden;
+  position: relative; isolation: isolate;
   height: clamp(340px, 30vw, 420px); padding: 30px 28px 26px;
   display: flex; flex-direction: column; text-decoration: none;
-  background: var(--card); border-radius: 24px;
+  background: radial-gradient(85% 70% at 100% 100%, color-mix(in srgb, var(--g) 40%, transparent) 0%, transparent 70%), var(--card);
+  border-radius: 24px;
   box-shadow: 0 1px 0 rgba(27,35,64,.04), 0 26px 50px -34px rgba(27,35,64,.5);
-  transition: box-shadow .5s var(--ease-out), translate .6s var(--ease-out);
+  transition: translate .45s var(--ease-out);
 }
-.icard::before { content: ""; position: absolute; z-index: -1; right: -30%; bottom: -35%; width: 110%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--g) 42%, transparent) 0%, transparent 66%); transition: scale .8s var(--ease-out); }
+/* the deeper hover shadow is painted once and faded in (cheaper than animating box-shadow) */
+.icard::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 44px 70px -34px rgba(27,35,64,.55); opacity: 0; transition: opacity .45s var(--ease-out); pointer-events: none; }
 .icard:nth-child(4n+1) { --g: #4E6B4A; }
 .icard:nth-child(4n+2) { --g: #2D5BD7; }
 .icard:nth-child(4n+3) { --g: #E8613C; }
@@ -148,8 +150,7 @@ em { font-style: italic; font-weight: 300; }
 .icard__meta { margin-top: auto; font-size: .98rem; font-weight: 600; line-height: 1.3; max-width: 12ch; }
 .icard__go { position: absolute; right: 24px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); transition: rotate .5s var(--ease-out), background .3s; }
 @media (hover: hover) {
-  .icard:hover { box-shadow: 0 1px 0 rgba(27,35,64,.05), 0 40px 70px -34px rgba(27,35,64,.6); }
-  .icard:hover::before { scale: 1.18; }
+  .icard:hover::after { opacity: 1; }
   .icard:hover .icard__go { rotate: -45deg; background: var(--marker); color: var(--ink); }
 }
 /* =========================================================================
@@ -292,6 +293,7 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js [data-reveal] { opacity: 1; translate: none; }
   .hl path, .circled path, .success svg * { stroke-dashoffset: 0 !important; }
+  .hl path { opacity: .55 !important; } .circled path { opacity: 1 !important; }
 }
 
 /* ---------- "Get a tutor" vs "Join a class" pointers ---------- */
@@ -746,7 +748,7 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
    ========================================================================= */
 .gsap [data-reveal] { translate: none; transition: none; }
 .gsap.js .cards .icard { transition: box-shadow .5s var(--ease-out), translate .6s var(--ease-out); }
-.gsap .w { display: inline-block; }
+.gsap .w, .gsap .split-word { display: inline-block; }
 .gsap .hero__title .w:not(.hl) { will-change: transform; }
 .btn.is-magnetic:hover, .btn.is-magnetic:active { transform: none; }
 .btn.is-magnetic:active { scale: .97; }
@@ -756,8 +758,15 @@ dialog.sheet[open] { animation: sheetIn .55s var(--ease-out); }
 @media (hover: hover) {
   .js .cards.is-in .icard:hover, .gsap.js .cards .icard:hover { translate: 0 -8px; }
 }
-.faq__item summary { transition: color .3s var(--ease-out), padding-left .45s var(--ease-out); }
-@media (hover: hover) { .faq__item summary:hover { color: var(--marker-deep); padding-left: 6px; } }
+.faq__item summary { transition: color .25s var(--ease-out), translate .3s var(--ease-out); }
+@media (hover: hover) { .faq__item summary:hover { color: var(--marker-deep); translate: 4px 0; } }
+/* answers slide open instead of jumping (browsers that support it; others open instantly) */
+.faq__item { interpolate-size: allow-keywords; }
+.faq__item::details-content { block-size: 0; overflow: clip; transition: block-size .4s var(--ease-out), content-visibility .4s allow-discrete; }
+.faq__item[open]::details-content { block-size: auto; }
+
+/* SplitText line masks: a little room below each line so letters like "g" and "y" aren't clipped while they rise */
+.split-line-mask { padding-bottom: .14em; margin-bottom: -.14em; }
 
 /* how it works, pinned (wide screens with GSAP): the three steps share one
    screen and change as you scroll */

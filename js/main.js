@@ -19,8 +19,14 @@
     }));
   }
 
-  // motion.js (GSAP) moves the page when it loaded; this keeps scroll positions in step with smooth scroll
-  if (lenis && window.ScrollTrigger) lenis.on("scroll", () => window.ScrollTrigger.update());
+  // When motion.js (GSAP) is running, smooth scroll runs on GSAP's clock so scroll animations never
+  // read a stale position: one loop drives both, and ScrollTrigger updates on every Lenis scroll.
+  const gsapDrivesScroll = !!(lenis && window.PMTK_MOTION && window.gsap && window.ScrollTrigger);
+  if (gsapDrivesScroll) {
+    lenis.on("scroll", window.ScrollTrigger.update);
+    window.gsap.ticker.add((t) => lenis.raf(t * 1000)); // ticker time is seconds, Lenis wants ms
+    window.gsap.ticker.lagSmoothing(0);
+  }
 
   /* ---------- reveal on enter (CSS; used when GSAP didn't load) ---------- */
   const io = "IntersectionObserver" in window && !reduce && !window.PMTK_MOTION
@@ -42,7 +48,7 @@
 
   function tick(now) {
     requestAnimationFrame(tick);
-    lenis?.raf(now);
+    if (!gsapDrivesScroll) lenis?.raf(now);
     const y = scrollY, vh = innerHeight;
     const dt = Math.min(64, now - prev); prev = now;
     velocity += ((y - lastY) / Math.max(dt, 1) - velocity) * 0.2;
