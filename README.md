@@ -121,6 +121,8 @@ The full web address is written in a few places for search engines and link prev
 - `js/motion.js`: page motion with GSAP + ScrollTrigger (loaded from jsDelivr): the home hero entrance, scroll reveals, the reading-progress line and hover touches. If GSAP can't load, or a visitor has "reduce motion" turned on, it does nothing and the page shows normally (main.js's simple fade-ins take over).
 - `js/main.js`: smooth scroll, reveal and count-up animations, forms, the multi-step sign-up, and the header "Sign in / My classes" link
 
+**"How it works" pictures** on the home page (the subject list, the "Spot saved" ticket and the live class) are drawn in HTML/CSS in `index.html`, as placeholders. Swap any of them for a real screenshot or photo (an `<img>` inside that step's `how__art` box). On wide screens the three steps share one screen and change as you scroll; on phones they're a simple list.
+
 **Home page numbers** ("1,000+ students", "3 countries", "$0") are plain text in the "Why we exist" section of `index.html`. To change the student count, edit both the `data-count` number and the text, e.g. `<b data-count="1500" data-suffix="+">1,500+</b>`.
 - `css/styles.css`: all styling (colors and fonts are at the top)
 

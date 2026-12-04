@@ -164,8 +164,8 @@ function start() {
   // size + resize
   let W = 1, H = 1;
   const resize = () => {
-    const r = stage.getBoundingClientRect();
-    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    // layout size, not on-screen size: the page scales the globe a little while you scroll
+    W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight);
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.position.z = Math.max(5.4, 1.3 / (Math.tan(rad(14)) * (W / H)));

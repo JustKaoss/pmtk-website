@@ -55,24 +55,26 @@
     if (hero) {
       const title = $(".hero__title", hero);
       const words = splitWords(title);
-      const k = $(".hero__k", hero), hand = $(".hero__hand", hero), actions = $(".hero__actions", hero), vol = $(".hero__vol", hero);
+      const k = $(".hero__k", hero), sub = $(".hero__sub", hero), actions = $(".hero__actions", hero), vol = $(".hero__vol", hero);
+      const stage = $(".hero__stage", hero), globe = $(".globe", hero);
       $$("[data-reveal]", hero).forEach((el) => done.add(el));
-      gsap.set([k, title, hand, actions, vol].filter(Boolean), { opacity: 1 });
+      gsap.set([k, title, sub, actions, vol].filter(Boolean), { opacity: 1 });
 
       const tl = gsap.timeline({ defaults: { ease: EASE, duration: 1.3 }, delay: 0.15 });
       tl.fromTo(".site-header", { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, clearProps: "transform,opacity" }, 0)
         .fromTo(k, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1 }, 0.1)
         .fromTo(words, { opacity: 0, yPercent: 55, rotation: 4 }, { opacity: 1, yPercent: 0, rotation: 0, stagger: 0.08, clearProps: "transform" }, 0.2)
         .add(() => title.classList.add("is-in"), 0.75) // highlighter draws under "every"
-        .fromTo(hand, { opacity: 0, y: 18, rotation: -9 }, { opacity: 1, y: 0, rotation: -3, duration: 1.1 }, 0.65)
-        .fromTo(actions ? actions.children : [], { opacity: 0, y: 22 }, { opacity: 1, y: 0, stagger: 0.09, clearProps: "transform,opacity" }, 0.8)
-        .fromTo(vol, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.05)
-        .add(() => [k, hand, actions, vol].forEach((el) => el && el.classList.add("is-in")));
+        .fromTo(sub, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, clearProps: "transform" }, 0.6)
+        .fromTo(actions ? actions.children : [], { opacity: 0, y: 22 }, { opacity: 1, y: 0, stagger: 0.09, clearProps: "transform,opacity" }, 0.75)
+        .fromTo(vol, { opacity: 0 }, { opacity: 1, duration: 1 }, 1)
+        .fromTo(stage, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 1.8, clearProps: "transform,opacity" }, 0.5)
+        .add(() => [k, sub, actions, vol].forEach((el) => el && el.classList.add("is-in")));
 
-      // the copy drifts up and fades a little as the globe takes over (wide screens only)
+      // as you scroll, the globe grows into the space and the words step back
+      if (globe) gsap.fromTo(globe, { scale: 0.9 }, { scale: 1.06, ease: "none", scrollTrigger: { trigger: stage, start: "top 85%", end: "bottom 35%", scrub: 0.5 } });
       mm.add("(min-width: 861px)", () => {
-        gsap.to(".hero__copy", { yPercent: -10, opacity: 0.35, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 } });
-        gsap.to(".globe", { yPercent: 8, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 } });
+        gsap.to(".hero__copy", { y: -60, opacity: 0.25, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "40% top", scrub: 0.4 } });
       });
     }
 
@@ -111,18 +113,54 @@
       });
     });
 
-    /* ---------- how it works: lines slide in from alternate sides ---------- */
-    $$(".steps__line[data-reveal]").forEach((el, i) => {
-      done.add(el);
-      gsap.set(el, { opacity: 0, x: i % 2 ? "8vw" : "-8vw" });
-      ScrollTrigger.create({
-        trigger: el, start: "top 90%", once: true,
-        onEnter: () => {
-          el.classList.add("is-in");
-          gsap.to(el, { opacity: 1, x: 0, duration: 1.5, ease: EASE, clearProps: "transform,opacity" });
-        }
+    /* ---------- how it works: pinned on wide screens, the steps change as you scroll ---------- */
+    const scene = $("[data-how]");
+    const howMark = scene && $(".hl", scene); // the underline under "Learn."
+    if (scene) {
+      const steps = $$(".how__step", scene);
+      mm.add("(min-width: 861px)", () => {
+        scene.classList.add("is-pinned");
+        const dots = document.createElement("div");
+        dots.className = "how__dots";
+        dots.setAttribute("aria-hidden", "true");
+        dots.innerHTML = steps.map(() => "<i><b></b></i>").join("");
+        scene.append(dots);
+        const fills = $$("b", dots);
+        gsap.set(steps.slice(1), { autoAlpha: 0 });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: scene, start: "top top", end: () => `+=${innerHeight * steps.length}`, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
+        });
+        steps.forEach((st, i) => {
+          tl.to(fills[i], { scaleX: 1, duration: 1 }, i);
+          const next = steps[i + 1];
+          if (!next) return;
+          const at = i + 0.55;
+          tl.to($(".how__text", st), { autoAlpha: 0, y: -50, duration: 0.35, ease: "power2.in" }, at)
+            .to($(".how__art", st), { autoAlpha: 0, y: -30, scale: 0.95, duration: 0.35, ease: "power2.in" }, at)
+            .set(next, { autoAlpha: 1 }, at + 0.3)
+            .fromTo($(".how__text", next), { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, at + 0.35)
+            .fromTo($(".how__art", next), { autoAlpha: 0, y: 40, scale: 1.05 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, at + 0.35);
+          if (howMark && !steps[i + 2]) tl.add(() => howMark.classList.toggle("is-in", tl.scrollTrigger.direction > 0), at + 0.6);
+        });
+
+        return () => {
+          scene.classList.remove("is-pinned");
+          dots.parentNode?.removeChild(dots);
+          howMark?.classList.add("is-in");
+          gsap.set([...steps, ...$$(".how__text, .how__art", scene)], { clearProps: "transform,opacity,visibility" });
+        };
       });
-    });
+      // phones and narrow windows: each step's words and picture rise in
+      mm.add("(max-width: 860px)", () => {
+        const parts = $$(".how__text, .how__art", scene);
+        gsap.set(parts, { opacity: 0, y: 40 });
+        ScrollTrigger.batch(parts, { start: "top 90%", once: true, onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" }) });
+        if (howMark) ScrollTrigger.create({ trigger: howMark, start: "top 85%", once: true, onEnter: () => howMark.classList.add("is-in") });
+        return () => gsap.set(parts, { clearProps: "transform,opacity" });
+      });
+    }
 
     /* ---------- class cards: dealt onto the table ---------- */
     const cards = $(".cards");
@@ -131,7 +169,7 @@
         trigger: cards, start: "top 88%", once: true,
         onEnter: () => {
           const items = $$(".icard", cards);
-          gsap.fromTo(items, { opacity: 0, y: 90, rotation: (i) => (i % 2 ? 5 : -5) }, { opacity: 1, y: 0, rotation: 0, duration: 1.3, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" });
+          gsap.fromTo(items, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" });
           cards.classList.add("is-in"); // cards drawn later from the sheet just appear
         }
       });
@@ -166,7 +204,7 @@
     });
 
     // highlighter strokes and other draw-ins that sit outside a reveal
-    const marks = $$("[data-inview], .hl").filter((el) => !done.has(el) && !el.closest(".hero") && !el.closest("[data-reveal]"));
+    const marks = $$("[data-inview], .hl").filter((el) => !done.has(el) && !el.closest(".hero") && !el.closest(".how") && !el.closest("[data-reveal]"));
     if (marks.length) ScrollTrigger.batch(marks, { start: "top 85%", once: true, onEnter: (els) => els.forEach((el) => el.classList.add("is-in")) });
 
     /* ---------- reading progress: a thin marker line along the top ---------- */
@@ -195,21 +233,6 @@
         return () => { b.removeEventListener("pointermove", move); b.removeEventListener("pointerleave", leave); b.classList.remove("is-magnetic"); gsap.set(b, { clearProps: "transform" }); };
       });
 
-      // class cards tilt a touch under the pointer (cards can be redrawn, so listen on the row)
-      const tiltMove = (e) => {
-        const c = e.target.closest(".icard");
-        if (!c) return;
-        const r = c.getBoundingClientRect();
-        const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(c, { rotationY: dx * 9, rotationX: -dy * 9, transformPerspective: 900, duration: 0.6, ease: "power3.out", overwrite: "auto" });
-      };
-      const tiltOut = (e) => {
-        const c = e.target.closest(".icard");
-        if (c && !c.contains(e.relatedTarget)) gsap.to(c, { rotationY: 0, rotationX: 0, duration: 0.9, ease: "elastic.out(1, 0.5)", overwrite: "auto" });
-      };
-      cards?.addEventListener("pointermove", tiltMove);
-      cards?.addEventListener("pointerout", tiltOut);
-
       // the dot on the PMTK logo hops
       const brand = $(".brand"), dot = brand && $("i", brand);
       const hop = () => gsap.fromTo(dot, { y: 0 }, { y: -9, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1, overwrite: true });
@@ -217,16 +240,16 @@
 
       return () => {
         off.forEach((f) => f());
-        cards?.removeEventListener("pointermove", tiltMove);
-        cards?.removeEventListener("pointerout", tiltOut);
         brand?.removeEventListener("pointerenter", hop);
       };
     });
 
     // keep trigger points right when fonts load or the class list is drawn from the sheet
-    let t;
-    const refresh = () => { clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 150); };
-    document.fonts?.ready.then(refresh);
+    // (only when the page height really changed, so the pinned section's own spacing can't loop it)
+    let t, lastH = 0;
+    ScrollTrigger.addEventListener("refresh", () => { lastH = document.body.scrollHeight; });
+    const refresh = () => { clearTimeout(t); t = setTimeout(() => { if (document.body.scrollHeight !== lastH) ScrollTrigger.refresh(); }, 150); };
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
     if ("ResizeObserver" in window) new ResizeObserver(refresh).observe(document.body);
   }
 
@@ -238,7 +261,8 @@
     console.warn("PMTK motion off:", err);
     root.classList.remove("gsap");
     ScrollTrigger.getAll().forEach((st) => st.kill());
-    gsap.set($$("[data-reveal], [data-inview], .stat, .stat > *, .steps__line, .icard, .w"), { clearProps: "transform,opacity" });
+    gsap.set($$("[data-reveal], [data-inview], .stat, .stat > *, .hero__stage, .globe, .how__step, .how__text, .how__art, .icard, .w"), { clearProps: "transform,opacity,visibility" });
+    $("[data-how]")?.classList.remove("is-pinned");
     $$("[data-reveal], [data-inview], .hl, .cards").forEach((el) => el.classList.add("is-in"));
   }
 })();
