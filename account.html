@@ -15,11 +15,11 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261204b">
+  <link rel="stylesheet" href="css/styles.css?v=20261209">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
-  <script src="js/main.js?v=20261204" defer></script>
+  <script src="js/main.js?v=20261209" defer></script>
   <script src="js/classes.js?v=20261128" defer></script>
   <script src="js/account.js?v=20261128f" type="module"></script>
 </head>
@@ -47,7 +47,7 @@
     </section>
 
     <!-- signed out: sign in / create account -->
-    <section class="acct__view" data-view="out" hidden>
+    <section class="acct__view has-side" data-view="out" hidden>
       <div class="page-top">
         <h1 class="mega" data-title-out>Sign in.</h1>
       </div>
@@ -95,6 +95,16 @@
         </form>
         <p class="acct__fine">By continuing you agree to our <a class="text-link" href="privacy.html">privacy policy</a>.</p>
       </div>
+
+      <aside class="side" aria-label="What your account does">
+        <p class="small-caps side__k">What your account does</p>
+        <ol>
+          <li><b>Keeps your classes in one place.</b> Times, Google Meet links and spot status, all under My classes.</li>
+          <li><b>Fills in sign-ups for you.</b> Join the next class in a few taps.</li>
+          <li><b>Shows tutors their classes.</b> Students, lesson plans and volunteer hours, once approved.</li>
+        </ol>
+        <p class="side__note">Free, like everything else here.</p>
+      </aside>
     </section>
 
     <!-- forgot password -->

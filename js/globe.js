@@ -178,8 +178,9 @@ function start() {
 
   // drag to spin (mouse and touch; vertical swipes still scroll the page)
   let dragLng = 0, vel = 0, dragging = false, lastX = 0;
-  canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; canvas.setPointerCapture(e.pointerId); stage.classList.add("is-dragging"); });
-  canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; dragLng += dx * 0.006; vel = dx * 0.006; if (reduce) draw(performance.now()); });
+  const hint = stage.querySelector(".globe__hint");
+  canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; canvas.setPointerCapture(e.pointerId); stage.classList.add("is-dragging"); if (hint) hint.style.opacity = "0"; /* you found it */ });
+  canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; dragLng += dx * 0.006; vel += (dx * 0.006 - vel) * 0.5; /* smoothed, so letting go doesn't jolt */ if (reduce) draw(performance.now()); });
   const stop = () => { dragging = false; stage.classList.remove("is-dragging"); };
   canvas.addEventListener("pointerup", stop); canvas.addEventListener("pointercancel", stop);
 

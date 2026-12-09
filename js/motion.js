@@ -135,9 +135,17 @@
         trigger: el, start: "top 88%", once: true,
         onEnter: () => {
           el.classList.add("is-in");
-          gsap.timeline({ delay: i * 0.12 })
+          const tl = gsap.timeline({ delay: i * 0.12 })
             .to(el, { "--line": 1, duration: 0.9, ease: "expo.inOut" })
             .to(el.children, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.08, clearProps: "transform" }, 0.3);
+          // the number counts up as it lands (main.js does this itself when GSAP is off)
+          const num = $("[data-count]", el);
+          if (num) {
+            const to = +num.dataset.count, suffix = num.dataset.suffix || "", o = { v: 0 };
+            const show = () => { num.textContent = Math.round(o.v).toLocaleString("en-US") + suffix; };
+            show();
+            tl.to(o, { v: to, duration: 1.7, ease: "power3.out", onUpdate: show }, 0.4);
+          }
         }
       });
     });
@@ -227,7 +235,7 @@
       ScrollTrigger.create({
         trigger: cards, start: "top 88%", once: true,
         onEnter: () => {
-          gsap.fromTo($$(".icard", cards), { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" });
+          gsap.fromTo($$(".icard", cards), { opacity: 0, y: 80, rotation: (i) => (i % 2 ? 1.6 : -1.6) }, { opacity: 1, y: 0, rotation: 0, duration: 1.3, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" });
           cards.classList.add("is-in"); // cards drawn later from the sheet just appear
         }
       });
@@ -321,6 +329,26 @@
     // highlighter strokes and other draw-ins that sit outside a reveal
     const marks = $$("[data-inview], .hl").filter((el) => !done.has(el) && !el.closest(".hero, .how, [data-reveal]"));
     if (marks.length) ScrollTrigger.batch(marks, { start: "top 85%", once: true, onEnter: (els) => els.forEach((el) => el.classList.add("is-in")) });
+
+    /* ---------- FAQ: answers slide open and closed, in every browser ---------- */
+    $$(".faq__item").forEach((d) => {
+      const sum = $("summary", d), body = $("p", d);
+      if (!sum || !body) return;
+      let busy = false;
+      const onClick = (e) => {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        if (!d.open) {
+          d.open = true; // open first, so the answer has a height to grow to
+          gsap.from(body, { height: 0, paddingBottom: 0, autoAlpha: 0, y: -8, duration: 0.6, ease: "power3.out", clearProps: "height,paddingBottom,transform,opacity,visibility", onComplete: () => { busy = false; } });
+        } else {
+          gsap.to(body, { height: 0, paddingBottom: 0, autoAlpha: 0, duration: 0.4, ease: "power3.in", onComplete: () => { d.open = false; gsap.set(body, { clearProps: "all" }); busy = false; } });
+        }
+      };
+      sum.addEventListener("click", onClick);
+      undo.push(() => sum.removeEventListener("click", onClick));
+    });
 
     /* ---------- reading progress: a thin marker line along the top ---------- */
     const line = document.createElement("div");
