@@ -126,6 +126,55 @@
       gsap.fromTo(split.words, { opacity: 0.16 }, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: mission, start: "top 82%", end: "bottom 58%", scrub: 0.6 } });
     }
 
+    /* ---------- a paper plane glides down from the globe to the numbers, leaving a dotted trail (wide screens) ---------- */
+    const missionSec = $(".mission"), statsEl = $(".stats");
+    if (mission && missionSec && statsEl) mm.add("(min-width: 861px)", () => {
+      const NS = "http://www.w3.org/2000/svg", mk = (t) => document.createElementNS(NS, t);
+      const svg = mk("svg"), defs = mk("defs"), mask = mk("mask"), wipe = mk("path"), trail = mk("path"), plane = mk("g");
+      svg.setAttribute("class", "route"); svg.setAttribute("aria-hidden", "true");
+      mask.id = "route-mask"; mask.setAttribute("maskUnits", "userSpaceOnUse");
+      wipe.setAttribute("class", "route__wipe"); wipe.setAttribute("pathLength", "1");
+      trail.setAttribute("class", "route__trail"); trail.setAttribute("mask", "url(#route-mask)");
+      plane.setAttribute("class", "route__plane");
+      plane.innerHTML = `<path d="M0 -8 L28 0 L0 8 L6 0 Z"/><path d="M6 0 L28 0"/>`;
+      mask.append(wipe); defs.append(mask); svg.append(defs, trail, plane);
+      missionSec.prepend(svg);
+      let len = 1, ok = false, prog = 0;
+      const place = (p) => {
+        prog = p;
+        if (!ok) return;
+        const at = Math.min(len * p, len - 0.5), q = trail.getPointAtLength(at), n = trail.getPointAtLength(Math.min(at + 2, len));
+        const deg = (Math.atan2(n.y - q.y, n.x - q.x) * 180) / Math.PI;
+        const s = Math.max(0, Math.min(1, p * 12, (1 - p) * 10)); // unfolds at take-off, tucks away as it lands
+        plane.setAttribute("transform", `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${s.toFixed(3)})`);
+        wipe.style.strokeDashoffset = String(1 - p); // the trail appears just behind the plane
+      };
+      const build = () => {
+        const W = missionSec.clientWidth, H = missionSec.clientHeight;
+        const sr = missionSec.getBoundingClientRect(), tr = mission.getBoundingClientRect(), st = statsEl.getBoundingClientRect();
+        const margin = (W - tr.width) / 2; // room beside the mission text for the route to pass
+        ok = margin > 80;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", String(W)); svg.setAttribute("height", String(H));
+        svg.style.display = ok ? "" : "none";
+        if (!ok) return;
+        const bottom = tr.bottom - sr.top, right = tr.right - sr.left, cx = W / 2, land = st.top - sr.top;
+        // down from the globe, along the right of the text, then a wide sweep underneath it to land on the middle number's marker
+        const A = { x: cx + 70, y: 6 };
+        const B = { x: right + Math.min(130, margin * 0.55), y: bottom - tr.height * 0.3 };
+        const D = { x: cx, y: land - 2 };
+        const d = `M${A.x} ${A.y} C${A.x + 20} ${A.y + 150}, ${B.x + 10} ${B.y - 240}, ${B.x} ${B.y} C${B.x - 10} ${B.y + 240}, ${D.x + W * 0.2} ${D.y - 40}, ${D.x} ${D.y}`;
+        trail.setAttribute("d", d); wipe.setAttribute("d", d);
+        len = trail.getTotalLength();
+        place(prog);
+      };
+      const o = { p: 0 };
+      const fly = gsap.to(o, { p: 1, ease: "none", onUpdate: () => place(o.p), scrollTrigger: { trigger: missionSec, start: "top 70%", endTrigger: statsEl, end: "top 62%", scrub: 0.8, invalidateOnRefresh: true } });
+      const ro = new ResizeObserver(build);
+      ro.observe(missionSec);
+      build();
+      return () => { ro.disconnect(); fly.scrollTrigger?.kill(); fly.kill(); svg.remove(); };
+    });
+
     /* ---------- stats: the marker draws, then the number lands ---------- */
     $$(".stat[data-reveal]").forEach((el, i) => {
       done.add(el);
@@ -135,9 +184,17 @@
         trigger: el, start: "top 88%", once: true,
         onEnter: () => {
           el.classList.add("is-in");
-          gsap.timeline({ delay: i * 0.12 })
+          const tl = gsap.timeline({ delay: i * 0.12 })
             .to(el, { "--line": 1, duration: 0.9, ease: "expo.inOut" })
             .to(el.children, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.08, clearProps: "transform" }, 0.3);
+          // the number counts up as it lands (main.js does this itself when GSAP is off)
+          const num = $("[data-count]", el);
+          if (num) {
+            const to = +num.dataset.count, suffix = num.dataset.suffix || "", o = { v: 0 };
+            const show = () => { num.textContent = Math.round(o.v).toLocaleString("en-US") + suffix; };
+            show();
+            tl.to(o, { v: to, duration: 1.7, ease: "power3.out", onUpdate: show }, 0.4);
+          }
         }
       });
     });
@@ -214,7 +271,11 @@
           start: "top 90%", once: true,
           onEnter: (els) => {
             gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.1, clearProps: "transform" });
-            els.forEach((el) => { const i = steps.indexOf(el.closest(".how__step")); if (el.matches(".how__art") && arts[i]) gsap.delayedCall(0.35, () => arts[i].play()); });
+            els.forEach((el) => {
+              const step = el.closest(".how__step"), i = steps.indexOf(step);
+              step?.classList.add("is-in"); // draws the marker beside the step number
+              if (el.matches(".how__art") && arts[i]) gsap.delayedCall(0.35, () => arts[i].play());
+            });
           }
         });
         if (howMark) ScrollTrigger.create({ trigger: howMark, start: "top 85%", once: true, onEnter: () => howMark.classList.add("is-in") });
@@ -227,7 +288,7 @@
       ScrollTrigger.create({
         trigger: cards, start: "top 88%", once: true,
         onEnter: () => {
-          gsap.fromTo($$(".icard", cards), { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" });
+          gsap.fromTo($$(".icard", cards), { opacity: 0, y: 80, rotation: (i) => (i % 2 ? 1.6 : -1.6) }, { opacity: 1, y: 0, rotation: 0, duration: 1.3, ease: EASE, stagger: 0.1, clearProps: "transform,opacity" });
           cards.classList.add("is-in"); // cards drawn later from the sheet just appear
         }
       });
@@ -322,6 +383,26 @@
     const marks = $$("[data-inview], .hl").filter((el) => !done.has(el) && !el.closest(".hero, .how, [data-reveal]"));
     if (marks.length) ScrollTrigger.batch(marks, { start: "top 85%", once: true, onEnter: (els) => els.forEach((el) => el.classList.add("is-in")) });
 
+    /* ---------- FAQ: answers slide open and closed, in every browser ---------- */
+    $$(".faq__item").forEach((d) => {
+      const sum = $("summary", d), body = $("p", d);
+      if (!sum || !body) return;
+      let busy = false;
+      const onClick = (e) => {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        if (!d.open) {
+          d.open = true; // open first, so the answer has a height to grow to
+          gsap.from(body, { height: 0, paddingBottom: 0, autoAlpha: 0, y: -8, duration: 0.6, ease: "power3.out", clearProps: "height,paddingBottom,transform,opacity,visibility", onComplete: () => { busy = false; } });
+        } else {
+          gsap.to(body, { height: 0, paddingBottom: 0, autoAlpha: 0, duration: 0.4, ease: "power3.in", onComplete: () => { d.open = false; gsap.set(body, { clearProps: "all" }); busy = false; } });
+        }
+      };
+      sum.addEventListener("click", onClick);
+      undo.push(() => sum.removeEventListener("click", onClick));
+    });
+
     /* ---------- reading progress: a thin marker line along the top ---------- */
     const line = document.createElement("div");
     line.className = "scroll-line";
@@ -351,15 +432,34 @@
       const brand = $(".brand"), dot = brand && $("i", brand);
       const hop = () => gsap.fromTo(dot, { y: 0 }, { y: -9, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, overwrite: true });
       brand?.addEventListener("pointerenter", hop);
-      // class cards: a soft light follows the pointer (cards can be redrawn, so listen on the row)
+      // class cards: a soft light follows the pointer and the card tilts toward it (cards can be redrawn, so listen on the row)
+      const tilts = new WeakMap();
+      const tiltOf = (c) => {
+        let t = tilts.get(c);
+        if (!t) {
+          gsap.set(c, { transformPerspective: 900 });
+          t = { rx: gsap.quickTo(c, "rotationX", { duration: 0.6, ease: "power3.out" }), ry: gsap.quickTo(c, "rotationY", { duration: 0.6, ease: "power3.out" }) };
+          tilts.set(c, t);
+        }
+        return t;
+      };
       const spot = (e) => {
         const c = e.target.closest?.(".icard");
         if (!c) return;
-        const r = c.getBoundingClientRect();
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
         c.style.setProperty("--sx", `${e.clientX - r.left}px`);
         c.style.setProperty("--sy", `${e.clientY - r.top}px`);
+        const t = tiltOf(c);
+        t.rx(-(py - 0.5) * 9); t.ry((px - 0.5) * 9);
+      };
+      const unspot = (e) => {
+        const c = e.target.closest?.(".icard");
+        if (!c || c.contains(e.relatedTarget)) return;
+        const t = tiltOf(c);
+        t.rx(0); t.ry(0);
       };
       cards?.addEventListener("pointermove", spot);
+      cards?.addEventListener("pointerout", unspot);
       // the hero's light leans gently toward the pointer
       const glow = $(".hero__glow");
       const gx = glow && gsap.quickTo(glow, "x", { duration: 1.6, ease: "power3.out" });
@@ -370,6 +470,8 @@
         off.forEach((f) => f());
         brand?.removeEventListener("pointerenter", hop);
         cards?.removeEventListener("pointermove", spot);
+        cards?.removeEventListener("pointerout", unspot);
+        if (cards) gsap.set($$(".icard", cards), { clearProps: "transform" });
         if (glow) { hero.removeEventListener("pointermove", lean); gsap.set(glow, { clearProps: "transform" }); }
       };
     });
