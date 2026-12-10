@@ -25,15 +25,15 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261204b">
+  <link rel="stylesheet" href="css/styles.css?v=20261210b">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261204b" defer></script>
-  <script src="js/main.js?v=20261204" defer></script>
+  <script src="js/motion.js?v=20261210b" defer></script>
+  <script src="js/main.js?v=20261210b" defer></script>
   <script src="js/signup-gate.js?v=20261128d" type="module"></script>
 </head>
 <body>
@@ -53,14 +53,40 @@
     </div>
   </header>
 
-  <main id="main" class="wrap">
-    <div class="page-top" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
-      <div>
-        <h1 class="mega" data-reveal>Teach with us.</h1>
-        <p data-reveal style="--i:1;max-width:46ch;margin-top:12px;color:var(--ink-soft);font-size:1.1rem;line-height:1.5">Tutor for free, live on Google Meet, 1–2 hours a week. Every hour you teach is logged and signed off, so it counts as volunteer hours. Once you're approved, sign in to see your classes, students and lesson plan.</p>
+  <main id="main" class="wrap has-side">
+    <div class="page-top page-top--split">
+      <h1 class="mega" data-reveal>Teach with us.</h1>
+      <div class="page-top__aside">
+        <p class="page-lede" data-reveal style="--i:1">Tutor a small class live on Google Meet, one or two hours a week. Every hour is logged and signed off.</p>
+        <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 3</p>
       </div>
-      <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 3</p>
     </div>
+
+    <dl class="facts facts--wide" data-facts>
+      <div><dt>Time</dt><dd>1–2 hours a week</dd></div>
+      <div><dt>Where</dt><dd>Google Meet, from home</dd></div>
+      <div><dt>Hours</dt><dd>Logged and signed off</dd></div>
+      <div><dt>Plan</dt><dd>Lesson plans provided</dd></div>
+    </dl>
+
+    <!-- Why it's worth it -->
+    <ul class="perks" role="list">
+      <li class="perk" data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 34 L24 10 L40 34 Z"/><path pathLength="1" d="M16 34 L24 22 L32 34"/></svg>
+        <h3>Real teaching.</h3>
+        <p>Your own small class, every week, with a lesson plan to lean on.</p>
+      </li>
+      <li class="perk" data-reveal style="--i:1">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="16"/><path pathLength="1" d="M24 13 V24 L31 28"/></svg>
+        <h3>Signed hours.</h3>
+        <p>Every class you teach is logged. Download a signed certificate from your account.</p>
+      </li>
+      <li class="perk" data-reveal style="--i:2">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 16 H40 V34 H8 Z"/><path pathLength="1" d="M8 16 L24 27 L40 16"/></svg>
+        <h3>Flexible.</h3>
+        <p>Tell us the subjects and days that work. We fit the class around you.</p>
+      </li>
+    </ul>
 
     <!-- A free account comes first (js/signup-gate.js), so approved volunteers can see their classes. -->
     <div class="form-card gate" data-gate data-reveal style="--i:1">
@@ -102,6 +128,16 @@
         <p class="gate__why">Check your internet connection, then refresh this page. Still stuck? <a class="text-link" href="index.html#contact">Send us a message</a>.</p>
       </div>
     </div>
+
+    <aside class="side" data-reveal style="--i:2" aria-label="What happens next">
+      <p class="small-caps side__k">What happens next</p>
+      <ol>
+        <li><b>Make a free account.</b> A few seconds, with Google or your email.</li>
+        <li><b>Tell us what you can teach</b> and when. About three minutes.</li>
+        <li><b>We review it and email you.</b> Once you're approved, your account shows your classes, students and lesson plan.</li>
+      </ol>
+      <p class="side__note">Every hour counts as volunteer hours.</p>
+    </aside>
 
     <div class="signup" data-reveal style="--i:1" data-signup-body hidden>
       <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
@@ -233,10 +269,21 @@
     </div>
   </main>
 
+  <section class="end end--short" aria-labelledby="end-title">
+    <div class="wrap end__top">
+      <h2 class="big" id="end-title" data-reveal>Questions? <em>Just ask.</em></h2>
+      <a class="btn btn--light" href="index.html#contact" data-reveal>Message us <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span data-year>2026</span> PMTK · Always free</span>
-      <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+    <div class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <div class="foot__row">
+          <span>© <span data-year>2026</span> PMTK · Always free</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

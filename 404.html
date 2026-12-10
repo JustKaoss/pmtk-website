@@ -20,14 +20,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261204b">
+  <link rel="stylesheet" href="css/styles.css?v=20261210b">
   <script>document.documentElement.classList.add("js")</script>
   <script src="js/config.js?v=20261128b" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261204b" defer></script>
-  <script src="js/main.js?v=20261204" defer></script>
+  <script src="js/motion.js?v=20261210b" defer></script>
+  <script src="js/main.js?v=20261210b" defer></script>
+  <script src="js/scene.js?v=20261210b" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,21 +47,30 @@
     </div>
   </header>
 
+  <!-- the flashcards from the home page drift behind the words (js/scene.js) -->
+  <div class="scene" data-scene aria-hidden="true"><canvas></canvas></div>
+
   <main id="main" class="wrap lost">
     <div class="page-top">
-      <h1 class="mega" data-reveal>Lost?</h1>
+      <p class="small-caps lost__k" data-reveal>404</p>
+      <h1 class="mega" data-reveal style="--i:1">Lost?</h1>
     </div>
-    <p class="page-lede" data-reveal style="--i:1">This page doesn't exist. <b>The classes do.</b></p>
-    <div class="actions" data-reveal style="--i:2">
+    <p class="page-lede" data-reveal style="--i:2">This page doesn't exist. <b>The classes do.</b></p>
+    <div class="actions" data-reveal style="--i:3">
       <a class="btn" href="classes.html">See classes <span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="index.html">Home</a>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span data-year>2026</span> PMTK · Always free</span>
-      <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+    <div class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <div class="foot__row">
+          <span>© <span data-year>2026</span> PMTK · Always free</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

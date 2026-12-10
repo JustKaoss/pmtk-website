@@ -178,8 +178,9 @@ function start() {
 
   // drag to spin (mouse and touch; vertical swipes still scroll the page)
   let dragLng = 0, vel = 0, dragging = false, lastX = 0;
-  canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; canvas.setPointerCapture(e.pointerId); stage.classList.add("is-dragging"); });
-  canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; dragLng += dx * 0.006; vel = dx * 0.006; if (reduce) draw(performance.now()); });
+  const hint = stage.querySelector(".globe__hint");
+  canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; canvas.setPointerCapture(e.pointerId); stage.classList.add("is-dragging"); if (hint) hint.style.opacity = "0"; /* you found it */ });
+  canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; dragLng += dx * 0.006; vel += (dx * 0.006 - vel) * 0.5; /* smoothed, so letting go doesn't jolt */ if (reduce) draw(performance.now()); });
   const stop = () => { dragging = false; stage.classList.remove("is-dragging"); };
   canvas.addEventListener("pointerup", stop); canvas.addEventListener("pointercancel", stop);
 
@@ -194,7 +195,7 @@ function start() {
     if (t0 === null) t0 = now;
     const t = reduce ? 10 : (now - t0) / 1000;
     const intro = ease(t / 1.8);
-    const scrollP = clamp(scrollY / Math.max(1, innerHeight));
+    const scrollP = clamp(1 - stage.getBoundingClientRect().top / Math.max(1, innerHeight)); // turns a little as it rises into view
 
     if (!dragging) { vel *= 0.94; dragLng += vel; }
     tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
@@ -246,7 +247,9 @@ function start() {
   }
 
   // only animate while the globe is on screen
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !reduce) requestAnimationFrame(loop); }).observe(stage);
+  // the globe sits further down the page now: its intro plays the first time it comes into view
+  let seen = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !seen) { seen = true; t0 = null; } if (visible && !reduce) requestAnimationFrame(loop); }).observe(stage);
   function loop(now) { if (!visible) return; draw(now); requestAnimationFrame(loop); }
   stage.classList.add("is-ready");
   resize();
