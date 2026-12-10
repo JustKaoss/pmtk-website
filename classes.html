@@ -24,16 +24,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261209b">
+  <link rel="stylesheet" href="css/styles.css?v=20261210b">
   <script>document.documentElement.classList.add("js")</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
-  <script src="js/classes.js?v=20261128" defer></script>
+  <script src="js/classes.js?v=20261210b" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261209b" defer></script>
-  <script src="js/main.js?v=20261209" defer></script>
+  <script src="js/motion.js?v=20261210b" defer></script>
+  <script src="js/main.js?v=20261210b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,11 +53,20 @@
   </header>
 
   <main id="main" class="wrap">
-    <div class="page-top">
+    <div class="page-top page-top--split">
       <h1 class="mega" data-reveal>Classes.</h1>
+      <div class="page-top__aside">
+        <p class="page-lede" data-reveal style="--i:1">Small live classes on Google Meet. Pick a time, save your spot, and the link comes by email.</p>
+        <p class="tz-note" data-reveal style="--i:2">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
+      </div>
     </div>
-    <p class="page-lede" data-reveal style="--i:1"><b>Free small-group classes, live on Google Meet.</b> Pick a subject and a time, save your spot, and we'll email you the Google Meet link before your first class.</p>
-    <p class="tz-note" data-reveal style="--i:1">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
+
+    <dl class="facts" data-facts>
+      <div><dt>Price</dt><dd>Free, always</dd></div>
+      <div><dt>Where</dt><dd>Google Meet</dd></div>
+      <div><dt>Group</dt><dd>Small and live</dd></div>
+      <div><dt>Schedule</dt><dd>Most classes weekly</dd></div>
+    </dl>
 
     <div class="filters" role="group" aria-label="Filter by subject" data-class-filters hidden></div>
     <p class="visually-hidden filter-live" aria-live="polite"></p>
@@ -65,18 +74,36 @@
     <div class="schedule" data-schedule>
       <div class="skeleton" role="status" aria-live="polite"><span class="visually-hidden">Loading the schedule…</span><i></i><i></i><i></i><i></i></div>
     </div>
+
+    <!-- For anyone who lands here first: what a class is like, in three lines -->
+    <section class="strip" aria-labelledby="strip-title">
+      <div class="strip__head">
+        <p class="small-caps strip__k" data-reveal>A class, start to finish</p>
+        <h2 class="big strip__title" id="strip-title" data-reveal style="--i:1">Simple on purpose.</h2>
+      </div>
+      <ol class="strip__list" role="list">
+        <li data-reveal style="--i:1"><span class="how__n">01</span><h3>Save a spot.</h3><p>Pick a time above. No cost, no forms to print.</p></li>
+        <li data-reveal style="--i:2"><span class="how__n">02</span><h3>Get the link.</h3><p>We email the Google Meet link before the first class. It's in My classes too.</p></li>
+        <li data-reveal style="--i:3"><span class="how__n">03</span><h3>Join live.</h3><p>A volunteer tutor and a few students, every week.</p></li>
+      </ol>
+    </section>
   </main>
 
-  <section class="end" aria-labelledby="end-title" style="padding-block:clamp(90px,10vw,160px)">
+  <section class="end end--short" aria-labelledby="end-title">
     <div class="wrap end__top">
       <h2 class="big" id="end-title" data-reveal>Questions? <em>Just ask.</em></h2>
       <a class="btn btn--light" href="index.html#contact" data-reveal>Message us <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span data-year>2026</span> PMTK · Always free</span>
-      <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+    <div class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <div class="foot__row">
+          <span>© <span data-year>2026</span> PMTK · Always free</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

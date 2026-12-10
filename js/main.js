@@ -281,5 +281,34 @@
   }
 
   if (CFG.email) $$("[data-email-link]").forEach((a) => { a.href = `mailto:${CFG.email}`; a.textContent = CFG.email; });
+
+  /* ---------- long pages: a small table of contents that follows the reading ---------- */
+  $$("[data-toc]").forEach((toc) => {
+    const article = toc.parentElement && toc.parentElement.querySelector(".prose");
+    const heads = article ? $$("h2", article) : [];
+    if (heads.length < 3) return;
+    const list = $(".toc__list", toc);
+    heads.forEach((h, i) => {
+      if (!h.id) h.id = "s-" + (h.textContent || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "s-" + i;
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="#${h.id}"><i></i><span></span></a>`;
+      li.querySelector("span").textContent = h.textContent;
+      list.append(li);
+    });
+    toc.hidden = false;
+    const links = $$("a", list);
+    if ("IntersectionObserver" in window) {
+      let current = -1;
+      const set = (i) => { if (i === current) return; current = i; links.forEach((a, k) => a.classList.toggle("is-current", k === i)); };
+      const io = new IntersectionObserver(() => {
+        const line = innerHeight * 0.3; let best = 0;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) best = i; });
+        set(best);
+      }, { rootMargin: "-30% 0px -60% 0px", threshold: [0, 1] });
+      heads.forEach((h) => io.observe(h));
+      addEventListener("scroll", () => { const line = innerHeight * 0.3; let best = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) best = i; }); set(best); }, { passive: true });
+    }
+  });
+
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
