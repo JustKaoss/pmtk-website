@@ -25,22 +25,32 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261204b">
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="css/styles.css?v=20261210b">
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("pmtk-seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/config.js?v=20261128b" defer></script>
-  <script src="js/classes.js?v=20261128" defer></script>
+  <script src="js/classes.js?v=20261210b" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261204b" defer></script>
-  <script src="js/main.js?v=20261204" defer></script>
-  <script src="js/globe.js?v=20261203b" type="module"></script>
+  <script src="js/motion.js?v=20261210b" defer></script>
+  <script src="js/main.js?v=20261210b" defer></script>
+  <script src="js/scene.js?v=20261210b" type="module"></script>
+  <script src="js/globe.js?v=20261210b" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French, math and science, taught by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States", "China"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. No fees, no catch. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian fills in the sign-up, or the student does with their permission."}}, {"@type": "Question", "name": "How do online classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Classes are live on Google Meet: a volunteer tutor and a small group. We email you the Google Meet link before your first class, and it is in My classes too. All you need is a computer, tablet or phone with internet, signed in to a Google account (a parent's is fine)."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set class times, most of them weekly. The classes page lists every time with its dates and the spots left, shown in your own time zone. You pick one when you sign up."}}, {"@type": "Question", "name": "What if a time is full?", "acceptedAnswer": {"@type": "Answer", "text": "Join the waitlist for that time, or pick another one. We'll email you the moment a spot opens. If no time works, sign up anyway and we'll email you when a new one opens."}}, {"@type": "Question", "name": "Who teaches the classes?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers who want to help others learn. Once approved, tutors sign in to see their classes, students and lesson plan. Want to teach? Apply to volunteer."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A free account (Google or email, a few seconds) is how families see their classes, times and Google Meet link in My classes, and how volunteers see the classes they teach. Use a personal email (like Gmail), not a school one: school email systems often block our emails."}}, {"@type": "Question", "name": "How do I cancel or change a class?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to any email from us, or send us a message, and we'll sort it out."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission."}}, {"@type": "Question", "name": "How do classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it is in My classes too."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set times, most of them weekly. The classes page shows them in your time zone, with the spots left."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one (Google or email). It is how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails."}}, {"@type": "Question", "name": "Who teaches?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers, approved by us. Want to teach? Apply to volunteer."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- First visit: a counter, then the curtain lifts on the hero (motion.js) -->
+  <div class="loader" data-loader aria-hidden="true">
+    <div class="loader__in"><span class="loader__mark">PMTK<i></i></span><span class="loader__count"><b data-loader-count>00</b></span></div>
+    <i class="loader__bar"></i>
+  </div>
+
+  <!-- The 3D flashcards, stickers and paper planes behind the page (js/scene.js) -->
+  <div class="scene" data-scene aria-hidden="true"><canvas></canvas></div>
 
   <header class="site-header">
     <div class="wrap nav">
@@ -58,47 +68,44 @@
   </header>
 
   <main id="main">
-    <!-- Hero: a calm, centered opening; the globe sits below and grows as you scroll -->
+    <!-- Hero: the headline in two corners, the cards floating between them, the pitch at the foot -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="wrap hero__copy">
-        <p class="small-caps hero__k" data-reveal>Nonprofit · Free · Online</p>
-        <h1 class="hero__title" id="hero-title" data-reveal style="--i:1">Free tutoring for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span> student.</h1>
-        <p class="hero__sub" data-reveal style="--i:2">English, French, math and science. Small live classes with volunteer tutors, wherever you live.</p>
-        <div class="hero__actions" data-reveal style="--i:3">
-          <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="classes.html">See classes</a>
+      <div class="wrap hero__grid">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__a"><span class="hero__line"><span>Free</span></span><span class="hero__line"><span>tutoring</span></span></span>
+          <span class="hero__b"><span class="hero__line"><span>for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></span></span><span class="hero__line"><span>student.</span></span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__sub">Small live classes with volunteer tutors, wherever you live.</p>
+          <div class="hero__actions">
+            <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="text-link" href="classes.html">See classes</a>
+          </div>
         </div>
-        <p class="hero__vol" data-reveal style="--i:4">Want to teach? <a class="text-link" href="volunteer.html">Volunteer with us</a></p>
-      </div>
-      <div class="hero__stage">
-        <div class="globe" data-globe role="img" aria-label="A globe with Canada, the United States and China lit up, and paper planes flying between them">
-          <canvas aria-hidden="true"></canvas>
-          <div class="globe__labels" data-globe-labels aria-hidden="true"></div>
-          <p class="globe__hint" aria-hidden="true">Drag to spin</p>
-        </div>
+        <p class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></p>
       </div>
     </section>
 
-    <!-- Why we exist -->
-    <section class="mission" aria-labelledby="mission-title">
-      <div class="wrap">
-        <p class="small-caps mission__k" data-reveal>Why we exist</p>
-        <h2 class="mission__text" id="mission-title" data-reveal style="--i:1">PMTK is a nonprofit with one goal: <em>free tutoring for every student who needs it.</em> Volunteers teach small classes live on Google Meet, so where you live or what you can pay never gets in the way.</h2>
-        <dl class="stats">
-          <div class="stat" data-reveal style="--i:1"><dt>Students helped</dt><dd><b data-count="1000" data-suffix="+">1,000+</b><span class="stat__note">and counting</span></dd></div>
-          <div class="stat" data-reveal style="--i:2"><dt>Countries</dt><dd><b data-count="3">3</b><span class="stat__note">Canada, the United States and China</span></dd></div>
-          <div class="stat" data-reveal style="--i:3"><dt>Cost to families</dt><dd><b>$0</b><span class="stat__note">Always. No fees, no catch.</span></dd></div>
-        </dl>
+    <!-- Subjects: the list on the left, the wall of cards on the right (pinned on wide screens) -->
+    <section class="subjects" aria-labelledby="subjects-title" data-subjects>
+      <div class="wrap subjects__scene">
+        <h2 class="small-caps subjects__k" id="subjects-title">Classes</h2>
+        <ul class="subjects__list" role="list" data-class-cards>
+          <li class="subj-item" style="--c:#1F7A4D"><a href="classes.html?subject=english"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">English</span></a><div class="subj-item__more"><p><b data-subject-meta="english">Times coming soon</b></p></div></li>
+          <li class="subj-item" style="--c:#2D5BD7"><a href="classes.html?subject=french"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">French</span></a><div class="subj-item__more"><p><b data-subject-meta="french">Times coming soon</b></p></div></li>
+          <li class="subj-item" style="--c:#E8613C"><a href="classes.html?subject=math"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">Math</span></a><div class="subj-item__more"><p><b data-subject-meta="math">Times coming soon</b></p></div></li>
+          <li class="subj-item" style="--c:#7A4BD6"><a href="classes.html?subject=science"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">Science</span></a><div class="subj-item__more"><p><b data-subject-meta="science">Times coming soon</b></p></div></li>
+        </ul>
+        <p class="subjects__cta"><a class="btn btn--ghost" href="classes.html">See the schedule <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
     <!-- How it works: a pinned scroll scene on wide screens; a simple list everywhere else.
-         The pictures are drawn in HTML/CSS (placeholders); swap in real screenshots or photos any time. -->
+         The page turns to ink for the last step; paper planes fly across between steps. -->
     <section class="how" aria-labelledby="how-title">
       <div class="wrap how__head">
         <p class="small-caps how__k" data-reveal>How it works</p>
-        <h2 class="big how__title" id="how-title" data-reveal style="--i:1">Three steps. <em>That's it.</em></h2>
+        <h2 class="big how__title" id="how-title" data-reveal style="--i:1">Three steps.</h2>
       </div>
       <div class="wrap how__scene" data-how>
         <ol class="how__steps" role="list">
@@ -106,16 +113,16 @@
             <div class="how__text">
               <span class="how__n">01</span>
               <h3>Pick a class.</h3>
-              <p>English, French, math or science. Every class time is shown in your own time zone.</p>
+              <p>English, French, math or science, in your time zone.</p>
             </div>
             <div class="how__art how__art--pick" aria-hidden="true">
               <div class="mock">
                 <div class="mock__bar"><i></i><i></i><i></i><span>Pick a subject</span></div>
                 <ul class="mock__list">
-                  <li><b class="dot dot--en"></b>English<em>3 times</em></li>
-                  <li><b class="dot dot--fr"></b>French<em>2 times</em></li>
-                  <li class="is-on"><b class="dot dot--ma"></b>Math<em>4 times</em><span class="tick"></span></li>
-                  <li><b class="dot dot--sc"></b>Science<em>2 times</em></li>
+                  <li><b class="dot dot--en"></b>English</li>
+                  <li><b class="dot dot--fr"></b>French</li>
+                  <li class="is-on"><b class="dot dot--ma"></b>Math<span class="tick"></span></li>
+                  <li><b class="dot dot--sc"></b>Science</li>
                 </ul>
               </div>
             </div>
@@ -124,14 +131,13 @@
             <div class="how__text">
               <span class="how__n">02</span>
               <h3>Save your spot.</h3>
-              <p>Make a free account and choose a time. It takes about two minutes.</p>
+              <p>A free account and a time. Two minutes.</p>
             </div>
             <div class="how__art how__art--save" aria-hidden="true">
               <div class="mock mock--ticket">
                 <div class="mock__date"><span>Dec</span><b>8</b><span>Tue</span></div>
-                <div class="mock__info"><b>Math</b><span>Tuesdays · 4:30–5:30 PM</span><span>Small group · weekly</span></div>
+                <div class="mock__info"><b>Math</b><span>Tuesdays · 4:30 PM</span></div>
                 <div class="mock__pill">Spot saved</div>
-                <div class="mock__progress"><i></i><i></i><i></i></div>
               </div>
             </div>
           </li>
@@ -139,13 +145,13 @@
             <div class="how__text">
               <span class="how__n">03</span>
               <h3><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></h3>
-              <p>Join live on Google Meet with a volunteer tutor and a few other students.</p>
+              <p>Live on Google Meet with a volunteer tutor.</p>
             </div>
             <div class="how__art how__art--learn" aria-hidden="true">
               <div class="mock mock--call">
                 <div class="mock__bar"><i></i><i></i><i></i><span>Live class</span><b class="live">Live</b></div>
                 <div class="call">
-                  <div class="call__main"><div class="board"><span class="board__line">x² + 3x = 10</span><span class="board__line">(x + 5)(x − 2) = 0</span><span class="board__line board__ans">x = −5 or x = 2</span></div><span class="call__name">Tutor</span></div>
+                  <div class="call__main"><div class="board"><span class="board__line">x² + 3x = 10</span><span class="board__line board__ans">x = −5 or x = 2</span></div></div>
                   <div class="call__tile t1"><span>A</span></div>
                   <div class="call__tile t2"><span>M</span></div>
                   <div class="call__tile t3"><span>J</span></div>
@@ -157,18 +163,24 @@
       </div>
     </section>
 
-    <!-- Classes -->
-    <section class="home-classes" aria-labelledby="classes-title">
-      <div class="wrap">
-        <div class="fan__head">
-          <h2 class="big" id="classes-title" data-reveal>Classes.</h2>
-          <a class="btn btn--ghost" href="classes.html" data-reveal>See the schedule <span class="arrow" aria-hidden="true">→</span></a>
+    <!-- Why we exist: the globe, the words, the numbers -->
+    <section class="reach" aria-labelledby="mission-title">
+      <div class="wrap reach__grid">
+        <div class="reach__stage">
+          <div class="globe" data-globe role="img" aria-label="A globe with Canada, the United States and China lit up, and paper planes flying between them">
+            <canvas aria-hidden="true"></canvas>
+            <div class="globe__labels" data-globe-labels aria-hidden="true"></div>
+            <p class="globe__hint" aria-hidden="true">Drag to spin</p>
+          </div>
         </div>
-        <div class="cards" data-class-cards>
-          <a class="icard" href="classes.html?subject=english"><span class="icard__tag">Free · Online</span><h3>English</h3><span class="icard__about">Essays, reading, grammar and writing.</span><span class="icard__meta">See the<br>times</span><span class="icard__go" aria-hidden="true">→</span></a>
-          <a class="icard" href="classes.html?subject=french"><span class="icard__tag">Free · Online</span><h3>French</h3><span class="icard__about">Speaking, reading and grammar. Beginners welcome.</span><span class="icard__meta">See the<br>times</span><span class="icard__go" aria-hidden="true">→</span></a>
-          <a class="icard" href="classes.html?subject=math"><span class="icard__tag">Free · Online</span><h3>Math</h3><span class="icard__about">Homework, practice and test prep.</span><span class="icard__meta">See the<br>times</span><span class="icard__go" aria-hidden="true">→</span></a>
-          <a class="icard" href="classes.html?subject=science"><span class="icard__tag">Free · Online</span><h3>Science</h3><span class="icard__about">Homework, big ideas and test prep.</span><span class="icard__meta">See the<br>times</span><span class="icard__go" aria-hidden="true">→</span></a>
+        <div class="reach__copy">
+          <p class="small-caps mission__k" data-reveal>Why we exist</p>
+          <h2 class="mission__text" id="mission-title" data-reveal style="--i:1">A nonprofit with one goal: <em>free tutoring for every student who needs it.</em></h2>
+          <dl class="stats">
+            <div class="stat" data-reveal style="--i:1"><dt>Students helped</dt><dd><b data-count="1000" data-suffix="+">1,000+</b></dd></div>
+            <div class="stat" data-reveal style="--i:2"><dt>Countries</dt><dd><b data-count="3">3</b><span class="stat__note">Canada, the United States and China</span></dd></div>
+            <div class="stat" data-reveal style="--i:3"><dt>Cost to families</dt><dd><b>$0</b></dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -183,35 +195,27 @@
         <div class="faq__list" data-reveal style="--i:1">
           <details class="faq__item">
             <summary>Is it really free?</summary>
-            <p>Yes. Every class, always. No fees, no catch. PMTK is a nonprofit run by volunteers.</p>
+            <p>Yes. Every class, always. PMTK is a nonprofit run by volunteers.</p>
           </details>
           <details class="faq__item">
             <summary>Who can join?</summary>
-            <p>Any student who wants help with English, French, math or science. A parent or guardian fills in the sign-up, or the student does with their permission.</p>
+            <p>Any student who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission.</p>
           </details>
           <details class="faq__item">
-            <summary>How do online classes work?</summary>
-            <p>Classes are live on Google Meet: a volunteer tutor and a small group. We email you the Google Meet link before your first class, and it's in <a class="text-link" href="account.html">My classes</a> too. All you need is a computer, tablet or phone with internet, signed in to a Google account (a parent's is fine).</p>
+            <summary>How do classes work?</summary>
+            <p>Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it's in <a class="text-link" href="account.html">My classes</a> too.</p>
           </details>
           <details class="faq__item">
             <summary>When are classes?</summary>
-            <p>Each subject has set class times, most of them weekly. The <a class="text-link" href="classes.html">classes page</a> lists every time with its dates and the spots left, shown in your own time zone. You pick one when you sign up.</p>
-          </details>
-          <details class="faq__item">
-            <summary>What if a time is full?</summary>
-            <p>Join the waitlist for that time, or pick another one. We'll email you the moment a spot opens. If no time works, sign up anyway and we'll email you when a new one opens.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Who teaches the classes?</summary>
-            <p>Student volunteers who want to help others learn. Once approved, tutors sign in to see their classes, students and lesson plan. Want to teach? <a class="text-link" href="volunteer.html">Apply to volunteer</a>.</p>
+            <p>Each subject has set times, most of them weekly. The <a class="text-link" href="classes.html">classes page</a> shows them in your time zone, with the spots left.</p>
           </details>
           <details class="faq__item">
             <summary>Do I need an account?</summary>
-            <p>Yes. A free account (Google or email, a few seconds) is how families see their classes, times and Google Meet link in <a class="text-link" href="account.html">My classes</a>, and how volunteers see the classes they teach. Use a personal email (like Gmail), not a school one: school email systems often block our emails.</p>
+            <p>Yes, a free one (Google or email). It's how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails.</p>
           </details>
           <details class="faq__item">
-            <summary>How do I cancel or change a class?</summary>
-            <p>Reply to any email from us, or <a class="text-link" href="#contact">send us a message</a>, and we'll sort it out.</p>
+            <summary>Who teaches?</summary>
+            <p>Student volunteers, approved by us. Want to teach? <a class="text-link" href="volunteer.html">Apply to volunteer</a>.</p>
           </details>
         </div>
       </div>
@@ -269,10 +273,16 @@
     </section>
   </main>
 
+  <!-- The footer waits under the page and is uncovered as you reach the end -->
   <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span data-year>2026</span> PMTK · Always free</span>
-      <nav class="foot-links" aria-label="Footer"><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></nav>
+    <div class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <div class="foot__row">
+          <span>© <span data-year>2026</span> PMTK · Always free</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></nav>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

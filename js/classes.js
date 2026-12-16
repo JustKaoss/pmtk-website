@@ -13,10 +13,10 @@
 
   // Keep in step with SUBJECTS in apps-script/Code.gs.
   const SUBJECTS = [
-    { key: "english", name: "English", blurb: "Essays, reading, grammar and writing.", ask: "e.g. Planning an essay, reading faster, or grammar for a test." },
-    { key: "french", name: "French", blurb: "Speaking, reading and grammar. Beginners welcome.", ask: "e.g. Starting from zero, verb tenses, or speaking with more confidence." },
-    { key: "math", name: "Math", blurb: "Homework, practice and test prep.", ask: "e.g. Fractions, algebra homework, or getting ready for a unit test." },
-    { key: "science", name: "Science", blurb: "Homework, big ideas and test prep.", ask: "e.g. Cells and biology, forces, chemistry basics, or a science fair project." }
+    { key: "english", name: "English", color: "#1F7A4D", blurb: "Essays, reading, grammar and writing.", ask: "e.g. Planning an essay, reading faster, or grammar for a test." },
+    { key: "french", name: "French", color: "#2D5BD7", blurb: "Speaking, reading and grammar. Beginners welcome.", ask: "e.g. Starting from zero, verb tenses, or speaking with more confidence." },
+    { key: "math", name: "Math", color: "#E8613C", blurb: "Homework, practice and test prep.", ask: "e.g. Fractions, algebra homework, or getting ready for a unit test." },
+    { key: "science", name: "Science", color: "#7A4BD6", blurb: "Homework, big ideas and test prep.", ask: "e.g. Cells and biology, forces, chemistry basics, or a science fair project." }
   ];
   const subjectOf = (name) => SUBJECTS.find((s) => s.name.toLowerCase() === String(name || "").toLowerCase());
 
@@ -181,7 +181,7 @@
           <div class="slot__side"><a class="btn btn--sm btn--ghost" href="signup.html?subject=${s.key}" aria-label="Get notified about ${esc(s.name)} times">Get notified</a></div>
         </li>`;
       return `
-      <section class="subj" id="${s.key}" data-subject="${s.key}" aria-labelledby="subj-${s.key}">
+      <section class="subj" id="${s.key}" data-subject="${s.key}" aria-labelledby="subj-${s.key}" style="--c:${s.color}">
         <div class="subj__head">
           <h2 id="subj-${s.key}">${esc(s.name)}</h2>
           <p>${esc(s.blurb)}</p>
@@ -214,6 +214,16 @@
 
   /* ---------- home page cards: one per subject ---------- */
   function renderCards(root, classes) {
+    // the home page's subject list: fill in each subject's next class (the list itself is in the HTML)
+    if (root.matches(".subjects__list")) {
+      SUBJECTS.forEach((s) => {
+        const el = $(`[data-subject-meta="${s.key}"]`, root);
+        if (!el) return;
+        const times = timesFor(classes, s.name), next = times[0];
+        el.textContent = next ? `Next class · ${dateShort(next.d.next.start)}` : "Times coming soon";
+      });
+      return;
+    }
     root.innerHTML = SUBJECTS.map((s) => {
       const next = timesFor(classes, s.name)[0];
       const meta = next ? `Next class<br>${esc(dateShort(next.d.next.start))}` : "Times<br>coming soon";
@@ -240,7 +250,7 @@
     $$("[data-tz-name]").forEach((el) => (el.textContent = tzName));
 
     subjRoot.innerHTML = SUBJECTS.map((s) => `
-      <label class="pick">
+      <label class="pick" style="--c:${s.color}">
         <input type="radio" name="subject" value="${esc(s.name)}" required${s.key === wantSubj ? " checked" : ""}>
         <span class="pick__card">
           <span class="pick__top"><b>${esc(s.name)}</b><span class="pick__tick" aria-hidden="true"></span></span>

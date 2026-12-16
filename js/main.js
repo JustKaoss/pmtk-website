@@ -12,7 +12,7 @@
   /* ---------- smooth scroll (inertia, like paper sliding) ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.6, touchMultiplier: 0.9, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.85, touchMultiplier: 1, smoothWheel: true }); // glides, but keeps up with the wheel
     $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
       const t = $(a.getAttribute("href"));
       if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -20, duration: 1.4 }); }
@@ -44,6 +44,7 @@
   measure();
 
   const header = $(".site-header");
+  let mbar = null, typing = false; // the phone bar (made further down) hides while you scroll down or type
   let lastY = scrollY, velocity = 0, prev = performance.now();
 
   function tick(now) {
@@ -58,6 +59,10 @@
       header.classList.toggle("is-scrolled", y > 24);
       if (y > lastY + 3 && y > 500) header.classList.add("is-hidden");
       else if (y < lastY - 3 || y < 200) header.classList.remove("is-hidden");
+    }
+    if (mbar && !typing) {
+      if (y > lastY + 3 && y > 400) mbar.classList.add("is-hidden");
+      else if (y < lastY - 3 || y < 200) mbar.classList.remove("is-hidden");
     }
 
     // marquee: steady drift + scroll velocity
@@ -86,7 +91,7 @@
     el.textContent = fmt(0);
     requestAnimationFrame(step);
   };
-  if ("IntersectionObserver" in window && !reduce) {
+  if ("IntersectionObserver" in window && !reduce && !window.PMTK_MOTION) { // with GSAP, motion.js counts as the number arrives
     const cio = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
     }), { threshold: 0.6 });
@@ -260,15 +265,50 @@
 
   /* ---------- phones: "Join a class" and "Volunteer" always one tap away ---------- */
   const page = location.pathname.split("/").pop() || "index.html";
-  if (!/^(signup|volunteer)\.html$/.test(page)) {
+  if (!/^(signup|volunteer|account)\.html$/.test(page)) { // not where you're already joining, applying or signing in
     const bar = document.createElement("nav");
-    bar.className = "mbar";
+    bar.className = "mbar is-hidden";
     bar.setAttribute("aria-label", "Get started");
     bar.innerHTML = `<a class="btn" href="signup.html">Join a class</a><a class="btn btn--ghost" href="volunteer.html">Volunteer</a>`;
     document.body.append(bar);
     document.body.classList.add("has-mbar");
+    mbar = bar;
+    setTimeout(() => { if (!typing) bar.classList.remove("is-hidden"); }, reduce ? 0 : 700); // slides up once the page has settled
+    // out of the way while you type (the keyboard already takes half the screen)
+    const isField = (el) => el.matches?.("input:not([type=checkbox]):not([type=radio]), textarea, select");
+    addEventListener("focusin", (e) => { if (isField(e.target)) { typing = true; bar.classList.add("is-hidden"); } });
+    addEventListener("focusout", (e) => { if (isField(e.target)) { typing = false; bar.classList.remove("is-hidden"); } });
   }
 
   if (CFG.email) $$("[data-email-link]").forEach((a) => { a.href = `mailto:${CFG.email}`; a.textContent = CFG.email; });
+
+  /* ---------- long pages: a small table of contents that follows the reading ---------- */
+  $$("[data-toc]").forEach((toc) => {
+    const article = toc.parentElement && toc.parentElement.querySelector(".prose");
+    const heads = article ? $$("h2", article) : [];
+    if (heads.length < 3) return;
+    const list = $(".toc__list", toc);
+    heads.forEach((h, i) => {
+      if (!h.id) h.id = "s-" + (h.textContent || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "s-" + i;
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="#${h.id}"><i></i><span></span></a>`;
+      li.querySelector("span").textContent = h.textContent;
+      list.append(li);
+    });
+    toc.hidden = false;
+    const links = $$("a", list);
+    if ("IntersectionObserver" in window) {
+      let current = -1;
+      const set = (i) => { if (i === current) return; current = i; links.forEach((a, k) => a.classList.toggle("is-current", k === i)); };
+      const io = new IntersectionObserver(() => {
+        const line = innerHeight * 0.3; let best = 0;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) best = i; });
+        set(best);
+      }, { rootMargin: "-30% 0px -60% 0px", threshold: [0, 1] });
+      heads.forEach((h) => io.observe(h));
+      addEventListener("scroll", () => { const line = innerHeight * 0.3; let best = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) best = i; }); set(best); }, { passive: true });
+    }
+  });
+
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
