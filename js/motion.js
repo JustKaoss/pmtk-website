@@ -14,8 +14,11 @@
    motion get short fades only (no movement, no pinning, no zoom, no smooth
    scroll). Flipping the system setting takes effect without a reload.
 
-   For checking: ?t=1.2 freezes the home intro at 1.2 seconds, and
-   ?reduce=1 shows the reduced-motion version.
+   For checking: ?t=1.2 freezes the home intro at 1.2 seconds, ?reduce=1
+   shows the reduced-motion version, and ?motion=1 forces the full version
+   even where the system asks for less motion (remembered on that browser;
+   ?motion=0 forgets it; see the head script of each page and js/config.js).
+   The console says which version ran ("PMTK motion: …").
    ========================================================================= */
 (() => {
   const { gsap, ScrollTrigger, SplitText } = window;
@@ -24,13 +27,33 @@
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
   const forceCalm = params.get("reduce") === "1";
+  const forceFull = window.PMTK_MOTION_PREF === "full"; // ?motion=1, kept for the tab
   const seekT = params.get("t");
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const EASE = "expo.out";
   const PAPER = "#F6F1E7", PAPER2 = "#EDE5D3", INK = "#1B2340", INK_SOFT = "#4A5068";
   const fontsReady = () => Promise.race([document.fonts?.ready || Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]);
-  const sceneReady = () => Promise.race([(window.PMTK_SCENE && window.PMTK_SCENE.ready) || Promise.resolve(false), new Promise((r) => setTimeout(() => r(false), 3500))]);
+  // the 3D scene (a module script, so it runs after this file): wait for it to appear, then for it to build, 3.5 s at most
+  const sceneReady = () => new Promise((resolve) => {
+    if (!$("[data-scene]")) return resolve(false);
+    const t0 = performance.now();
+    const look = () => {
+      const s = window.PMTK_SCENE, left = 3500 - (performance.now() - t0);
+      if (s) Promise.race([s.ready, new Promise((r) => setTimeout(() => r(false), Math.max(0, left)))]).then(resolve);
+      else if (left <= 0) resolve(false);
+      else setTimeout(look, 50);
+    };
+    look();
+  });
+  // runs fn once the tab is actually showing (a background tab or a prerendered page would play the intro unseen)
+  const whenVisible = (fn) => {
+    const ok = () => document.visibilityState === "visible" && !document.prerendering;
+    if (ok()) return fn();
+    const go = () => { if (ok()) { document.removeEventListener("visibilitychange", go); document.removeEventListener("prerenderingchange", go); fn(); } };
+    document.addEventListener("visibilitychange", go);
+    document.addEventListener("prerenderingchange", go);
+  };
   const scene = () => window.PMTK_SCENE || {};
 
   // Fallback when SplitText didn't load: wrap each word in a span.
@@ -57,12 +80,14 @@
     return { words, lines: words, revert() {} };
   }
   // Lines in masks (they rise from behind their own baseline), or words.
-  const splitLines = (el) => SplitText
-    ? SplitText.create(el, { type: "lines", mask: "lines", linesClass: "split-line", ignore: ".hl svg" })
-    : splitWords(el);
-  const splitAllWords = (el) => SplitText
-    ? SplitText.create(el, { type: "words", wordsClass: "split-word", ignore: ".hl svg" })
-    : splitWords(el);
+  const splitLines = (el) => {
+    try { return SplitText ? SplitText.create(el, { type: "lines", mask: "lines", linesClass: "split-line", ignore: ".hl svg" }) : splitWords(el); }
+    catch (err) { console.warn("PMTK split off:", err); return splitWords(el); }
+  };
+  const splitAllWords = (el) => {
+    try { return SplitText ? SplitText.create(el, { type: "words", wordsClass: "split-word", ignore: ".hl svg" }) : splitWords(el); }
+    catch (err) { console.warn("PMTK split off:", err); return splitWords(el); }
+  };
 
   /* =======================================================================
      Full motion
@@ -120,7 +145,7 @@
         if (seekT !== null) { tl.pause(); tl.seek(parseFloat(seekT) || 0, false); }
         window.__introDuration = tl.duration();
       });
-      gate.then(() => self.intro?.());
+      gate.then(() => whenVisible(() => self.intro?.()));
 
       // as you scroll on, the words lift and fade while the cards go to their wall
       mm.add("(min-width: 861px)", () => {
@@ -151,7 +176,7 @@
       };
       gsap.set(items, { autoAlpha: 0, y: 40 });
       ScrollTrigger.create({ trigger: subjects, start: "top 80%", once: true, onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.08, clearProps: "transform" }) });
-      mm.add("(min-width: 861px)", () => {
+      mm.add("(min-width: 861px) and (min-height: 560px)", () => { // not on short windows (a laptop at 150 % scaling): the pinned screen would not fit
         subjects.classList.add("is-pinned");
         const st = ScrollTrigger.create({
           trigger: subjects, start: "top top", end: () => `+=${innerHeight * items.length * 0.75}`, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
@@ -163,7 +188,7 @@
         const offs = items.map((li, i) => { const f = enter(i); li.addEventListener("pointerenter", f); li.addEventListener("pointerleave", leave); return () => { li.removeEventListener("pointerenter", f); li.removeEventListener("pointerleave", leave); }; });
         return () => { st.kill(); offs.forEach((f) => f()); subjects.classList.remove("is-pinned"); cur = -1; setActive(-1); };
       });
-      mm.add("(max-width: 860px)", () => {
+      mm.add("(max-width: 860px), (max-height: 559px)", () => {
         const sts = items.map((li, i) => ScrollTrigger.create({ trigger: li, start: "top 62%", end: "bottom 38%", onToggle: (s) => { if (s.isActive) { cur = i; setActive(i); } } }));
         return () => sts.forEach((s) => s.kill());
       });
@@ -211,7 +236,7 @@
       };
       const arts = steps.map((st) => artScene($(".how__art", st)));
 
-      mm.add("(min-width: 861px)", () => {
+      mm.add("(min-width: 861px) and (min-height: 560px)", () => {
         sceneEl.classList.add("is-pinned");
         const dots = document.createElement("div");
         dots.className = "how__dots";
@@ -259,7 +284,7 @@
         };
       });
       // phones and narrow windows: each step's words and picture rise in; the last step still turns the page dark
-      mm.add("(max-width: 860px)", () => {
+      mm.add("(max-width: 860px), (max-height: 559px)", () => {
         const parts = $$(".how__text, .how__art", sceneEl);
         gsap.set(parts, { autoAlpha: 0, y: 40 });
         ScrollTrigger.batch(parts, {
@@ -519,11 +544,14 @@
     root.classList.add("calm");
     $("[data-loader]")?.remove();
     $$(".hl, [data-inview], .cards, .subj-item, .how__step").forEach((el) => el.classList.add("is-in"));
+    // the hero's words and buttons arrive one after another, as plain fades (nothing moves)
+    const heroBits = $$(".hero__line > span, .hero__foot > *");
+    if (heroBits.length) gsap.fromTo(heroBits, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9, ease: "power1.out", stagger: 0.12, delay: 0.1, immediateRender: true });
     const items = $$("[data-reveal]");
     if (items.length) gsap.set(items, { autoAlpha: 0 });
     ScrollTrigger.batch(items, {
-      start: "top 95%", once: true,
-      onEnter: (els) => { els.forEach((el) => el.classList.add("is-in")); gsap.to(els, { autoAlpha: 1, duration: 0.15, ease: "power1.out" }); }
+      start: "top 92%", once: true,
+      onEnter: (els) => { els.forEach((el) => el.classList.add("is-in")); gsap.to(els, { autoAlpha: 1, duration: 0.7, ease: "power1.out", stagger: 0.08 }); }
     });
     return () => root.classList.remove("calm");
   }
@@ -532,12 +560,16 @@
     gsap.registerPlugin(ScrollTrigger, ...(SplitText ? [SplitText] : []));
     root.classList.add("gsap");
     const mm = gsap.matchMedia();
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", less: "(prefers-reduced-motion: reduce)" }, (self) => {
+    mm.add({ less: "(prefers-reduced-motion: reduce)", all: "all" }, (self) => { // "all" so one version always runs
       // a fresh page state for whichever version runs (also when the setting is flipped live)
       $$("[data-reveal], [data-inview], .hl, .cards, .subj-item").forEach((el) => el.classList.remove("is-in"));
-      return self.conditions.less || forceCalm ? calm() : full(self);
+      const calmNow = forceCalm || (self.conditions.less && !forceFull);
+      console.info(calmNow
+        ? "PMTK motion: reduced" + (forceCalm ? " (?reduce=1)." : " (the system's reduce-motion setting; on Windows that is Settings › Accessibility › Visual effects › Animation effects). Add ?motion=1 to the address to force the full version on this browser (?motion=0 forgets it).")
+        : "PMTK motion: full" + (forceFull ? " (?motion=1)." : "."));
+      return calmNow ? calm() : full(self);
     });
-    window.PMTK_CALM = () => forceCalm || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.PMTK_CALM = () => forceCalm || (!forceFull && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     // keep trigger points right when fonts load or the class list is drawn from the sheet
     // (only when the page height really changed, so the pinned sections' own spacing can't loop it)

@@ -25,16 +25,16 @@
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/config.js?v=20261128b" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261216">
+  <script>(function(h){h.classList.add("js");try{var q=new URLSearchParams(location.search),m=q.get("motion"),r=q.get("reduce")==="1";if(m==="1"||m==="full")localStorage.setItem("pmtk-motion","full");else if(m==="0"||m==="auto")localStorage.removeItem("pmtk-motion");var full=!r&&localStorage.getItem("pmtk-motion")==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){}setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion")},4000)})(document.documentElement)</script>
+  <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
+  <script src="js/config.js?v=20261216" defer></script>
   <script src="js/classes.js?v=20261210b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261210b" defer></script>
-  <script src="js/main.js?v=20261210b" defer></script>
+  <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="js/motion.js?v=20261216" defer></script>
+  <script src="js/main.js?v=20261216" defer></script>
   <script src="js/signup-gate.js?v=20261128d" type="module"></script>
 </head>
 <body>

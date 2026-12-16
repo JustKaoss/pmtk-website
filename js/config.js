@@ -30,3 +30,17 @@ window.PMTK_CONFIG = {
     signerTitle: ""                                          // e.g. "Founder" or "Volunteer Coordinator"
   }
 };
+
+/* ---------- motion preference ----------
+   The site follows the system's "reduce motion" setting (on Windows: Settings › Accessibility › Visual effects ›
+   Animation effects). Each page's head script reads ?motion=1 (remembered on this browser; ?motion=0 forgets it)
+   and ?reduce=1, and marks <html> with .motion-full / .reduce. Scripts call window.PMTK_REDUCE() to decide. */
+window.PMTK_MOTION_PREF = (() => {
+  try { if (document.documentElement.classList.contains("motion-full") || localStorage.getItem("pmtk-motion") === "full") return "full"; } catch (e) {}
+  return "auto";
+})();
+window.PMTK_REDUCE = () => {
+  try { if (new URLSearchParams(location.search).get("reduce") === "1") return true; } catch (e) {}
+  if (window.PMTK_MOTION_PREF === "full") return false;
+  return matchMedia("(prefers-reduced-motion: reduce)").matches;
+};
