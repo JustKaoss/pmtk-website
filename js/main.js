@@ -2,9 +2,11 @@
    PMTK — smooth scroll, scroll-linked motion, forms.
    ========================================================================= */
 (() => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = window.PMTK_REDUCE ? window.PMTK_REDUCE() : matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!window.PMTK_MOTION) console.info("PMTK motion: basic" + (window.gsap ? " (motion.js did not start)." : document.querySelector('script[src*="gsap"]') ? " (GSAP did not load; it is served from the site's own js/vendor/ folder, so check the Network tab)." : " (this page has no GSAP)."));
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  if (!window.PMTK_MOTION) $("[data-loader]")?.remove(); // no GSAP: no counter to show, so the curtain goes at once
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const seg = (x, a, b) => clamp((x - a) / (b - a));
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);

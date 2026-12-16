@@ -9,21 +9,23 @@
    PMTK_SCENE.ready before it lifts the loader. No WebGL or no three.js:
    the page simply has no cards (html.no-scene).
    ========================================================================= */
-const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
+const THREE_URL = new URL("./vendor/three.module.min.js?v=0.160.0", import.meta.url).href; // the site's own copy
+const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"; // only if that one fails
 const host = document.querySelector("[data-scene]");
 const canvas = host && host.querySelector("canvas");
 const params = new URLSearchParams(location.search);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || params.get("reduce") === "1";
+const reduce = window.PMTK_REDUCE ? window.PMTK_REDUCE() : (matchMedia("(prefers-reduced-motion: reduce)").matches || params.get("reduce") === "1");
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-const mobile = innerWidth < 861;
+let mobile = innerWidth < 861 || innerHeight < 560; // the phone layout (no card wall); short windows too, e.g. a laptop at 150 % scaling
 
-const api = { intro() {}, active() {}, how() {}, built: false, ready: null };
+const wanted = { intro: false, active: -1, how: 0 }; // what the page asked for before the scene was built
+const api = { intro() { wanted.intro = true; }, active(i) { wanted.active = i; }, how(p) { wanted.how = p; }, built: false, ready: null };
 let resolveReady;
 api.ready = new Promise((r) => { resolveReady = r; });
 window.PMTK_SCENE = api;
 
 if (!host || !canvas) resolveReady(false);
-else import(THREE_URL).then(build).catch(off);
+else import(THREE_URL).catch(() => import(THREE_CDN)).then(build).catch(off);
 
 function off(err) {
   console.warn("PMTK scene off:", err);
@@ -216,6 +218,7 @@ async function build(THREE) {
     });
   }
   function resize() {
+    mobile = innerWidth < 861 || innerHeight < 560;
     W = Math.max(1, host.clientWidth); H = Math.max(1, host.clientHeight);
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -227,21 +230,22 @@ async function build(THREE) {
 
   /* ---------- state driven from the page ---------- */
   const ch = { wall: 0, away: 0 };
-  let activeIdx = -1, howP = 0, introStart = null, introDone = reduce;
+  let activeIdx = wanted.active, howP = wanted.how, introStart = null, introDone = reduce;
   let last = 0, running = false, visible = true; // the frame loop's state, declared before any scroll trigger can call start()
   const ptr = { nx: 0, ny: 0, x: 0, y: 0, on: false };
+  const tp = new THREE.Vector3(), tr = new THREE.Vector3(); // scratch vectors for render(), declared before any scroll trigger can call it
   api.active = (i) => { activeIdx = i; };
   api.how = (p) => { howP = p; };
   api.intro = () => {
     if (introStart !== null || introDone) return;
     if (scrollY > innerHeight * 0.5) { introDone = true; return; } // reloaded further down: no fly-in
-    introStart = performance.now();
+    introStart = -1; // the clock starts on the first drawn frame, so a background tab does not play it unseen
     start();
   };
   if (window.ScrollTrigger) {
     const subj = document.querySelector(".subjects"), how = document.querySelector(".how");
-    if (subj) ScrollTrigger.create({ trigger: subj, start: "top 100%", end: mobile ? "top 35%" : "top 8%", refreshPriority: -1, onUpdate: (s) => { if (mobile) ch.away = s.progress; else ch.wall = s.progress; start(); } });
-    if (how && !mobile) ScrollTrigger.create({ trigger: how, start: "top 100%", end: "top 12%", refreshPriority: -1, onUpdate: (s) => { ch.away = s.progress; start(); } });
+    if (subj) ScrollTrigger.create({ trigger: subj, start: "top 100%", end: () => (mobile ? "top 35%" : "top 8%"), invalidateOnRefresh: true, refreshPriority: -1, onUpdate: (s) => { if (mobile) ch.away = s.progress; else ch.wall = s.progress; start(); } });
+    if (how) ScrollTrigger.create({ trigger: how, start: "top 100%", end: "top 12%", refreshPriority: -1, onUpdate: (s) => { if (!mobile) { ch.away = s.progress; start(); } } });
   } else {
     const subj = document.querySelector(".subjects"), how = document.querySelector(".how");
     const prog = (el, endF) => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight * (1 - endF))); };
@@ -257,11 +261,11 @@ async function build(THREE) {
   }
 
   /* ---------- a frame ---------- */
-  const tp = new THREE.Vector3(), tr = new THREE.Vector3();
   function render(now) {
     const dt = clamp((now - last) / 16.7, 0.5, 2.5); last = now;
     const t = now / 1000;
     const w1 = smooth(ch.wall), w2 = smooth(ch.away);
+    if (introStart === -1) introStart = now;
     const introT = introStart === null ? null : (now - introStart) / 1000;
     if (introT !== null && introT > 3.2) { introDone = true; introStart = null; }
     const K = 0.055 * dt, D = Math.pow(0.84, dt);
@@ -327,6 +331,7 @@ async function build(THREE) {
   api.built = true;
   host.classList.add("is-ready");
   resolveReady(true);
+  if (wanted.intro) api.intro(); // the page asked before the scene was built
   if (reduce) { introDone = true; start(); }
   start();
 }

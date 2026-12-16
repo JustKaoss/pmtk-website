@@ -2,7 +2,8 @@
    PMTK home: a dotted 3D globe. It spins in, lights up the countries we
    teach in, and paper planes fly between them. Drag it to spin.
    ========================================================================= */
-const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
+const THREE_URL = new URL("./vendor/three.module.min.js?v=0.160.0", import.meta.url).href; // the site's own copy
+const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"; // only if that one fails
 let THREE; // loaded below; a failed import shows a still globe instead of an empty box
 
 // Which of 36,000 evenly spread points are on land (bitmask, built from Natural Earth 1:110m land).
@@ -20,7 +21,7 @@ const VIEW = { lat: 48, lng: -177 }; // looking down on the North Pacific, so al
 
 const stage = document.querySelector("[data-globe]");
 const canvas = stage && stage.querySelector("canvas");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = window.PMTK_REDUCE ? window.PMTK_REDUCE() : matchMedia("(prefers-reduced-motion: reduce)").matches;
 const C = { ink: 0x1b2340, paper: 0xf2ebdc, marker: 0xe8613c, markerDeep: 0xb8431f, card: 0xfffcf5 };
 const rad = (d) => (d * Math.PI) / 180;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -28,7 +29,7 @@ const ease = (t) => 1 - Math.pow(1 - clamp(t), 3);
 const toVec = (lat, lng, r = 1) => new THREE.Vector3(Math.cos(rad(lat)) * Math.sin(rad(lng)) * r, Math.sin(rad(lat)) * r, Math.cos(rad(lat)) * Math.cos(rad(lng)) * r);
 
 if (stage && canvas) {
-  import(THREE_URL)
+  import(THREE_URL).catch(() => import(THREE_CDN))
     .then((m) => { THREE = m; start(); })
     .catch((err) => { console.warn("PMTK globe off:", err); stage.classList.remove("is-ready"); stillGlobe(); });
 }

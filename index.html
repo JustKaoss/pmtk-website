@@ -22,21 +22,20 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+  <link rel="modulepreload" href="js/vendor/three.module.min.js?v=0.160.0" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
-  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("pmtk-seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/config.js?v=20261128b" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261216">
+  <script>(function(h){h.classList.add("js");try{var q=new URLSearchParams(location.search),m=q.get("motion"),r=q.get("reduce")==="1";if(m==="1"||m==="full")localStorage.setItem("pmtk-motion","full");else if(m==="0"||m==="auto")localStorage.removeItem("pmtk-motion");var full=!r&&localStorage.getItem("pmtk-motion")==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){}try{if(sessionStorage.getItem("pmtk-seen"))h.classList.add("seen")}catch(e){}setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion")},4000)})(document.documentElement)</script>
+  <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
+  <script src="js/config.js?v=20261216" defer></script>
   <script src="js/classes.js?v=20261210b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261210b" defer></script>
-  <script src="js/main.js?v=20261210b" defer></script>
-  <script src="js/scene.js?v=20261210b" type="module"></script>
-  <script src="js/globe.js?v=20261210b" type="module"></script>
+  <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="js/motion.js?v=20261216" defer></script>
+  <script src="js/main.js?v=20261216" defer></script>
+  <script src="js/scene.js?v=20261216" type="module"></script>
+  <script src="js/globe.js?v=20261216" type="module"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French, math and science, taught by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States", "China"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission."}}, {"@type": "Question", "name": "How do classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it is in My classes too."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set times, most of them weekly. The classes page shows them in your time zone, with the spots left."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one (Google or email). It is how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails."}}, {"@type": "Question", "name": "Who teaches?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers, approved by us. Want to teach? Apply to volunteer."}}]}</script>
 </head>
