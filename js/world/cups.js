@@ -7,9 +7,9 @@
    dot carry them out on their own clocks and springs. So another script can
    take over at any moment, and nothing ever jumps.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, lin, smooth, v3, paint } from "./gl.js?v=20261222";
-import { circle, merge, mesh, poly } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, lin, smooth, v3, paint } from "./gl.js?v=20261223";
+import { circle, merge, mesh, poly } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 const TONES = [COL.green, COL.blue, COL.purple]; // the band and the inside of each cup
 const H = 2.5, RIM = 0.9, LIP = 0.13, FRONT = 2.3, HOP = 70; // a cup's height, the middle and the thickness of its rolled lip; where the dot sits; gravity

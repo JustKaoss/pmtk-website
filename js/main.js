@@ -122,11 +122,15 @@
       const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "signup", idToken: token, fields }) });
       const data = await res.json();
       if (!data.ok) throw Object.assign(new Error(data.error || "failed"), { code: data.error });
+      try { Object.keys(sessionStorage).forEach((k) => k.startsWith("pmtk-vol:") && sessionStorage.removeItem(k)); } catch {} // "hasn't applied yet" (js/signup-gate.js) is no longer true
+      if (data.repeat) throw Object.assign(new Error("repeat"), { code: "repeat" }); // sent twice within ten minutes: the script keeps the first one
+      const time = $("input[name=class_id]:checked", form);
+      if (data.status === "Waitlist" && time && !time.dataset.none) { time.dataset.full = "1"; time.dispatchEvent(new Event("change", { bubbles: true })); } // the last spot went while the form was open: the thank-you says so
       return;
     }
     if (CFG.sheets) {
-      // Google Apps Script web app: the reply is opaque (no-cors), so a network error is the only failure we can see.
-      await fetch(CFG.sheets, { method: "POST", mode: "no-cors", body: new URLSearchParams(fields) });
+      const res = await fetch(CFG.sheets, { method: "POST", body: new URLSearchParams(fields) });
+      if (!(await res.json()).ok) throw new Error("failed"); // the script answers, but couldn't save it
       return;
     }
     if (CFG.formspree) {
@@ -174,6 +178,8 @@
         if (status) {
           status.innerHTML = signedOut
             ? `Your sign-in ran out. <a class="text-link" href="${location.pathname.split("/").pop()}${location.search}">Refresh the page</a>, sign in again, and send it.`
+            : err?.code === "repeat"
+            ? `We already have yours from a few minutes ago, so this one wasn't saved. To change something, email <a class="text-link" href="mailto:${CFG.email}">${CFG.email}</a>.`
             : `Didn't send. Try again or email <a class="text-link" href="mailto:${CFG.email}">${CFG.email}</a>.`;
           status.classList.add("is-error"); status.scrollIntoView({ block: "center" }); // on phones it would stand below the screen
         }
@@ -262,7 +268,7 @@
 
   /* ---------- phones: "Join a class" and "Volunteer" always one tap away ---------- */
   const page = location.pathname.split("/").pop() || "index.html";
-  if (!/^(signup|volunteer|account)\.html$/.test(page)) { // not where you're already joining, applying or signing in
+  if (!/^(signup|volunteer|account)(\.html)?$/.test(page)) { // not where you're already joining, applying or signing in
     const bar = document.createElement("nav");
     bar.className = "mbar is-hidden";
     bar.setAttribute("aria-label", "Get started");

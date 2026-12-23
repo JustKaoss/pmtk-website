@@ -4,9 +4,9 @@
    which Canada and the United States light up, and "$0", where the dot comes
    to rest inside the zero. Every dot is a small ball on a spring of its own.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, hash, lerp, lin, paint, smooth, v3 } from "./gl.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
-import { LAND, NUM, NUM_S, WHO, ZERO, ZERO_S } from "./dots.data.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, hash, lerp, lin, paint, smooth, v3 } from "./gl.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
+import { LAND, NUM, NUM_S, WHO, ZERO, ZERO_S } from "./dots.data.js?v=20261223";
 
 const N = 999, ALL = LAND.length / 3; // 999 dots and the ball make a thousand; the other places on the globe only draw the land
 const AWAY = 0, BLOOM = 1, THOUSAND = 2, GLOBE = 3, FREE = 4; // the figures: inside the ball, a sunflower, "1,000+", the globe, "$0"

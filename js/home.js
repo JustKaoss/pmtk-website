@@ -10,7 +10,7 @@
 
    For checking: ?reduce=1 shows the pictures, ?level=0…3 fixes the quality.
    ========================================================================= */
-const V = "?v=20261222";
+const V = "?v=20261223";
 const root = document.documentElement, story = document.querySelector("[data-story]");
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 let stopped = false;
@@ -121,7 +121,7 @@ async function begin() {
   }
   async function make(c, S) {
     c.S = S; place(c); S.beat = -1; S.step(0); await gfx.warm(S);
-    if (cur !== c) { S.beat = 0; run(S, 3); gfx.draw(S); if (cur.S) gfx.draw(cur.S); stow(c); } // drawn once unseen, so its first real frame is quick
+    if (cur !== c) { S.beat = 0; run(S, 3); gfx.draw(S); gfx.rehearse(S); if (cur.S) gfx.draw(cur.S); stow(c); } // drawn once unseen, so its first real frame is quick
     S.isReady = true;
   }
 
@@ -196,17 +196,19 @@ async function begin() {
 
   /* ---------- begin ---------- */
   new ResizeObserver(measure).observe(canvas); addEventListener("resize", measure); addEventListener("scroll", () => { moved = performance.now(); note(); }, { passive: true });
-  measure(); await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 1500))]); lines(); if (stopped) return;
+  measure(); await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 1500))]); lines();
+  const late = () => { if (!stopped && !root.classList.contains("world")) { looking = () => null; pictures("it took too long to start"); } return stopped; }; if (late()) return; // the head script gave up waiting, and took the visitor to the right place
   const h = CH[0], here = location.hash.slice(1);
   if (performance.getEntriesByType("navigation")[0]?.type === "navigate" && CH.some((c) => c.id === here)) window.PMTK_STORY.jump(here); // after Back or a reload the browser already knows the place
   want = wanted(); note(); if (want.i) say(want);
   h.S = new Hero(gfx); place(h); h.S.reset(true); run(h.S, 0.1); await gfx.warm(h.S); if (stopped) return; await gfx.pick(h.S);
-  if (!stopped && !root.classList.contains("world")) { looking = () => null; pictures("it took too long to start"); } if (stopped) return; gfx.draw(h.S); h.S.isReady = true;
+  if (late()) return; gfx.draw(h.S); h.S.isReady = true;
   window.PMTK_WORLD = true; want = wanted(); note();
   if (want.i > 0) { g = 1; flat.set(CH[want.i].floors[0]); load(CH[want.i], true); } // opened in the middle: as after a scroll, its floor and its words are there and its model builds up
   else if (!root.classList.contains("seen")) h.S.reset(false);
   try { sessionStorage.setItem("pmtk-seen", "1"); } catch {}
   story.classList.add("is-live"); say(want); rail.classList.add("is-on"); last = performance.now(); frame(last);
   console.info(`PMTK story: live (${gfx.name}, level ${gfx.level}, ${gfx.ms.toFixed(1)} ms a frame).`);
+  if (gfx.due) { await CH[want.i].coming; await gfx.settle(...CH.filter((c) => c.S).map((c) => c.S)); } // before the other worlds are built
   for (const c of CH) if (c.i) await load(c);
 }

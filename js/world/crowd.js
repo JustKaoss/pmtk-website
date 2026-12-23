@@ -2,7 +2,7 @@
    PMTK 3D — a few students on the floor. Each ball has a seat it likes; they
    bump into each other, and they roll away from the pointer.
    ========================================================================= */
-import { v3, ball, settle, BALL } from "./gl.js?v=20261222";
+import { v3, ball, settle, BALL } from "./gl.js?v=20261223";
 
 export class Crowd {
   /** list: [{ color, x, z, from: x it rolls in from, t: when }] */

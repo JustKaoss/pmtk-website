@@ -1,8 +1,8 @@
 /* =========================================================================
    PMTK 3D — the building blocks: cut card, solid letters, printed sheets.
    ========================================================================= */
-import { THREE, PI, lin, paint, cast, hash, COL } from "./gl.js?v=20261222";
-import { GLYPHS, WORDS } from "./glyphs.js?v=20261222";
+import { THREE, PI, lin, paint, cast, hash, COL } from "./gl.js?v=20261223";
+import { GLYPHS, WORDS } from "./glyphs.js?v=20261223";
 
 /* ---------- outlines ---------- */
 export const rounded = (w, h, r, seg = 10, cx0 = 0, cy0 = 0) => {

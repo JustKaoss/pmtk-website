@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
   <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <link rel="stylesheet" href="css/styles.css?v=20261223">
   <script>(function(h){
   h.classList.add("js");
   /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
@@ -36,20 +36,20 @@
   if(h.classList.contains("world"))try{var n=performance.getEntriesByType("navigation")[0],at=n&&n.type!=="navigate"?sessionStorage.getItem("pmtk-at"):{"#classes":"#E8613C","#how":"#CFE1F2","#students":"#1B2340 dark","#about":"#F2B33D","#goals":"#2D5BD7 dark"}[location.hash];if(at){at=at.split(" ");h.classList.add("deep");h.style.setProperty("--deep",at[0]);if(at[1]==="dark")h.classList.add("deep-dark")}}catch(e){}
   setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
   /* still no 3D: the pictures. The page gets shorter then, so whoever is already reading or writing further down keeps their place */
-  setTimeout(function(){if(window.PMTK_WORLD||!h.classList.contains("world"))return;var s=document.querySelector(".sheet"),y=s?s.getBoundingClientRect().top:1e9,t=document.getElementById(location.hash.slice(1));h.classList.remove("world");if(y<innerHeight)scrollBy({top:s.getBoundingClientRect().top-y,behavior:"instant"});else if(t&&!scrollY)t.scrollIntoView()},9000);
+  setTimeout(function(){if(window.PMTK_WORLD||!h.classList.contains("world"))return;var s=document.querySelector(".sheet"),y=s?s.getBoundingClientRect().top:1e9,t=document.getElementById(location.hash.slice(1));h.classList.remove("world");if(y<innerHeight)scrollBy({top:s.getBoundingClientRect().top-y,behavior:"instant"});else if(t)t.scrollIntoView()},9000);
 })(document.documentElement)</script>
-  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","home.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/glyphs.js?v=20261222","world/hops.js?v=20261222","world/crowd.js?v=20261222","world/hero.js?v=20261222"].forEach(function(u){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+u;document.head.appendChild(l)})</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","home.js?v=20261223","world/gl.js?v=20261223","world/shapes.js?v=20261223","world/glyphs.js?v=20261223","world/hops.js?v=20261223","world/crowd.js?v=20261223","world/hero.js?v=20261223"].forEach(function(u){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+u;document.head.appendChild(l)})</script>
   <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
-  <script src="js/config.js?v=20261222" defer></script>
-  <script src="js/classes.js?v=20261222" defer></script>
+  <script src="js/config.js?v=20261223" defer></script>
+  <script src="js/classes.js?v=20261223" defer></script>
   <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
   <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
-  <script src="js/motion.js?v=20261222" defer></script>
-  <script src="js/main.js?v=20261222" defer></script>
-  <script src="js/home.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
+  <script src="js/motion.js?v=20261223" defer></script>
+  <script src="js/main.js?v=20261223" defer></script>
+  <script src="js/home.js?v=20261223" type="module" onerror="document.documentElement.classList.remove('world')"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Student-run nonprofit giving free online tutoring to every student who needs it. English, French, math and science, taught live by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. PMTK is a nonprofit run by student volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student from kindergarten to grade 12 who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission."}}, {"@type": "Question", "name": "How do classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it is in My classes too."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "New times go up on the classes page, in your time zone. Nothing for your subject yet? Sign up and we'll email you when a time opens."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one (Google or email). It is how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails."}}, {"@type": "Question", "name": "Who teaches?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers, approved by us. Want to teach? Apply to volunteer."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. PMTK is a nonprofit run by student volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student from kindergarten to grade 12 who wants help with English, French, math or science. A parent or guardian signs up. From age 13, students can do it themselves with permission."}}, {"@type": "Question", "name": "How do classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it is in My classes too."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "New times go up on the classes page, in your time zone. Nothing for your subject yet? Sign up and we'll email you when a time opens."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one (Google or email). It is how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails."}}, {"@type": "Question", "name": "Who teaches?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers, approved by us. Want to teach? Apply to volunteer."}}]}</script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +219,7 @@
           </details>
           <details class="faq__item">
             <summary>Who can join?</summary>
-            <p>Any student from kindergarten to grade 12 who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission.</p>
+            <p>Any student from kindergarten to grade 12 who wants help with English, French, math or science. A parent or guardian signs up. From age 13, students can do it themselves with permission.</p>
           </details>
           <details class="faq__item">
             <summary>How do classes work?</summary>

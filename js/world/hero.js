@@ -3,10 +3,10 @@
    syllable by syllable, and it lands as the full stop. Every few seconds a
    new student hops in and takes its place. Letters press like piano keys.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, spring, v3, paint } from "./gl.js?v=20261222";
-import { word, box, leaves } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
-import { Crowd } from "./crowd.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, spring, v3, paint } from "./gl.js?v=20261223";
+import { word, box, leaves } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
+import { Crowd } from "./crowd.js?v=20261223";
 
 // each line, cut into syllables: [first letter, one past the last]
 const WIDE = [["Free tutoring", [[0, 4], [4, 6], [6, 9], [9, 12]]], ["for every student", [[0, 3], [3, 5], [5, 8], [8, 11], [11, 15]]]];

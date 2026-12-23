@@ -3,9 +3,9 @@
    up into the keyhole and sits there like a jewel, and the shackle swings back
    and snaps shut. A click opens it for a moment.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, knock, smooth, v3, paint } from "./gl.js?v=20261222";
-import { merge, mesh } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, knock, smooth, v3, paint } from "./gl.js?v=20261223";
+import { merge, mesh } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 const A = 2.6, B = 2.15, C = 1.2, SOFT = 4.3, TURN = -0.38; // the body: half its width, height and depth, how square it is, how far it is turned
 const LEG = 1.38, TUBE = 0.5, LIFT = 1.15, AJAR = -0.72; // the shackle: half its span, its thickness, how far it comes up and swings aside

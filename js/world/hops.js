@@ -2,7 +2,7 @@
    PMTK 3D — how the dot moves: it hops from place to place like a real ball,
    squashing when it lands and stretching when it's fast.
    ========================================================================= */
-import { PI, clamp, smooth, v3, BALL } from "./gl.js?v=20261222";
+import { PI, clamp, smooth, v3, BALL } from "./gl.js?v=20261223";
 
 const at = (h, t) => (typeof h.p === "function" ? h.p(t) : h.p);
 

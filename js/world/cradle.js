@@ -4,8 +4,8 @@
    the next. Later two swing together. Every ball is a real pendulum and they
    really hit each other; the pointer can pick any of them up and let go.
    ========================================================================= */
-import { THREE, PI, Stage, COL, ball, clamp, hash, lerp, smooth, smoother, v3, paint } from "./gl.js?v=20261222";
-import { shape, rounded, crease, mesh, print } from "./shapes.js?v=20261222";
+import { THREE, PI, Stage, COL, ball, clamp, hash, lerp, smooth, smoother, v3, paint } from "./gl.js?v=20261223";
+import { shape, rounded, crease, mesh, print } from "./shapes.js?v=20261223";
 
 const TONES = [COL.dot, COL.blue, "#F3E8D4", COL.purple, COL.green], N = 5, R = 1, TOUCH = 2 * R + 0.003;
 const X = 5.75, D = 1.6, PLATE = { w: 13.1, d: 4.7, h: 0.95, r: 1.3 }, LOW = PLATE.h + 0.55 + R; // half the frame's length and depth, the wooden plate, how high the balls hang

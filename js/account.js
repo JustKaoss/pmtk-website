@@ -301,7 +301,7 @@ function renderMine(box, rows) {
   const list = el("ul", "mine__list");
   list.setAttribute("role", "list");
   rows.forEach((r, i) => {
-    const [label, tone] = STATUS[r.status] || ["Spot saved", "new"];
+    const [label, tone] = r.status === "Waitlist" && !r.slot && /^No time picked/.test(r.classTime || "") ? ["Waiting for a time", "wait"] : STATUS[r.status] || ["Spot saved", "new"]; // "Waitlist" means the class is full
     const li = el("li", "mine__row");
     li.style.setProperty("--i", i);
     const main = el("div");
