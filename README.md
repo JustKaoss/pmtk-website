@@ -27,17 +27,19 @@ Open the **PMTK sign-ups** sheet → **Classes** tab. **One row per class time.*
 
 Add a time: fill in a new row and tick it. It appears on the site within about 2 minutes (visitors' browsers keep the list for 2 minutes). A row needs a Subject, First class and Start time to show. Times whose last class has passed hide themselves.
 
-The website shows each time with a calendar date, e.g. "Tuesdays · 4:30–5:30 PM EST · Weekly · starts Tue, Dec 8, 2026 · 6 spots left". A subject with no times shows "New times coming soon", and families can still sign up so you can email them when one opens.
+The website shows each time with a calendar date, e.g. "Tuesdays · 4:30–5:30 PM EST · Weekly · starts Tue, Dec 8, 2026 · 6 spots left". A subject with no times shows "New times coming soon", and families can still sign up.
+
+**Families who are waiting:** the website promises them an email when a time opens. The script doesn't send it, you do. After you tick a new time, filter **Class sign-ups** for that subject and "No time picked yet", and email those families the sign-up link.
 
 **Sign-up form:** families make a free account (or sign in), then pick a subject, write what the student needs help with (shown in the **Needs help with** column), pick a time (or "None of these times work"), then fill in the student and parent details. After signing up they can add the class dates to their calendar.
 
-A sign-up takes a spot while its Status is New, Contacted, Scheduled or Active. Set it to **Done** or **Waitlist** to free the spot. To move someone off the waitlist, change their Status to **Contacted**. Sign-ups with no time picked come in as **Waitlist** with Class time "No time picked yet".
+A sign-up takes a spot while its Status is New, Contacted, Scheduled or Active. Set it to **Done** or **Waitlist** to free the spot. To move someone off the waitlist, change their Status to **Contacted** and email them yourself (the script doesn't). Sign-ups with no time picked come in as **Waitlist** with Class time "No time picked yet".
 
 ## Sign-ups
 Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **Volunteers**, **Messages**. You also get an email for each one.
 
 **Check first, then email (spam protection):** nothing is emailed automatically to a family, a volunteer or anyone who sends a message. You get a "to review" email for each new entry. Open the sheet and look at the row:
-- Real? Tick **Approve**. Their welcome email goes out right away from your Gmail ("You're in: Math with PMTK" with the class time, first class date in your time zone and theirs, and what they need help with; a waitlist or "no time picked yet" version; a thank-you for volunteers and messages). The **Welcome email** column then says "Sent Nov 27, 3:40 PM", and a New sign-up becomes Contacted. Ticking it again never sends twice; to resend, clear the Welcome email cell and tick Approve again.
+- Real? Tick **Approve** (for a volunteer: only after the interview). Their welcome email goes out right away from your Gmail ("You're in: Math with PMTK" with the class time, first class date in your time zone and theirs, and what they need help with; a waitlist or "no time picked yet" version; a thank-you for volunteers and messages). The **Welcome email** column then says "Sent Nov 27, 3:40 PM", and a New sign-up becomes Contacted. Ticking it again never sends twice; to resend, clear the Welcome email cell and tick Approve again.
 - Spam or a troll? Set **Status** to **Spam**. Nothing is ever sent to them, they don't take a class spot, and they don't show anywhere (My classes, the Calendar). You can also just delete the row.
 - If Approve can't send (no valid email, Gmail's daily limit of about 100), the Welcome email column says why.
 - To change the wording, edit `sendWelcome_` in `apps-script/Code.gs`. To never send welcome emails, set `WELCOME_EMAILS = false`.
@@ -47,7 +49,7 @@ Everything lands in the same sheet, each on its own tab: **Class sign-ups**, **V
 
 **The Calendar tab** is redrawn automatically every 15 minutes and after edits, but only when what it shows has changed (redrawing takes about a minute, and free Google accounts get 90 minutes of automatic run time a day). Never type in it. If you did by mistake, run `rebuildCalendarNow` from the Apps Script editor.
 
-**Spam and duplicates:** the script only saves the fields each form really has (junk can't add columns to your sheet), ignores a repeat from the same email for the same thing within 10 minutes (double taps, refreshes; siblings in the same class still both save), and keeps saving entries even after Gmail's daily email limit is reached.
+**Spam and duplicates:** the script only saves the fields each form really has (junk can't add columns to your sheet) and ignores a repeat from the same email for the same thing within 10 minutes (double taps, refreshes; siblings in the same class still both save). The page then says that the first one is already here, and to email you to change something. It also keeps saving entries even after Gmail's daily email limit is reached.
 
 **FAQ:** the questions on the home page are plain text in the "Questions" section of `index.html`. If you change one, also change the matching text in the `FAQPage` block near the top of the file (Google shows it in search results).
 
@@ -72,7 +74,7 @@ Classes run live on Google Meet (free group calls up to 60 minutes).
 - Free Google accounts end group calls (3+ people) at 60 minutes, so keep classes to an hour or less.
 
 ## Volunteers and tutors
-Volunteers make a free account before applying (same as families), so their account is matched to them. Tick **Approve** on their Volunteers row to send their thank-you email and mark them approved.
+Volunteers make a free account before applying (same as families), so their account is matched to them. The website promises them a short interview: press Reply on the notification email to set it up. Tick **Approve** on their Volunteers row only after it, because that marks them approved in their account and sends their email.
 
 To give a volunteer a class, put their account email in **Tutor email** on that class time's row, then email them yourself (the script only writes to families). When they sign in, their account shows **Classes you teach**: the schedule in their time zone, the Google Meet link, the **Lesson plan**, and each approved student's name, grade, confidence and what they need help with. Tutors never see parents' emails or phone numbers. An approved volunteer with no class yet sees "No class is assigned to you yet"; one you haven't approved sees "We're reviewing your application".
 
@@ -91,7 +93,7 @@ Parents can sign in with **Google** or **email + password** on `account.html` (h
 
 **An account is required to sign up for a class** (volunteers need one too; contact messages don't). `signup.html` first shows "First, a free account": Continue with Google (one tap), or Use my email (goes to `account.html`, which sends them straight back to the sign-up once their email is verified, keeping the subject and time they picked). The script checks the sign-in with Google before saving, and the class's Contact email is always the account's email, so nobody can sign up under someone else's email, and every class shows up in that parent's My classes. Sign-ups sent without a valid sign-in are refused.
 
-- **My classes** lists every class sign-up whose *Contact email* matches the parent's account email, with the subject, the class time in their time zone, and a friendly status: New/Contacted → "Spot saved", Scheduled → "Scheduled", Active → "In class", Waitlist → "Waitlist", Done → "Finished". Change the Status in the sheet and the parent sees it next time they look.
+- **My classes** lists every class sign-up whose *Contact email* matches the parent's account email, with the subject, the class time in their time zone, and a friendly status: New/Contacted → "Spot saved", Scheduled → "Scheduled", Active → "In class", Waitlist → "Waitlist" ("Waiting for a time" when they signed up without one), Done → "Finished". Change the Status in the sheet and the parent sees it next time they look.
 - Email accounts must click a verification link before they see anything, so nobody can see another family's classes by typing their email.
 - The sign-up form fills in the parent's name and locks the email to their account email.
 - Accounts are run by **Firebase Authentication** (project `pmtk-39402`, in the same Google account as the Apps Script). See or remove accounts at console.firebase.google.com → PMTK → Authentication → Users. Passwords never touch PMTK.

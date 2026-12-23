@@ -3,9 +3,9 @@
    from Today to Next to One day; each word stands up as the dot passes it. At
    every stop more students have gathered: four, fifteen, then a whole crowd.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, hash, paint, smooth, v3 } from "./gl.js?v=20261222";
-import { word, plate, poly, mesh, leaves, print } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, hash, paint, smooth, v3 } from "./gl.js?v=20261223";
+import { word, plate, poly, mesh, leaves, print } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 // the stops: the word, its size and how far behind the ruler it stands, where the dot rests, how many students have gathered
 const GAP = 33, STOPS = [{ say: "Today", em: 4, back: 1.8, x: -GAP, n: 4 }, { say: "Next", em: 4.6, back: 1.45, x: 0, n: 15 }, { say: "One day", em: 5.4, back: 1.45, x: GAP, n: 170 }];

@@ -42,7 +42,8 @@ const defs = (m) => { const [b, s, a] = LV[PQ]; m.defines = { ...(m.defines || {
 
 // soft shadows: look for what blocks the sun, then blur by how far away it is. Where nothing does (most of the floor), or everything does, the blur is skipped.
 // PQ (0 best … 3 lightest) is a constant, so the loops have fixed lengths: graphics drivers on Windows compile that much faster.
-THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment
+// Just after an update a browser may still hold a few older files, and this one can then run twice: the change must only be made once.
+if (!THREE.ShaderChunk.shadowmap_pars_fragment.includes("pmIgn")) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment
   .replace("float texture2DCompare(", `float pmIgn( vec2 p ) { return fract( 52.9829189 * fract( dot( p, vec2( .06711056, .00583715 ) ) ) ); }
     float pmD( sampler2D m, vec2 uv ) { return unpackRGBAToDepth( textureLod( m, uv, 0. ) ); }
     float texture2DCompare(`)
@@ -120,7 +121,7 @@ export class Gfx {
     r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false; r.autoClear = false; r.info.autoReset = false;
     const gl = r.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info"), name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
     this.name = name; this.cpu = /swiftshader|llvmpipe|software|basic render/i.test(name); // no graphics chip
-    this.dull = 0; this.max = max; this.canvas = canvas; this.W = this.H = 0; this.slow = 0; this.good = 0; this.jolt = false; this.late = 26; this.doubt = false; this.last = null; this.busy = 0; this.ms = 0; this.ask = ""; this.turn = 0; this.mark = null; this.hold = false; this.rose = 0; this.top = 0; this.rest = 30000; // what pace() goes by
+    this.dull = 0; this.max = max; this.canvas = canvas; this.W = this.H = 0; this.slow = 0; this.good = 0; this.jolt = false; this.late = 26; this.doubt = false; this.last = null; this.busy = 0; this.ms = 0; this.ask = ""; this.turn = 0; this.mark = null; this.hold = false; this.rose = 0; this.top = 0; this.rest = 30000; this.built = 0; this.due = 0; this.to = 0; this.settling = null; // what pace() goes by; how long the shaders took to build; settle()
     this.level = /intel|mali-[gt]?[4-6]\d\b|adreno \(tm\) [3-5]\d\d|powervr/i.test(name) && !/iris\(?r?\)? xe|arc/i.test(name) ? 1 : 0; // 0 best … 3 lightest
     this.env = studio(r);
     this.hrt = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true });
@@ -140,21 +141,34 @@ export class Gfx {
   }
   /** before anything is shown: the best picture this chip draws with ease */
   async pick(stage) {
-    this.last = stage;
+    this.last = stage; const rush = () => performance.now() + this.built > 7800; // after nine seconds the pages stop waiting and show their pictures (their head scripts): no time left to build all shaders once more
     for (let go = 0; go < 3 && !this.fixed; go++) {
-      let ms = this.cost(); for (let i = 0; i < 3 && ms > EASY && ms < 45; i++) { await new Promise((ok) => setTimeout(ok, 60)); ms = Math.min(ms, this.cost()); } // perhaps the computer is only busy opening the page
+      let ms = this.cost(); for (let i = 0; i < 3 && ms > EASY && ms < 45 && !rush(); i++) { await new Promise((ok) => setTimeout(ok, 60)); ms = Math.min(ms, this.cost()); } // perhaps the computer is only busy opening the page
       this.ms = ms; if (ms <= EASY || this.level > 2) return;
-      while (ms > EASY && this.level < 3) { const p = this.pixel; this.level++; ms *= SAVES[this.level] * (this.pixel / p) ** 2; } // straight to the level that should do
+      const now = this.level; for (let m = ms; m > EASY && this.level < 3; ) { const p = this.pixel; this.level++; m *= SAVES[this.level] * (this.pixel / p) ** 2; } // straight to the level that should do
+      if (rush()) { this.due = this.level; this.level = now; while (ms > EASY && this.dull < 3) { const p = this.pixel; this.dull++; ms *= (this.pixel / p) ** 2; } return this.sharpen(); } // shown at once with the shaders that are ready, only less sharp: settle() does the rest
       this.apply(); await this.warm(stage);
     }
   }
+  /** after such a start in a hurry: builds the shaders of the right level while the page already runs. Twins of the materials ask for them, so the old ones go on drawing; once all are ready, pace() changes over and the picture is sharp. New stages wait for it in warm() */
+  settle(...stages) {
+    const to = this.due; this.due = 0; if (!to) return; const [b, s, a] = LV[to];
+    const twin = (m) => { if (!made.has(m)) return m; const u = m.userData; m.userData = {}; const t = m.clone(); m.userData = u; t.onBeforeCompile = m.onBeforeCompile; t.customProgramCacheKey = m.customProgramCacheKey; t.defines = { ...m.defines, PM_NB: b, PM_NS: s, PM_NA: a }; return t; };
+    const build = (S) => { const own = []; S.scene.traverse((o) => { if (o.material) { own.push([o, o.material]); o.material = Array.isArray(o.material) ? o.material.map(twin) : twin(o.material); } }); try { return this.r.compileAsync(S.scene, S.cam); } finally { for (const [o, m] of own) o.material = m; } };
+    return (this.settling = (async () => {
+      await Promise.all(stages.map(build)); this.to = to; for (let i = 0; i < 20 && this.to; i++) await new Promise((ok) => setTimeout(ok, 50));
+      if (this.to) { this.hold = false; this.change(); this.draw(this.last); } // nothing is being drawn just now
+      console.info(`PMTK 3D: level ${to} from here on.`);
+    })().catch(() => {}).finally(() => (this.settling = null)));
+  }
+  change() { if (this.to) { this.level = this.to; this.dull = this.to = 0; this.slow = this.good = 0; this.apply(); } else { this.dull += this.turn; this.sharpen(); } this.turn = 0; }
   /** called before every animated frame with the time since the last one. When the chip can't keep up after all, the picture gets less sharp: that is instant, where other shaders would first have to be built. After a good while it gets sharper again.
       Frames can also be late because the page is busy loading, or because a battery saver allows only 30 a second. A plainer picture wouldn't help then, so the chip is asked first */
   pace(ms) {
-    if (this.turn) { // decided since the last frame. A canvas can only change its size once the chip has finished: until then it gets nothing new to draw, and the page goes on
+    if (this.turn || this.to) { // decided since the last frame. A canvas can only change its size once the chip has finished: until then it gets nothing new to draw, and the page goes on
       const gl = this.r.getContext(); if (!this.mark) { this.mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
       this.hold = !!this.mark && gl.clientWaitSync(this.mark, 0, 0) === gl.TIMEOUT_EXPIRED; if (this.hold) return;
-      gl.deleteSync(this.mark); this.mark = null; this.dull += this.turn; this.turn = 0; this.sharpen();
+      gl.deleteSync(this.mark); this.mark = null; this.change();
     }
     if (this.fixed || this.ask || performance.now() < this.busy) return; const jolt = ms > 400, again = this.jolt; this.jolt = jolt; if (jolt && !again) return; // one long wait is a hitch, two in a row are a slow computer
     if (ms > this.late) { this.slow += Math.min(9, ms / 26); this.good = 0; } else if (++this.good > 30) this.slow = Math.max(0, this.slow - 1);
@@ -173,7 +187,9 @@ export class Gfx {
     }; setTimeout(look, 1);
   }
   /** builds every shader a stage needs before it is first seen; sides without a material are simply not drawn */
-  warm(stage) { stage.scene.traverse((o) => { if (Array.isArray(o.material)) o.material = o.material.map((m) => m ?? new THREE.MeshBasicMaterial({ visible: false })); }); return this.r.compileAsync(stage.scene, stage.cam); }
+  async warm(stage) { await this.settling; stage.scene.traverse((o) => { if (Array.isArray(o.material)) o.material = o.material.map((m) => m ?? new THREE.MeshBasicMaterial({ visible: false })); }); const t = performance.now(); await this.r.compileAsync(stage.scene, stage.cam); this.built = performance.now() - t; }
+  /** one picture with everything in it, before anybody looks: the shaders of the shadows are only built when something throws one, and the first real frame would have to wait for them */
+  rehearse(stage) { const was = [], sky = stage.noSky; stage.noSky = []; stage.scene.traverse((o) => { if (!o.isLight) { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; } }); this.draw(stage); stage.noSky = sky; for (const [o, v, f] of was) { o.visible = v; o.frustumCulled = f; } }
   /** draws one stage */
   draw(stage) {
     if (this.hold) return; const r = this.r, px = this.pixel; if (r.getPixelRatio() !== px) this.sharpen(); this.last = stage; r.setRenderTarget(null); r.clear(); // zoomed in, or moved to a sharper screen: draw as sharp as that

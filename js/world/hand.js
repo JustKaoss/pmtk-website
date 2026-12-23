@@ -8,7 +8,7 @@ const words = (e) => e.target.closest?.("a, button, h1, h2, h3, p, form, details
 export function hand(el, canvas, get) {
   const P = { x: 0, y: 0 }, to = { x: 0, y: 0 }; let held = false;
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
-  const over = (S, x, y) => { const h = S?.hit ? S.hit(x, y) : false; return typeof h === "boolean" ? h : h >= 0; };
+  const over = (S, x, y) => { const h = typeof S?.hit === "function" ? S.hit(x, y) : false; return typeof h === "boolean" ? h : h >= 0; };
   const holds = (S) => Object.hasOwn(Object.getPrototypeOf(S), "down"); // some stages let go of nothing: there a click is enough
   const cursor = (S, hit) => { el.style.cursor = held ? "grabbing" : hit ? (holds(S) ? "grab" : "pointer") : ""; };
   el.addEventListener("pointermove", (e) => {

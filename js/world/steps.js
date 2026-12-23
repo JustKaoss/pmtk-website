@@ -3,10 +3,10 @@
    other and climb to the right, one for every step of the form. The dot hops
    up a book when a step is done; on the last one three students join it.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, hash, v3, lin, paint } from "./gl.js?v=20261222";
-import { plate, shape, glyph, merge, mesh, print, leaves } from "./shapes.js?v=20261222";
-import { WORDS } from "./glyphs.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, hash, v3, lin, paint } from "./gl.js?v=20261223";
+import { plate, shape, glyph, merge, mesh, print, leaves } from "./shapes.js?v=20261223";
+import { WORDS } from "./glyphs.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 // from the bottom up. l, L: left end and length; h: how thick; D: how deep; z: how far the spine stands back; a: turned a degree or so
 const BOOKS = [

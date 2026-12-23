@@ -17,7 +17,7 @@ const auth = getAuth(getApps()[0] || initializeApp(CFG.firebase));
 auth.useDeviceLanguage();
 
 // Where account.html should send people back to (this page, with the subject/time they picked).
-const here = location.pathname.split("/").pop() + location.search;
+const here = location.pathname.split("/").pop().replace(/(\.html)?$/, ".html") + location.search; // GitHub also opens the page as /signup
 $$("[data-gate-to]").forEach((a) => {
   const u = new URL(a.getAttribute("href"), location.href);
   u.searchParams.set("next", here);
@@ -76,7 +76,7 @@ function route(user) {
    Asks the sheet (same private "mine" call as My account) whether this account has applied to volunteer.
    If so, shows where their application stands instead of a blank form. Any problem: just show the form. */
 let reapply = false;
-const appliedKey = (user) => "pmtk-vol:" + String(user.email || "").toLowerCase();
+const appliedKey = (user) => "pmtk-vol:" + user.uid;
 
 function showApplied(v) {
   if (!v || v.none) { show("in"); return; }

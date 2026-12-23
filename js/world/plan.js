@@ -5,9 +5,9 @@
    One clock runs through all three steps, forward or back, and every pose is
    worked out from that clock alone.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, lin, seg, smooth, smoother, settle, spring, knock, v3, paint } from "./gl.js?v=20261222";
-import { rounded, circle, shape, poly, plate, slab, mesh, box, merge, print, leaves } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, lin, seg, smooth, smoother, settle, spring, knock, v3, paint } from "./gl.js?v=20261223";
+import { rounded, circle, shape, poly, plate, slab, mesh, box, merge, print, leaves } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 /* ---------- the page: B wide, L long, H thick, on a pad TH high whose bar is BAR deep ----------
    At 1 to (1 + root 2) / 2 the second fold runs exactly from the nose to the corner of the tail. */

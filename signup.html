@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
   <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <link rel="stylesheet" href="css/styles.css?v=20261223">
   <script>(function(h){
   h.classList.add("js");
   /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
@@ -37,17 +37,17 @@
   setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
   setTimeout(function(){if(!window.PMTK_WORLD)h.classList.remove("world");},9000);
 })(document.documentElement)</script>
-  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","page.js?v=20261222","world/hand.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/glyphs.js?v=20261222","world/hops.js?v=20261222","world/steps.js?v=20261222"].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+f;document.head.append(l)})</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","page.js?v=20261223","world/hand.js?v=20261223","world/gl.js?v=20261223","world/shapes.js?v=20261223","world/glyphs.js?v=20261223","world/hops.js?v=20261223","world/steps.js?v=20261223"].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+f;document.head.append(l)})</script>
   <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
-  <script src="js/config.js?v=20261222" defer></script>
-  <script src="js/classes.js?v=20261222" defer></script>
+  <script src="js/config.js?v=20261223" defer></script>
+  <script src="js/classes.js?v=20261223" defer></script>
   <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
   <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
-  <script src="js/motion.js?v=20261222" defer></script>
-  <script src="js/main.js?v=20261222" defer></script>
-  <script src="js/signup-gate.js?v=20261222" type="module" onerror="window.PMTK_BLOCKED = 1; window.PMTK_NO_SIGNIN && PMTK_NO_SIGNIN()"></script>
-  <script src="js/page.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
+  <script src="js/motion.js?v=20261223" defer></script>
+  <script src="js/main.js?v=20261223" defer></script>
+  <script src="js/signup-gate.js?v=20261223" type="module" onerror="window.PMTK_BLOCKED = 1; window.PMTK_NO_SIGNIN && PMTK_NO_SIGNIN()"></script>
+  <script src="js/page.js?v=20261223" type="module" onerror="document.documentElement.classList.remove('world')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,7 +86,7 @@
           <div class="gate__in" data-gate-state="out" hidden>
             <span class="gate__step">Before you start</span>
             <h2>First, a free account.</h2>
-            <p class="gate__why">It takes a few seconds, and it's where you see your classes and the Google Meet link.</p>
+            <p class="gate__why">It takes a few seconds, and it's where you see your classes and the Google Meet link. No times posted for your subject yet? Sign up and we'll email you when one opens.</p>
             <p class="acct-note email-tip"><b>Use a personal email</b> (like Gmail). School systems often block our emails.</p>
             <button class="btn btn--ghost btn--google" type="button" data-gate-google>
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
@@ -205,7 +205,7 @@
               <!-- 4 · parent / guardian -->
               <div class="panel" hidden>
                 <h2>Parent or guardian</h2>
-                <p class="acct-note">Class emails go to your account email, so the class shows up in My classes.</p>
+                <p class="acct-note">Class emails go to your account email, so the class shows up in My classes. <b>Are you the student?</b> Put your parent or guardian's name and phone here.</p>
                 <div class="form-grid">
                   <div class="field">
                     <label for="s-cname">Name</label>
@@ -233,7 +233,7 @@
                     </select>
                   </div>
                   <div class="field full">
-                    <label class="check"><input type="checkbox" name="parent_ok" value="Yes" required> <span>I'm the student's parent or guardian, or I have their permission to sign up, and PMTK may email us about the class.</span></label>
+                    <label class="check"><input type="checkbox" name="parent_ok" value="Yes" required> <span>I'm the student's parent or guardian, or I'm 13 or older and have their permission to sign up, and PMTK may email us about the class.</span></label>
                     <span class="error">Please confirm.</span>
                   </div>
                 </div>

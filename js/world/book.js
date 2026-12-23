@@ -4,8 +4,8 @@
    The dot is always part of the subject: the dot of the question mark, of
    the exclamation mark, a ball on a parabola, the middle of an atom.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, settle, knock, v3, paint, cast, hash } from "./gl.js?v=20261222";
-import { plate, shape, rounded, circle, poly, slab, mesh, box, letter, word, glyph, print, leaves } from "./shapes.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, settle, knock, v3, paint, cast, hash } from "./gl.js?v=20261223";
+import { plate, shape, rounded, circle, poly, slab, mesh, box, letter, word, glyph, print, leaves } from "./shapes.js?v=20261223";
 
 const W = 5.4, D = 6.4, H = 0.48;                                     // one page, and how thick each half of the book is
 const ABOVE = [0, 0.4, 2.2, 1, 1];                                    // how much more room above the page each subject needs in the picture

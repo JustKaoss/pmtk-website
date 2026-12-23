@@ -4,9 +4,9 @@
    Strap and card are two pendulums, one hanging from the other: the pointer
    pushes them, a tap knocks them. setName("Ada") prints a name on the card.
    ========================================================================= */
-import { THREE, PI, Stage, COL, ball, clamp, smooth, spring, knock, v3, paint } from "./gl.js?v=20261222";
-import { rounded, shape, circle, plate, slab, mesh, merge, print } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, ball, clamp, smooth, spring, knock, v3, paint } from "./gl.js?v=20261223";
+import { rounded, shape, circle, plate, slab, mesh, merge, print } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 const W = 4.8, H = 5.85, T = 0.36, EDGE = 0.36, BAND = 1.72; // the card; it hangs from J, the clip's lowest bar, EDGE below its top
 const J = 6.7, L = 7.3, LONG = 8.8, LOW = H / 2 - EDGE; // how high J hangs, from J up to the point the strap swings around, how much of the strap is drawn (more than the tallest screen shows), from J down to the middle of the card

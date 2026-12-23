@@ -9,7 +9,7 @@
    anything here fails, a picture of the same scene stands there.
    For checking: ?reduce=1 shows the picture, ?level=0…3 fixes the quality.
    ========================================================================= */
-const V = "?v=20261222";
+const V = "?v=20261223";
 const root = document.documentElement, $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], top = $("[data-top]");
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 let over = false;
@@ -51,11 +51,11 @@ async function begin() {
   const S = new m[cls](gfx), phone = matchMedia("(max-width: 760px) and (max-aspect-ratio: 3/2)"), flat = matchMedia("(max-height: 480px) and (min-aspect-ratio: 3/2)"), dock = $("[data-dock]"); let docked = false;
   const size = () => { if (canvas.clientWidth) { gfx.size(canvas.clientWidth, canvas.clientHeight); S.slot = docked ? [0.05, 0.06, 0.95, 0.94] : phone.matches ? slots.tall : (flat.matches && slots.flat) || slots.wide; const go = S.slot === slots.wide && $(".top__go", top); if (go) S.slot = [slots.wide[0], Math.max(slots.wide[1], (go.getBoundingClientRect().bottom - top.getBoundingClientRect().top + 20) / canvas.clientHeight), ...slots.wide.slice(2)]; } }; // never behind the buttons under the title
   const move = () => { const to = !!dock && dock.offsetParent !== null; if (to === docked) return; docked = to; if (to) dock.append(canvas); else top.prepend(canvas); size(); gfx.draw(S); }; // the same canvas, in another place
-  move(); size(); setup?.(S); S.beat = -1; S.step(0); await gfx.warm(S); if (over) return; S.beat = 0; await gfx.pick(S); if (!root.classList.contains("world")) picture("it took too long to start"); if (over) return; gfx.draw(S);
+  move(); size(); setup?.(S); S.beat = -1; S.step(0); await gfx.warm(S); if (over) return; gfx.rehearse(S); S.beat = 0; await gfx.pick(S); if (!root.classList.contains("world")) picture("it took too long to start"); if (over) return; gfx.draw(S);
   new ResizeObserver(size).observe(canvas); addEventListener("resize", size); for (const q of [phone, flat]) q.addEventListener("change", size); const hands = [hand(top, canvas, () => (docked ? null : S)), dock && hand(dock, canvas, () => (docked ? S : null))];
   if (dock) { addEventListener("pmtk:dock", move); addEventListener("resize", move); move(); } // once more, in case the door opened while this was loading
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (window.PMTK_REDUCE?.()) picture("the system now asks for less motion"); });
-  window.PMTK_WORLD = true; window.PMTK_SCENE = S; top.classList.add("is-live"); console.info(`PMTK scene: live (${gfx.name}, level ${gfx.level}, ${gfx.ms.toFixed(1)} ms a frame).`);
+  window.PMTK_WORLD = true; window.PMTK_SCENE = S; top.classList.add("is-live"); console.info(`PMTK scene: live (${gfx.name}, level ${gfx.level}, ${gfx.ms.toFixed(1)} ms a frame).`); gfx.settle(S);
   let last = performance.now(), asleep = false;
   (function frame(now) {
     if (over) return; requestAnimationFrame(frame); const ms = Math.max(0, now - last); last = now; // the first frame's time can lie before the start

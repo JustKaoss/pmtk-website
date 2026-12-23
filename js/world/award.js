@@ -3,9 +3,9 @@
    on it pleat by pleat, its tails unroll, and the dot hops in from the left
    to be its centre. A tap turns the rosette by one pleat.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, settle, spring, knock, v3, paint } from "./gl.js?v=20261222";
-import { shape, circle, poly, plate, slab, mesh, merge, print } from "./shapes.js?v=20261222";
-import { hopAt } from "./hops.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, settle, spring, knock, v3, paint } from "./gl.js?v=20261223";
+import { shape, circle, poly, plate, slab, mesh, merge, print } from "./shapes.js?v=20261223";
+import { hopAt } from "./hops.js?v=20261223";
 
 const W = 7.5, H = 5.2, T = 0.24, UP = 1.15, LEG = 0.28; // the card, and how high above the floor the ledge holds it
 const TURN = -0.28, LEAN = 0.17, HINGE = 5.7, REAR = 0.21; // the easel: turned to the headline, leaning back; its rear leg stands out from a hinge

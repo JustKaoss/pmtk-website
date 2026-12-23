@@ -4,8 +4,8 @@
    time. The dot is the second hand: it runs in a groove round the face, one
    hop a second. A click rings the bells.
    ========================================================================= */
-import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, spring, v3, paint } from "./gl.js?v=20261222";
-import { shape, circle, slab, plate, merge, mesh } from "./shapes.js?v=20261222";
+import { THREE, PI, Stage, COL, BALL, ball, clamp, lerp, smooth, spring, v3, paint } from "./gl.js?v=20261223";
+import { shape, circle, slab, plate, merge, mesh } from "./shapes.js?v=20261223";
 
 const R = 3.8, FRONT = 1.2, BACK = -1.25, FACE = 0.68, TRACK = 2.74; // the body, how far forward the face is, how far out the dot runs
 const FOOT = [1.95, -3.84, 0.34], BELL = 0.6, TURN = -0.33, AGO = 70 * 60; // the hands come in 70 minutes slow, so they always spin the same natural way
