@@ -1,5 +1,5 @@
 /* =========================================================================
-   PMTK parent accounts — Firebase Authentication (Google or email).
+   PMTK parent accounts: Firebase Authentication (Google or email).
    "Your classes" comes from the Google Sheet through the Apps Script,
    which checks the sign-in token before returning anything.
    ========================================================================= */
@@ -31,7 +31,7 @@ const actionSettings = () => {
 if (NEXT) $$("[data-next-note]").forEach((el) => (el.hidden = false));
 
 /* ---------- views ---------- */
-let view = "loading";
+let view = "loading", seen = false;
 function show(name) {
   if (name === view) return;
   view = name;
@@ -40,13 +40,18 @@ function show(name) {
     v.hidden = !on;
     if (on) { v.classList.remove("is-entering"); void v.offsetWidth; v.classList.add("is-entering"); }
   });
-  scrollTo({ top: 0 });
+  if (window.PMTK_LENIS) window.PMTK_LENIS.scrollTo(0, { immediate: true, force: true }); else scrollTo({ top: 0 }); // a page that is still gliding would carry on
+  // the keyboard and screen readers go along to the new view, except to the first one the page opens with
+  const h = seen && $$("[data-view]").find((v) => !v.hidden)?.querySelector("h1, h2");
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (name !== "loading") seen = true;
 }
 function status(el, msg, isError = true) {
   if (!el) return;
   el.textContent = msg || "";
   el.classList.toggle("is-error", !!msg && isError);
   el.classList.toggle("is-ok", !!msg && !isError);
+  if (msg && el.getBoundingClientRect().bottom > innerHeight) el.scrollIntoView({ block: "end" }); // with the pressed button still in sight where there is room
 }
 function busy(btn, on) { on ? btn.setAttribute("aria-busy", "true") : btn.removeAttribute("aria-busy"); }
 
@@ -119,7 +124,7 @@ function setMode(m) {
   passIn.autocomplete = m === "up" ? "new-password" : "current-password";
   $("[data-error-pass]").textContent = m === "up" ? "Use at least 8 characters." : "Add your password.";
   $("[data-title-out]").textContent = m === "up" ? "Join us." : "Sign in.";
-  $$(".has-error", form).forEach((f) => f.classList.remove("has-error"));
+  $$(".has-error", form).forEach((f) => { f.classList.remove("has-error"); window.PMTK_MARK?.(f); });
   status(outStatus, "");
 }
 $$("[data-mode]").forEach((b) => {
@@ -136,8 +141,7 @@ setMode(new URLSearchParams(location.search).get("mode") === "up" ? "up" : "in")
 $("[data-toggle-pass]").addEventListener("click", (e) => {
   const showing = passIn.type === "text";
   passIn.type = showing ? "password" : "text";
-  e.currentTarget.textContent = showing ? "Show" : "Hide";
-  e.currentTarget.setAttribute("aria-pressed", String(!showing));
+  e.currentTarget.textContent = showing ? "Show" : "Hide"; // the word says it all: with a pressed state on top it would read "Hide, pressed"
 });
 
 function check(scope) {
@@ -149,12 +153,13 @@ function check(scope) {
     if (el.type === "email") el.value = el.value.trim();
     if (!el.checkValidity() || (el.required && !el.value.trim())) { el.closest(".field").classList.add("has-error"); bad ??= el; }
   });
+  $$(".field", scope).forEach((f) => window.PMTK_MARK?.(f)); // says the red words too (js/main.js)
   bad?.focus();
   return !bad;
 }
 [form, $("[data-reset-form]")].forEach((f) => f.addEventListener("input", (e) => {
   const w = e.target.closest(".field");
-  if (w?.classList.contains("has-error")) { e.target.setCustomValidity(""); if (e.target.checkValidity()) w.classList.remove("has-error"); }
+  if (w?.classList.contains("has-error")) { e.target.setCustomValidity(""); if (e.target.checkValidity()) { w.classList.remove("has-error"); window.PMTK_MARK?.(w); } }
 }));
 
 form.addEventListener("submit", async (e) => {
@@ -243,7 +248,7 @@ $("[data-delete]").addEventListener("click", async (e) => {
   const btn = e.currentTarget, st = $("[data-delete-status]");
   status(st, "");
   busy(btn, true);
-  try { await deleteUser(auth.currentUser); status(outStatus, "Your account is deleted.", false); }
+  try { await deleteUser(auth.currentUser); status(outStatus, "Your account is deleted.", false); setTimeout(() => { outStatus.tabIndex = -1; outStatus.scrollIntoView({ block: "center" }); outStatus.focus({ preventScroll: true }); }, 60); }
   catch (err) { status(st, explain(err)); }
   finally { busy(btn, false); }
 });
@@ -256,8 +261,11 @@ const STATUS = {
 };
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
+/** nothing of the last person may stay on the page for the next one: their classes, students and links */
+function wipe() { renderTeach(null, 0); $("[data-teach-list]").replaceChildren(); $("[data-mine]").replaceChildren(); }
+
 async function loadMine(user) {
-  const box = $("[data-mine]");
+  const box = $("[data-mine]"); wipe();
   box.replaceChildren(el("p", "class-empty class-loading", "Loading your classes…"));
   try {
     if (!CFG.sheets) throw new Error("no endpoint");
@@ -265,10 +273,12 @@ async function loadMine(user) {
     // text/plain keeps this a "simple" request (no CORS preflight); the token travels in the body, never the URL.
     const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "mine", idToken }) });
     const data = await res.json();
+    if (auth.currentUser !== user) return; // somebody else is signed in by now
     if (!data.ok) throw new Error(data.error || "failed");
     renderMine(box, data.signups || []);
     renderTeach(data.tutor || null, (data.signups || []).length);
   } catch (err) {
+    if (auth.currentUser !== user) return;
     console.warn("PMTK: couldn't load classes", err);
     const p = el("p", "class-empty", "Couldn't load your classes right now. ");
     const retry = el("button", "link-btn", "Try again");
@@ -305,7 +315,7 @@ function renderMine(box, rows) {
     when.append(el("b", null, live ? live.head : (r.classTime && !/^No time picked/.test(r.classTime) ? r.classTime : "Time to be announced")));
     if (live) when.append(el("span", "mine__date", live.dates));
     when.append(el("span", "mine__date", "Live on Google Meet"));
-    if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`));
+    if (r.submitted) when.append(el("span", "mine__date", `Signed up ${new Date(r.submitted).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`));
     li.append(main, when, el("span", `pill pill--${tone}`, label));
     // The Meet link goes full width under the row once we've confirmed the sign-up; otherwise, when to expect it.
     if (r.meet) li.append(meetBox(r.meet));
@@ -339,7 +349,7 @@ function renderTeach(t, parentCount) {
   if (!t) return;
   if (!t.classes.length) {
     list.replaceChildren(el("p", "class-empty", t.approved
-      ? "You're an approved PMTK volunteer. No class is assigned to you yet. We'll email you when there is one, and it'll show up here."
+      ? "You're an approved PMTK volunteer. No class is assigned to you yet. When you get one, it shows up here."
       : "Thanks for applying to teach. We're reviewing your application and will email you. Once you're approved and given a class, it shows up here."));
     if (t.hours?.length) list.append(hoursBox(t.hours));
     return;
@@ -422,8 +432,16 @@ function hoursBox(hours) {
 }
 
 /* ---------- route on sign-in state ---------- */
+let here = false; // was somebody signed in on this page?
 function route(user) {
-  if (!user) { clearFlag(); show("out"); return; }
+  if (!user) {
+    wipe(); clearFlag(); document.title = "Your account | PMTK";
+    if (here) { form.reset(); $("[data-reset-form]").reset(); $$("[data-user-email], [data-user-first]").forEach((n) => (n.textContent = "")); }
+    status(vStatus, ""); status($("[data-delete-status]"), ""); $(".acct__danger").open = false; resendAt = 0; // messages of the last account
+    $$(".has-error").forEach((f) => { f.classList.remove("has-error"); window.PMTK_MARK?.(f); });
+    here = false; show("out"); return;
+  }
+  here = true;
   $$("[data-user-email]").forEach((n) => (n.textContent = user.email || ""));
   showSchoolNote(user.email);
   if (!user.emailVerified) { show("verify"); return; }
@@ -433,8 +451,8 @@ function route(user) {
   $("[data-user-first]").textContent = first;
   const google = user.providerData.some((p) => p.providerId === "google.com");
   $("[data-user-via]").textContent = google ? "Signed in with Google" : "";
-  document.title = "Your classes — PMTK";
+  document.title = "Your classes | PMTK";
   show("in");
   loadMine(user);
 }
-onAuthStateChanged(auth, route);
+onAuthStateChanged(auth, (user) => { window.PMTK_SIGNIN = true; route(user); }); // sign-in answered: no need for "Can't reach sign-in" (js/config.js)

@@ -1,5 +1,5 @@
 /* =========================================================================
-   PMTK schedule — read live from the "Classes" tab of the Google Sheet.
+   PMTK schedule: read live from the "Classes" tab of the Google Sheet.
    Four subjects; each row in the sheet is one class time (weekly or once).
    Dates and times are shown in the visitor's own time zone.
    Renders: [data-schedule] (classes page), [data-class-cards] (home),
@@ -68,18 +68,21 @@
   const dateLong = (d) => fmt(d, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   const dateShort = (d) => fmt(d, { weekday: "short", month: "short", day: "numeric", ...(yearOf(d) !== thisYear ? { year: "numeric" } : {}) });
   const dateNoDay = (d) => fmt(d, { month: "short", day: "numeric", year: "numeric" });
-  function timeRange(s) {
+  const timeRange = (s) => span(s).replace(/GMT[-−]([23]):30/, (_, h) => (h === "3" ? "NST" : "NDT")); // Newfoundland: American English has no short name for it
+  function span(s) {
     const o = { timeZone: viewerTz, hour: "numeric", minute: "2-digit", timeZoneName: "short" };
     if (!s.timed) return s.start.toLocaleTimeString("en-US", o);
-    try { return new Intl.DateTimeFormat("en-US", o).formatRange(s.start, s.end).replace(/\s?–\s?/, "–"); }
-    catch { return `${s.start.toLocaleTimeString("en-US", { timeZone: viewerTz, hour: "numeric", minute: "2-digit" })}–${s.end.toLocaleTimeString("en-US", o)}`; }
+    try { if (dateLong(s.start) === dateLong(s.end)) return new Intl.DateTimeFormat("en-US", o).formatRange(s.start, s.end).replace(/\s?–\s?/, "–"); } catch {}
+    return `${s.start.toLocaleTimeString("en-US", { timeZone: viewerTz, hour: "numeric", minute: "2-digit" })}–${s.end.toLocaleTimeString("en-US", o)}`; // past midnight a range would spell out both dates
   }
   const tzName = (() => {
     const pick = (style) => { try { return new Intl.DateTimeFormat("en-US", { timeZone: viewerTz, timeZoneName: style }).formatToParts(new Date()).find((x) => x.type === "timeZoneName")?.value; } catch { return ""; } };
     return pick("longGeneric") || pick("long") || viewerTz;
   })();
+  $$("[data-tz-name]").forEach((el) => (el.textContent = tzName)); // known at once, unlike the class times
 
-  // Everything a page needs to show one class time.
+  // Everything a page needs to show one class time. In "head" and "dates" a time or a date never breaks in the middle, only a long one like "11:30 AM–12:30 PM EST" may after its dash; "label" is also sent to the sheet, so it stays plain text.
+  const whole = (t) => t.replace(/\s/g, "\u00a0").replace(/–/g, t.length > 19 ? "\u2060–\u200b" : "\u2060–\u2060");
   function describe(c) {
     const next = sessions(c)[0];
     if (!next) return null;
@@ -89,17 +92,17 @@
     const lastS = c.last ? { start: zoned(c.last, c.start, c.tz) } : null;
     const count = totalClasses(c);
     const head = weekly
-      ? `${fmt(next.start, { weekday: "long" })}s · ${timeRange(next)}`
-      : `${dateLong(next.start)} · ${timeRange(next)}`;
+      ? `${fmt(next.start, { weekday: "long" })}s · ${whole(timeRange(next))}`
+      : `${whole(dateLong(next.start))} · ${whole(timeRange(next))}`;
     let dates;
     if (!weekly) dates = "One class";
-    else if (started) dates = `Weekly · next class ${dateShort(next.start)}${lastS ? ` · last class ${dateShort(lastS.start)}` : ""}`;
-    else dates = `Weekly · starts ${dateLong(next.start)}${lastS ? ` · ends ${dateNoDay(lastS.start)}` : ""}${count ? ` · ${count} classes` : ""}`;
+    else if (started) dates = `Weekly · next class ${whole(dateShort(next.start))}${lastS ? ` · last class ${whole(dateShort(lastS.start))}` : ""}`;
+    else dates = `Weekly · starts ${whole(dateLong(next.start))}${lastS ? ` · ends ${whole(dateNoDay(lastS.start))}` : ""}${count ? ` · ${whole(`${count} classes`)}` : ""}`;
     return {
       head, dates, next,
       tile: { m: fmt(next.start, { month: "short" }), d: fmt(next.start, { day: "numeric" }), w: fmt(next.start, { weekday: "short" }) },
       label: weekly ? `${c.subject} · ${fmt(next.start, { weekday: "long" })}s, ${timeRange(next)}` : `${c.subject} · ${dateShort(next.start)}, ${timeRange(next)}`,
-      first: dateLong(next.start)
+      first: weekly ? dateLong(next.start) : "" // a single class has its date in the label already
     };
   }
   function spotsLabel(c) {
@@ -121,7 +124,7 @@
       "BEGIN:VEVENT", `UID:${c.id}-${stamp(s.start)}@pmtk`, `DTSTAMP:${stamp(new Date())}`,
       `DTSTART:${stamp(s.start)}`, `DTEND:${stamp(s.end)}`,
       `SUMMARY:${escTxt(`PMTK ${c.subject} class`)}`,
-      `DESCRIPTION:${escTxt("Free online class with PMTK. We'll email you the class link.")}`,
+      `DESCRIPTION:${escTxt(`Free online class with PMTK. We'll email you the class link.${c.note ? ` ${c.note}` : ""}`)}`,
       "LOCATION:Online", "END:VEVENT"));
     lines.push("END:VCALENDAR");
     return lines.join("\r\n");
@@ -160,7 +163,6 @@
 
   /* ---------- classes page ---------- */
   function renderSchedule(root, classes, ok) {
-    $$("[data-tz-name]").forEach((el) => (el.textContent = tzName));
     root.innerHTML = (ok ? "" : offline) + SUBJECTS.map((s) => {
       const times = timesFor(classes, s.name);
       const rows = times.length ? times.map(({ c, d }) => `
@@ -177,17 +179,19 @@
           </div>
         </li>`).join("") : `
         <li class="slot slot--empty">
-          <div class="slot__main"><b>New times coming soon</b><span>Sign up now and we'll email you when a time opens.</span></div>
+          <div class="slot__main"><b>${ok ? "New times coming soon" : "Times didn't load"}</b><span>Sign up now and we'll email you ${ok ? "when a time opens" : "the times"}.</span></div>
           <div class="slot__side"><a class="btn btn--sm btn--ghost" href="signup.html?subject=${s.key}" aria-label="Get notified about ${esc(s.name)} times">Get notified</a></div>
         </li>`;
       return `
       <section class="subj" id="${s.key}" data-subject="${s.key}" aria-labelledby="subj-${s.key}" style="--c:${s.color}">
-        <div class="subj__head">
-          <h2 id="subj-${s.key}">${esc(s.name)}</h2>
-          <p>${esc(s.blurb)}</p>
-          <span class="subj__count">${times.length ? `${times.length} class ${times.length === 1 ? "time" : "times"}` : "Times coming soon"}</span>
+        <div class="subj__pic"><img src="assets/still/${s.key}.webp" width="1000" height="750" alt="" loading="lazy"></div>
+        <div class="subj__body">
+          <div class="subj__head">
+            <h2 id="subj-${s.key}">${esc(s.name)}</h2>
+            <p>${esc(s.blurb)}</p>
+          </div>
+          <ul class="slots" role="list">${rows}</ul>
         </div>
-        <ul class="slots" role="list">${rows}</ul>
       </section>`;
     }).join("");
 
@@ -212,30 +216,13 @@
     if (pre) btns.find((b) => b.dataset.filter === pre)?.click();
   }
 
-  /* ---------- home page cards: one per subject ---------- */
+  /* ---------- home page: the next class of each subject ---------- */
   function renderCards(root, classes) {
     // the home page's subject list: fill in each subject's next class (the list itself is in the HTML)
-    if (root.matches(".subjects__list")) {
-      SUBJECTS.forEach((s) => {
-        const el = $(`[data-subject-meta="${s.key}"]`, root);
-        if (!el) return;
-        const times = timesFor(classes, s.name), next = times[0];
-        el.textContent = next ? `Next class · ${dateShort(next.d.next.start)}` : "Times coming soon";
-      });
-      return;
-    }
-    root.innerHTML = SUBJECTS.map((s) => {
-      const next = timesFor(classes, s.name)[0];
-      const meta = next ? `Next class<br>${esc(dateShort(next.d.next.start))}` : "Times<br>coming soon";
-      return `
-      <a class="icard" href="classes.html?subject=${s.key}">
-        <span class="icard__tag">Free · Online</span>
-        <h3>${esc(s.name)}</h3>
-        <span class="icard__about">${esc(s.blurb)}</span>
-        <span class="icard__meta">${meta}</span>
-        <span class="icard__go" aria-hidden="true">→</span>
-      </a>`;
-    }).join("");
+    SUBJECTS.forEach((s) => {
+      const el = $(`[data-subject-meta="${s.key}"]`, root), next = timesFor(classes, s.name)[0];
+      if (el) el.textContent = next ? `Next class · ${dateShort(next.d.next.start)}` : "Times coming soon";
+    });
   }
 
   /* ---------- sign-up: subject, then a time ---------- */
@@ -247,7 +234,6 @@
     const wantTime = q.get("time") || "";
     const timeNext = $("[data-next]", timeRoot.closest(".panel"));
     if (form.elements.time_zone) form.elements.time_zone.value = viewerTz;
-    $$("[data-tz-name]").forEach((el) => (el.textContent = tzName));
 
     subjRoot.innerHTML = SUBJECTS.map((s) => `
       <label class="pick" style="--c:${s.color}">
@@ -289,8 +275,8 @@
           <input type="radio" name="class_id" value="" required${pickMe("") ? " checked" : ""} data-none="1" data-label="${esc(`${subj}: no time picked yet`)}">
           <span class="pick__card pick__card--slot pick__card--none">
             <span class="pick__body">
-              <b>${times.length ? "None of these times work" : `No ${esc(subj)} times posted yet`}</b>
-              <span class="pick__when">We'll email you when ${times.length ? "a new time" : "one"} opens.</span>
+              <b>${times.length ? "None of these times work" : ok ? `No ${esc(subj)} times posted yet` : "Sign up without a time"}</b>
+              <span class="pick__when">We'll email you ${times.length ? "when a new time opens" : ok ? "when one opens" : "the times"}.</span>
             </span>
             <span class="pick__tick" aria-hidden="true"></span>
           </span>
@@ -305,6 +291,7 @@
       const state = !chosen ? "open" : none ? "none" : wait ? "waitlist" : "open";
       $$("[data-chosen-class]").forEach((el) => (el.textContent = chosen?.dataset.label || "your class"));
       $$("[data-chosen-first]").forEach((el) => (el.textContent = chosen?.dataset.first || ""));
+      $$("[data-if-first]").forEach((el) => (el.hidden = !chosen?.dataset.first));
       $$("[data-if-waitlist]").forEach((el) => (el.hidden = state !== "waitlist"));
       $$("[data-if-none]").forEach((el) => (el.hidden = state !== "none"));
       $$("[data-if-open]").forEach((el) => (el.hidden = state !== "open"));
@@ -324,6 +311,7 @@
       }
     };
     subjRoot.addEventListener("change", drawTimes);
+    addEventListener("pageshow", () => setTimeout(drawTimes)); // a reopened page gets its picked subject back after this ran
     timeRoot.addEventListener("change", sync);
     drawTimes();
     return (list, loaded) => { classes = list; ok = loaded; drawTimes(); };

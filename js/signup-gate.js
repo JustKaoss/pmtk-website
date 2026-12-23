@@ -1,5 +1,5 @@
 /* =========================================================================
-   PMTK account gate — a free account comes first (class sign-up and volunteer
+   PMTK account gate: a free account comes first (class sign-up and volunteer
    application), so the account can show their classes. Google is one tap; email goes through
    account.html and comes straight back here once the email is verified.
    The Apps Script checks the sign-in token again before saving anything.
@@ -24,15 +24,21 @@ $$("[data-gate-to]").forEach((a) => {
   a.href = u.pathname.split("/").pop() + u.search;
 });
 
-let state = "";
+let state = "", seen = false;
 function show(name) {
   if (name === state) return;
   state = name;
   $$("[data-gate-state]").forEach((el) => (el.hidden = el.dataset.gateState !== name));
   $("[data-gate]").hidden = name === "in";
   $$("[data-signup-body]").forEach((el) => (el.hidden = name !== "in"));
+  $(".has-side")?.classList.toggle("is-in", name === "in");
+  if ($("[data-dock]") && name !== "loading") { document.documentElement.classList.toggle("docked", name === "in"); dispatchEvent(new CustomEvent("pmtk:dock")); } // past the door the books stand beside the form (js/page.js)
+  // the keyboard and screen readers go along to the new part, except to the first one a page opens with
+  const h = seen && $$(name === "in" ? "[data-signup-body] h2" : `[data-gate-state="${name}"] h2`).find((e) => e.offsetParent);
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (name !== "loading") seen = true;
 }
-const say = (msg) => { const s = $("[data-gate-status]"); if (s) { s.textContent = msg || ""; s.classList.toggle("is-error", !!msg); } };
+const say = (msg) => { const s = $("[data-gate-status]"); if (s) { s.textContent = msg || ""; s.classList.toggle("is-error", !!msg); if (msg && s.getBoundingClientRect().bottom > innerHeight) s.scrollIntoView({ block: "end" }); } };
 
 function remember(user) {
   try {
@@ -43,6 +49,7 @@ function remember(user) {
 }
 
 // The form says which of its fields hold the email and the name (data-email-field / data-name-field).
+let lastName = ""; try { lastName = JSON.parse(localStorage.getItem(FLAG) || "null")?.name || ""; } catch {} // the name filled in for the last account (main.js does it from the same note): it goes when that person goes, a name typed by hand stays
 function fill(user) {
   $$("[data-gate-email-addr]").forEach((el) => (el.textContent = user.email || ""));
   showSchoolNote(user.email);
@@ -50,12 +57,15 @@ function fill(user) {
   if (!f) return;
   const email = f.elements[f.dataset.emailField], name = f.elements[f.dataset.nameField];
   if (email) email.value = user.email || "";
-  if (name && !name.value && user.displayName) name.value = user.displayName;
+  if (name && (!name.value || name.value === lastName)) name.value = user.displayName || "";
+  lastName = user.displayName || "";
 }
 
+let who = ""; // the last account on this page
 function route(user) {
-  if (!user) { remember(null); show("out"); return; }
-  fill(user);
+  if (!user) { remember(null); reapply = false; const s = $("[data-gate-verify-status]"); if (s) s.textContent = ""; show("out"); return; }
+  if (who && who !== user.uid && $(".success:not([hidden])")) { location.reload(); return; } // the thank-you of the last account is not for this one
+  who = user.uid; fill(user);
   if (!user.emailVerified) { show("verify"); return; }
   remember(user);
   if ($("form[data-check-volunteer]") && !reapply) { checkApplied(user); return; }
@@ -78,7 +88,7 @@ function showApplied(v) {
   } else if (v.approved) {
     set("[data-applied-step]", "Approved volunteer");
     set("[data-applied-title]", "You're an approved volunteer.");
-    set("[data-applied-why]", "Thanks for joining PMTK. No class is assigned to you yet. We'll email you when there is one, and it will show up in your account.");
+    set("[data-applied-why]", "Thanks for joining PMTK. No class is assigned to you yet. When you get one, it shows up in your account.");
   } else {
     set("[data-applied-step]", "Your application");
     set("[data-applied-title]", "We got your application.");
@@ -114,12 +124,12 @@ async function checkApplied(user) {
 $$("[data-gate-reapply]").forEach((b) => b.addEventListener("click", () => {
   reapply = true;
   show("in");
-  $("form[data-account-form] input:not([type=hidden])")?.focus();
+  $("form[data-account-form] .panel input:not([type=hidden])")?.focus(); // the first real field (the trap for robots comes before it)
 }));
 
 // If sign-in can't load (no connection, blocked), say so instead of spinning forever.
 const slow = setTimeout(() => { if (!state) show("error"); }, 10000);
-onAuthStateChanged(auth, (user) => { clearTimeout(slow); route(user); });
+onAuthStateChanged(auth, (user) => { clearTimeout(slow); window.PMTK_SIGNIN = true; route(user); }); // answered: no need for the message in js/config.js
 
 $("[data-gate-google]")?.addEventListener("click", async (e) => {
   const btn = e.currentTarget;

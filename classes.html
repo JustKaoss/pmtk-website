@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Classes — PMTK free group classes</title>
-  <meta name="description" content="The PMTK class schedule: free online small-group classes in English, French, math and science, with dates and times. Pick a time and save your spot.">
-  <meta name="theme-color" content="#F6F1E7">
+  <title>Classes | PMTK</title>
+  <meta name="description" content="The PMTK class schedule: free online small-group classes in English, French, math and science, shown in your time zone.">
+  <meta name="theme-color" content="#2D5BD7">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Classes — PMTK">
-  <meta property="og:description" content="English, French, math and science. Small groups, online, free. Pick a time and save your spot.">
-  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=2">
+  <meta property="og:title" content="Classes | PMTK">
+  <meta property="og:description" content="English, French, math and science. Small groups, online, free.">
+  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PMTK: free tutoring for every student. 1,000+ students in Canada, the United States and China.">
+  <meta property="og:image:alt" content="Free tutoring for every student, in solid letters, with the PMTK dot as the full stop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://justkaoss.github.io/pmtk-website/classes.html">
   <meta property="og:url" content="https://justkaoss.github.io/pmtk-website/classes.html">
@@ -23,28 +23,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261216">
-  <script>(function(h){h.classList.add("js");try{var q=new URLSearchParams(location.search),m=q.get("motion"),r=q.get("reduce")==="1";if(m==="1"||m==="full")localStorage.setItem("pmtk-motion","full");else if(m==="0"||m==="auto")localStorage.removeItem("pmtk-motion");var full=!r&&localStorage.getItem("pmtk-motion")==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){}setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion")},4000)})(document.documentElement)</script>
+  <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <script>(function(h){
+  h.classList.add("js");
+  /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
+  try{var q=new URLSearchParams(location.search),m=q.get("motion"),K="pmtk-motion";if(m==="1"||m==="full")localStorage.setItem(K,"full");else if(m==="0"||m==="auto")localStorage.removeItem(K);var p=localStorage.getItem(K),r=q.get("reduce")==="1"||p==="calm",full=!r&&p==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("reduce")}
+  try{if(sessionStorage.getItem("pmtk-seen"))h.classList.add("seen")}catch(e){}
+  /* the live 3D needs WebGL 2 and permission to move; otherwise the page shows pictures of it */
+  if(window.WebGL2RenderingContext&&!h.classList.contains("reduce"))h.classList.add("world");
+  setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
+  setTimeout(function(){if(!window.PMTK_WORLD)h.classList.remove("world");},9000);
+})(document.documentElement)</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","page.js?v=20261222","world/hand.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/hops.js?v=20261222","world/clock.js?v=20261222"].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+f;document.head.append(l)})</script>
   <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
-  <script src="js/config.js?v=20261216" defer></script>
-  <script src="js/classes.js?v=20261210b" defer></script>
+  <script src="js/config.js?v=20261222" defer></script>
+  <script src="js/classes.js?v=20261222" defer></script>
   <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
   <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
-  <script src="js/motion.js?v=20261216" defer></script>
-  <script src="js/main.js?v=20261216" defer></script>
+  <script src="js/motion.js?v=20261222" defer></script>
+  <script src="js/main.js?v=20261222" defer></script>
+  <script src="js/page.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
 </head>
-<body>
+<body class="bar-first">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-tone="dark">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
       <nav aria-label="Main">
         <ul role="list">
           <li><a href="classes.html" aria-current="page">Classes</a></li>
           <li class="hide-xs"><a href="volunteer.html">Volunteer</a></li>
-          <li class="hide-md"><a href="index.html#contact">Contact</a></li>
+          <li class="hide-md"><a href="index.html#about">About</a></li>
           <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
           <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
         </ul>
@@ -52,56 +64,52 @@
     </div>
   </header>
 
-  <main id="main" class="wrap">
-    <div class="page-top page-top--split">
-      <h1 class="mega" data-reveal>Classes.</h1>
-      <div class="page-top__aside">
-        <p class="page-lede" data-reveal style="--i:1">Small live classes on Google Meet. Pick a time, save your spot, and the link comes by email.</p>
-        <p class="tz-note" data-reveal style="--i:2">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
+  <main id="main">
+    <!-- A small 3D world with the title (clock.js, run by js/page.js); a picture of it where 3D or motion is off -->
+    <section class="top on-dark" data-top="clock" style="--floor:var(--blue)">
+      <canvas class="top__canvas" aria-hidden="true"></canvas>
+      <img class="top__still" src="assets/still/top-classes.webp" width="1000" height="800" alt="" loading="lazy">
+      <div class="wrap top__in">
+        <h1 class="mega">Classes.</h1>
+        <p class="lead">Small, live and free. Pick a time and the link comes by email.</p>
+        <p class="tz-note">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
       </div>
-    </div>
-
-    <dl class="facts" data-facts>
-      <div><dt>Price</dt><dd>Free, always</dd></div>
-      <div><dt>Where</dt><dd>Google Meet</dd></div>
-      <div><dt>Group</dt><dd>Small and live</dd></div>
-      <div><dt>Schedule</dt><dd>Most classes weekly</dd></div>
-    </dl>
-
-    <div class="filters" role="group" aria-label="Filter by subject" data-class-filters hidden></div>
-    <p class="visually-hidden filter-live" aria-live="polite"></p>
-
-    <div class="schedule" data-schedule>
-      <div class="skeleton" role="status" aria-live="polite"><span class="visually-hidden">Loading the schedule…</span><i></i><i></i><i></i><i></i></div>
-    </div>
-
-    <!-- For anyone who lands here first: what a class is like, in three lines -->
-    <section class="strip" aria-labelledby="strip-title">
-      <div class="strip__head">
-        <p class="small-caps strip__k" data-reveal>A class, start to finish</p>
-        <h2 class="big strip__title" id="strip-title" data-reveal style="--i:1">Simple on purpose.</h2>
-      </div>
-      <ol class="strip__list" role="list">
-        <li data-reveal style="--i:1"><span class="how__n">01</span><h3>Save a spot.</h3><p>Pick a time above. No cost, no forms to print.</p></li>
-        <li data-reveal style="--i:2"><span class="how__n">02</span><h3>Get the link.</h3><p>We email the Google Meet link before the first class. It's in My classes too.</p></li>
-        <li data-reveal style="--i:3"><span class="how__n">03</span><h3>Join live.</h3><p>A volunteer tutor and a few students, every week.</p></li>
-      </ol>
     </section>
+
+    <div class="sheet" data-sheet>
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter by subject" data-class-filters hidden></div>
+        <p class="visually-hidden filter-live" aria-live="polite"></p>
+        <div class="schedule" data-schedule>
+          <div class="skeleton" role="status" aria-live="polite"><span class="visually-hidden">Loading the schedule…</span><i></i><i></i><i></i></div><noscript><p class="class-empty">Class times need JavaScript.</p></noscript>
+        </div>
+
+        <!-- For anyone who lands here first: what a class is like, in three lines -->
+        <section class="block" aria-labelledby="class-title">
+          <h2 class="big" id="class-title" data-split>Simple on purpose.</h2>
+          <ol class="trio" role="list">
+            <li data-reveal style="--c:var(--blue)"><h3>Save a spot.</h3><p>Pick a time and sign up. No cost, no forms to print.</p></li>
+            <li data-reveal style="--c:var(--green);--i:1"><h3>Get the link.</h3><p>It comes by email before the first class, and it's in My classes too.</p></li>
+            <li data-reveal style="--c:var(--purple);--i:2"><h3>Join live.</h3><p>A volunteer tutor and a few students, on Google Meet.</p></li>
+          </ol>
+        </section>
+
+        <section class="ask" aria-labelledby="ask-title">
+          <h2 class="big" id="ask-title" data-split>Questions?</h2>
+          <a class="btn" href="index.html#contact" data-reveal>Message us</a>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <section class="end end--short" aria-labelledby="end-title">
-    <div class="wrap end__top">
-      <h2 class="big" id="end-title" data-reveal>Questions? <em>Just ask.</em></h2>
-      <a class="btn btn--light" href="index.html#contact" data-reveal>Message us <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <!-- The footer waits under the page and is uncovered as you reach the end -->
   <footer class="site-footer">
     <div class="foot">
       <div class="wrap foot__in">
-        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <p class="foot__big" aria-hidden="true"><span>P</span><span>M</span><span>T</span><span>K</span><i></i></p>
         <div class="foot__row">
-          <span>© <span data-year>2026</span> PMTK · Always free</span>
-          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+          <span>© <span data-year>2026</span> PMTK, a student-run nonprofit</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="index.html#about">About</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
         </div>
       </div>
     </div>
