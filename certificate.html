@@ -3,27 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Community Service Certificate — PMTK</title>
+  <title>Community Service Certificate | PMTK</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#F6F1E7">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/certificate.css?v=20261128d">
+  <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/certificate.css?v=20261222">
   <style>@view-transition { navigation: auto; }</style>
-  <script src="js/config.js?v=20261128b" defer></script>
-  <script src="js/certificate.js?v=20261128c" type="module"></script>
+  <script src="js/config.js?v=20261222" defer></script>
+  <script src="js/certificate.js?v=20261222" type="module" onerror="window.PMTK_BLOCKED = 1; window.PMTK_NO_SIGNIN && PMTK_NO_SIGNIN()"></script>
 </head>
 <body>
   <!-- Toolbar (not printed) -->
   <div class="bar">
-    <a class="bar__back" href="account.html">← My account</a>
+    <a class="bar__back" href="account.html">My account</a>
     <button class="bar__print" type="button" data-print hidden>Print or save as PDF</button>
   </div>
 
-  <p class="msg" data-msg>Loading your certificate…</p>
+  <main>
+  <p class="msg" role="status" data-msg>Loading your certificate…<noscript> This part needs JavaScript.</noscript></p>
 
   <div class="stage" data-stage hidden>
     <article class="page" data-page aria-label="Certificate of Community Service">
@@ -58,7 +60,7 @@
           </div>
         </section>
 
-        <p class="statement">I certify that the volunteer named above completed the hours recorded on this certificate in unpaid service to PMTK, that the service was performed under the supervision of PMTK staff or designated volunteer leaders, and that our attendance records for this service are available for verification upon request.</p>
+        <p class="statement">I certify that the volunteer named above completed the hours recorded on this certificate in unpaid service to PMTK, that the service was performed under the supervision of PMTK volunteer leaders, and that our attendance records for this service are available for verification upon request.</p>
 
         <footer class="sign">
           <div class="sign__col">
@@ -79,5 +81,6 @@
       </div>
     </article>
   </div>
+  </main>
 </body>
 </html>

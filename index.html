@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PMTK — Free tutoring in English, French, Math &amp; Science</title>
-  <meta name="description" content="PMTK is a nonprofit giving free online tutoring to every student who needs it: 1,000+ students in Canada, the United States and China. English, French, math and science.">
+  <title>PMTK: free tutoring in English, French, math and science</title>
+  <meta name="description" content="PMTK is a student-run nonprofit. Free live online tutoring in English, French, math and science, for every student who needs it.">
   <meta name="theme-color" content="#F6F1E7">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PMTK — Free tutoring in English, French, Math &amp; Science">
-  <meta property="og:description" content="Stuck? Get unstuck. Free online tutoring from volunteers.">
-  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=2">
+  <meta property="og:title" content="PMTK: free tutoring for every student">
+  <meta property="og:description" content="A student-run nonprofit. Live online classes in English, French, math and science, always free.">
+  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PMTK: free tutoring for every student. 1,000+ students in Canada, the United States and China.">
+  <meta property="og:image:alt" content="Free tutoring for every student, in solid letters, with the PMTK dot as the full stop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://justkaoss.github.io/pmtk-website/">
   <meta property="og:url" content="https://justkaoss.github.io/pmtk-website/">
@@ -22,35 +22,37 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
-  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("pmtk-seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/config.js?v=20261128b" defer></script>
-  <script src="js/classes.js?v=20261210b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261210b" defer></script>
-  <script src="js/main.js?v=20261210b" defer></script>
-  <script src="js/scene.js?v=20261210b" type="module"></script>
-  <script src="js/globe.js?v=20261210b" type="module"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Nonprofit giving free online tutoring to every student who needs it. 1,000+ students in Canada, the United States and China. English, French, math and science, taught by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States", "China"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. PMTK is a nonprofit run by volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission."}}, {"@type": "Question", "name": "How do classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it is in My classes too."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "Each subject has set times, most of them weekly. The classes page shows them in your time zone, with the spots left."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one (Google or email). It is how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails."}}, {"@type": "Question", "name": "Who teaches?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers, approved by us. Want to teach? Apply to volunteer."}}]}</script>
+  <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <script>(function(h){
+  h.classList.add("js");
+  /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
+  try{var q=new URLSearchParams(location.search),m=q.get("motion"),K="pmtk-motion";if(m==="1"||m==="full")localStorage.setItem(K,"full");else if(m==="0"||m==="auto")localStorage.removeItem(K);var p=localStorage.getItem(K),r=q.get("reduce")==="1"||p==="calm",full=!r&&p==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("reduce")}
+  try{if(sessionStorage.getItem("pmtk-seen"))h.classList.add("seen")}catch(e){}
+  /* the live 3D needs WebGL 2, permission to move and a window that isn't tiny; otherwise the page shows pictures of it */
+  if(window.WebGL2RenderingContext&&!h.classList.contains("reduce")&&innerHeight>=270&&(innerWidth>=500||innerHeight>=480))h.classList.add("world");
+  /* opened at a chapter (the menu's "About"), or back in the middle of the story: its colour is there from the first moment, not the words of the first screen */
+  if(h.classList.contains("world"))try{var n=performance.getEntriesByType("navigation")[0],at=n&&n.type!=="navigate"?sessionStorage.getItem("pmtk-at"):{"#classes":"#E8613C","#how":"#CFE1F2","#students":"#1B2340 dark","#about":"#F2B33D","#goals":"#2D5BD7 dark"}[location.hash];if(at){at=at.split(" ");h.classList.add("deep");h.style.setProperty("--deep",at[0]);if(at[1]==="dark")h.classList.add("deep-dark")}}catch(e){}
+  setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
+  /* still no 3D: the pictures. The page gets shorter then, so whoever is already reading or writing further down keeps their place */
+  setTimeout(function(){if(window.PMTK_WORLD||!h.classList.contains("world"))return;var s=document.querySelector(".sheet"),y=s?s.getBoundingClientRect().top:1e9,t=document.getElementById(location.hash.slice(1));h.classList.remove("world");if(y<innerHeight)scrollBy({top:s.getBoundingClientRect().top-y,behavior:"instant"});else if(t&&!scrollY)t.scrollIntoView()},9000);
+})(document.documentElement)</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","home.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/glyphs.js?v=20261222","world/hops.js?v=20261222","world/crowd.js?v=20261222","world/hero.js?v=20261222"].forEach(function(u){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+u;document.head.appendChild(l)})</script>
+  <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
+  <script src="js/config.js?v=20261222" defer></script>
+  <script src="js/classes.js?v=20261222" defer></script>
+  <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="js/motion.js?v=20261222" defer></script>
+  <script src="js/main.js?v=20261222" defer></script>
+  <script src="js/home.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "PMTK", "url": "https://justkaoss.github.io/pmtk-website/", "logo": "https://justkaoss.github.io/pmtk-website/assets/favicon.svg", "description": "Student-run nonprofit giving free online tutoring to every student who needs it. English, French, math and science, taught live by volunteers.", "knowsAbout": ["English", "French", "Math", "Science"], "areaServed": ["Canada", "United States"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every class, always. PMTK is a nonprofit run by student volunteers."}}, {"@type": "Question", "name": "Who can join?", "acceptedAnswer": {"@type": "Answer", "text": "Any student from kindergarten to grade 12 who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission."}}, {"@type": "Question", "name": "How do classes work?", "acceptedAnswer": {"@type": "Answer", "text": "Live on Google Meet: a volunteer tutor and a small group. We email you the link before your first class, and it is in My classes too."}}, {"@type": "Question", "name": "When are classes?", "acceptedAnswer": {"@type": "Answer", "text": "New times go up on the classes page, in your time zone. Nothing for your subject yet? Sign up and we'll email you when a time opens."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one (Google or email). It is how families see their classes and Google Meet link. Use a personal email, not a school one: school systems often block our emails."}}, {"@type": "Question", "name": "Who teaches?", "acceptedAnswer": {"@type": "Answer", "text": "Student volunteers, approved by us. Want to teach? Apply to volunteer."}}]}</script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- First visit: a counter, then the curtain lifts on the hero (motion.js) -->
-  <div class="loader" data-loader aria-hidden="true">
-    <div class="loader__in"><span class="loader__mark">PMTK<i></i></span><span class="loader__count"><b data-loader-count>00</b></span></div>
-    <i class="loader__bar"></i>
-  </div>
-
-  <!-- The 3D flashcards, stickers and paper planes behind the page (js/scene.js) -->
-  <div class="scene" data-scene aria-hidden="true"><canvas></canvas></div>
 
   <header class="site-header">
     <div class="wrap nav">
@@ -59,147 +61,165 @@
         <ul role="list">
           <li><a href="classes.html">Classes</a></li>
           <li class="hide-xs"><a href="volunteer.html">Volunteer</a></li>
-          <li class="hide-md"><a href="#contact">Contact</a></li>
+          <li class="hide-md"><a href="#about">About</a></li>
           <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
           <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <script>if(document.documentElement.classList.contains("deep-dark"))document.querySelector(".site-header").dataset.tone="dark"</script>
 
   <main id="main">
-    <!-- Hero: the headline in two corners, the cards floating between them, the pitch at the foot -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__grid">
-        <h1 class="hero__title" id="hero-title">
-          <span class="hero__a"><span class="hero__line"><span>Free</span></span><span class="hero__line"><span>tutoring</span></span></span>
-          <span class="hero__b"><span class="hero__line"><span>for <span class="hl">every<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></span></span><span class="hero__line"><span>student.</span></span></span>
-        </h1>
-        <div class="hero__foot">
-          <p class="hero__sub">Small live classes with volunteer tutors, wherever you live.</p>
-          <div class="hero__actions">
-            <a class="btn" href="signup.html">Join a class <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="text-link" href="classes.html">See classes</a>
-          </div>
-        </div>
-        <p class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></p>
-      </div>
-    </section>
+    <!-- The story. With html.world it is one pinned screen: js/home.js draws a small 3D world behind each chapter
+         and shows the text of one beat at a time (--len = all beats together: the hero counts for .75, the number "1,000+" for 1.5).
+         Without it, the chapters are ordinary coloured sections with pictures of the same worlds. -->
+    <div class="story" data-story style="--len:17.25">
+      <div class="story__stage">
+        <canvas class="story__canvas" aria-hidden="true"></canvas>
+        <i class="story__wait" aria-hidden="true"></i>
 
-    <!-- Subjects: the list on the left, the wall of cards on the right (pinned on wide screens) -->
-    <section class="subjects" aria-labelledby="subjects-title" data-subjects>
-      <div class="wrap subjects__scene">
-        <h2 class="small-caps subjects__k" id="subjects-title">Classes</h2>
-        <ul class="subjects__list" role="list" data-class-cards>
-          <li class="subj-item" style="--c:#1F7A4D"><a href="classes.html?subject=english"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">English</span></a><div class="subj-item__more"><p><b data-subject-meta="english">Times coming soon</b></p></div></li>
-          <li class="subj-item" style="--c:#2D5BD7"><a href="classes.html?subject=french"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">French</span></a><div class="subj-item__more"><p><b data-subject-meta="french">Times coming soon</b></p></div></li>
-          <li class="subj-item" style="--c:#E8613C"><a href="classes.html?subject=math"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">Math</span></a><div class="subj-item__more"><p><b data-subject-meta="math">Times coming soon</b></p></div></li>
-          <li class="subj-item" style="--c:#7A4BD6"><a href="classes.html?subject=science"><span class="subj-item__arrow" aria-hidden="true">→</span><span class="subj-item__name">Science</span></a><div class="subj-item__more"><p><b data-subject-meta="science">Times coming soon</b></p></div></li>
+        <section class="ch ch--hero is-on" id="top" aria-labelledby="hero-title" style="--floor:var(--paper)">
+          <div class="beat is-on" data-beat>
+            <h1 id="hero-title"><span class="in-world visually-hidden">Free tutoring for every student.</span><picture class="still in-still"><source media="(max-aspect-ratio: 86/100)" srcset="assets/still/hero-tall.webp" width="900" height="1100"><img src="assets/still/hero.webp" width="1600" height="760" alt="Free tutoring for every student." loading="lazy" fetchpriority="high"></picture></h1>
+            <div class="hero__text">
+              <p class="hero__who">A student-run nonprofit</p>
+              <p class="lead">Live online classes in English, French, math and science.</p>
+            </div>
+            <div class="hero__go">
+              <a class="btn" href="signup.html">Join a class</a>
+              <a class="btn btn--ghost" href="classes.html">See classes</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="ch ch--book subjects__list" id="classes" aria-labelledby="classes-title" data-class-cards style="--floor:var(--dot)">
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/book.webp" width="1000" height="750" alt="" loading="lazy">
+            <h2 class="say" id="classes-title">Four subjects. All&nbsp;free.</h2>
+          </div>
+          <div class="beat on-dark" data-beat style="--floor:var(--green)">
+            <img class="still in-still" src="assets/still/english.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">English</h3>
+            <p class="lead">Essays, reading, grammar and writing.</p>
+            <p class="next" data-subject-meta="english">Times coming soon</p>
+            <a class="btn btn--light" href="signup.html?subject=english">Join English</a>
+          </div>
+          <div class="beat on-dark" data-beat style="--floor:var(--blue)">
+            <img class="still in-still" src="assets/still/french.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">French</h3>
+            <p class="lead">Speaking, reading and grammar. Beginners welcome.</p>
+            <p class="next" data-subject-meta="french">Times coming soon</p>
+            <a class="btn btn--light" href="signup.html?subject=french">Join French</a>
+          </div>
+          <div class="beat" data-beat style="--floor:var(--dot)">
+            <img class="still in-still" src="assets/still/math.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Math</h3>
+            <p class="lead">Homework, practice and test prep.</p>
+            <p class="next" data-subject-meta="math">Times coming soon</p>
+            <a class="btn" href="signup.html?subject=math">Join math</a>
+          </div>
+          <div class="beat on-dark" data-beat style="--floor:var(--purple)">
+            <img class="still in-still" src="assets/still/science.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Science</h3>
+            <p class="lead">Homework, big ideas and test prep.</p>
+            <p class="next" data-subject-meta="science">Times coming soon</p>
+            <a class="btn btn--light" href="signup.html?subject=science">Join science</a>
+          </div>
+        </section>
+
+        <section class="ch ch--plan" id="how" aria-labelledby="how-title" style="--floor:var(--sky)">
+          <h2 class="ch__name" id="how-title">How it works</h2>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/pick.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Pick a&nbsp;class.</h3>
+            <p class="lead">English, French, math or science, in your time zone.</p>
+          </div>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/save.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Save your&nbsp;spot.</h3>
+            <p class="lead">A free account and a time. Two minutes.</p>
+          </div>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/learn.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Learn from&nbsp;home.</h3>
+            <p class="lead">Live on Google Meet with a volunteer tutor.</p>
+          </div>
+        </section>
+
+        <section class="ch ch--night on-dark" id="students" aria-labelledby="students-title" style="--floor:var(--ink)">
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/thousand.webp" width="1000" height="750" alt="" loading="lazy">
+            <h2 class="say" id="students-title">Over a thousand students&nbsp;helped.</h2>
+            <p class="lead">Every dot is one of them.</p>
+          </div>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/globe.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Students join from Canada and the United&nbsp;States.</h3>
+          </div>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/zero.webp" width="1000" height="750" alt="" loading="lazy">
+            <h3 class="say">Always free.</h3>
+            <p class="lead">Every class, for every student.</p>
+          </div>
+        </section>
+
+        <section class="ch ch--cradle" id="about" aria-labelledby="about-title" style="--floor:var(--gold)">
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/cradle.webp" width="1600" height="900" alt="" loading="lazy">
+            <h2 class="say" id="about-title">Run by students, for&nbsp;students.</h2>
+          </div>
+          <div class="beat" data-beat>
+            <p class="say">One student learns, then helps the&nbsp;next.</p>
+            <a class="btn" href="volunteer.html">Become a tutor</a>
+          </div>
+        </section>
+
+        <section class="ch ch--ruler on-dark" id="goals" aria-labelledby="goals-title" style="--floor:var(--blue)">
+          <h2 class="ch__name" id="goals-title">Our goals</h2>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/today.webp" width="1000" height="750" alt="" loading="lazy">
+            <p class="say"><span class="visually-hidden">Today: </span>Free classes in four&nbsp;subjects.</p>
+          </div>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/next.webp" width="1000" height="750" alt="" loading="lazy">
+            <p class="say"><span class="visually-hidden">Next: </span>More tutors, more subjects,<br>more class&nbsp;times.</p>
+          </div>
+          <div class="beat" data-beat>
+            <img class="still in-still" src="assets/still/one-day.webp" width="1000" height="750" alt="" loading="lazy">
+            <p class="say"><span class="visually-hidden">One day: </span>A free tutor for every student who needs&nbsp;one.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- The paper sheet that slides over the last world -->
+    <div class="sheet" data-sheet>
+      <section class="ways wrap" aria-labelledby="ways-title">
+        <div class="ways__head">
+          <h2 class="big" id="ways-title" data-split>Be part of&nbsp;it.</h2>
+          <p class="lead" data-reveal>PMTK is a nonprofit run by students. Every tutor is a volunteer, and every class is free.</p>
+        </div>
+        <ul class="doors" role="list">
+          <li class="door" style="--floor:var(--gold)" data-reveal><a href="signup.html"><h3>Learn</h3><p><span>Join a live class</span></p><img src="assets/still/door-learn.webp" width="900" height="760" alt="" loading="lazy"><i class="door__go" aria-hidden="true"></i></a></li>
+          <li class="door on-dark" style="--floor:var(--purple);--i:1" data-reveal><a href="volunteer.html"><h3>Teach</h3><p><span>Become a volunteer tutor</span></p><img src="assets/still/door-teach.webp" width="900" height="760" alt="" loading="lazy"><i class="door__go" aria-hidden="true"></i></a></li>
+          <li class="door" style="--floor:var(--sky);--i:2" data-reveal><a href="#contact"><h3>Grow</h3><p><span>Help us reach more students</span></p><img src="assets/still/door-grow.webp" width="900" height="760" alt="" loading="lazy"><i class="door__go" aria-hidden="true"></i></a></li>
         </ul>
-        <p class="subjects__cta"><a class="btn btn--ghost" href="classes.html">See the schedule <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-    </section>
+      </section>
 
-    <!-- How it works: a pinned scroll scene on wide screens; a simple list everywhere else.
-         The page turns to ink for the last step; paper planes fly across between steps. -->
-    <section class="how" aria-labelledby="how-title">
-      <div class="wrap how__head">
-        <p class="small-caps how__k" data-reveal>How it works</p>
-        <h2 class="big how__title" id="how-title" data-reveal style="--i:1">Three steps.</h2>
-      </div>
-      <div class="wrap how__scene" data-how>
-        <ol class="how__steps" role="list">
-          <li class="how__step">
-            <div class="how__text">
-              <span class="how__n">01</span>
-              <h3>Pick a class.</h3>
-              <p>English, French, math or science, in your time zone.</p>
-            </div>
-            <div class="how__art how__art--pick" aria-hidden="true">
-              <div class="mock">
-                <div class="mock__bar"><i></i><i></i><i></i><span>Pick a subject</span></div>
-                <ul class="mock__list">
-                  <li><b class="dot dot--en"></b>English</li>
-                  <li><b class="dot dot--fr"></b>French</li>
-                  <li class="is-on"><b class="dot dot--ma"></b>Math<span class="tick"></span></li>
-                  <li><b class="dot dot--sc"></b>Science</li>
-                </ul>
-              </div>
-            </div>
-          </li>
-          <li class="how__step">
-            <div class="how__text">
-              <span class="how__n">02</span>
-              <h3>Save your spot.</h3>
-              <p>A free account and a time. Two minutes.</p>
-            </div>
-            <div class="how__art how__art--save" aria-hidden="true">
-              <div class="mock mock--ticket">
-                <div class="mock__date"><span>Dec</span><b>8</b><span>Tue</span></div>
-                <div class="mock__info"><b>Math</b><span>Tuesdays · 4:30 PM</span></div>
-                <div class="mock__pill">Spot saved</div>
-              </div>
-            </div>
-          </li>
-          <li class="how__step">
-            <div class="how__text">
-              <span class="how__n">03</span>
-              <h3><span class="hl">Learn.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 40 7, 80 15, 120 10 S 180 8, 197 12"/></svg></span></h3>
-              <p>Live on Google Meet with a volunteer tutor.</p>
-            </div>
-            <div class="how__art how__art--learn" aria-hidden="true">
-              <div class="mock mock--call">
-                <div class="mock__bar"><i></i><i></i><i></i><span>Live class</span><b class="live">Live</b></div>
-                <div class="call">
-                  <div class="call__main"><div class="board"><span class="board__line">x² + 3x = 10</span><span class="board__line board__ans">x = −5 or x = 2</span></div></div>
-                  <div class="call__tile t1"><span>A</span></div>
-                  <div class="call__tile t2"><span>M</span></div>
-                  <div class="call__tile t3"><span>J</span></div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Why we exist: the globe, the words, the numbers -->
-    <section class="reach" aria-labelledby="mission-title">
-      <div class="wrap reach__grid">
-        <div class="reach__stage">
-          <div class="globe" data-globe role="img" aria-label="A globe with Canada, the United States and China lit up, and paper planes flying between them">
-            <canvas aria-hidden="true"></canvas>
-            <div class="globe__labels" data-globe-labels aria-hidden="true"></div>
-            <p class="globe__hint" aria-hidden="true">Drag to spin</p>
-          </div>
+      <section class="faq wrap" aria-labelledby="faq-title">
+        <div class="faq__head">
+          <h2 class="big" id="faq-title" data-split>Questions.</h2>
+          <p class="faq__more" data-reveal>Something else? <a class="text-link" href="#contact">Ask us</a>.</p>
         </div>
-        <div class="reach__copy">
-          <p class="small-caps mission__k" data-reveal>Why we exist</p>
-          <h2 class="mission__text" id="mission-title" data-reveal style="--i:1">A nonprofit with one goal: <em>free tutoring for every student who needs it.</em></h2>
-          <dl class="stats">
-            <div class="stat" data-reveal style="--i:1"><dt>Students helped</dt><dd><b data-count="1000" data-suffix="+">1,000+</b></dd></div>
-            <div class="stat" data-reveal style="--i:2"><dt>Countries</dt><dd><b data-count="3">3</b><span class="stat__note">Canada, the United States and China</span></dd></div>
-            <div class="stat" data-reveal style="--i:3"><dt>Cost to families</dt><dd><b>$0</b></dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- Questions parents ask -->
-    <section class="faq" aria-labelledby="faq-title">
-      <div class="wrap faq__grid">
-        <div>
-          <h2 class="big" id="faq-title" data-reveal>Questions.</h2>
-          <p class="faq__more" data-reveal style="--i:1">Something else? <a class="text-link" href="#contact">Ask us</a>.</p>
-        </div>
-        <div class="faq__list" data-reveal style="--i:1">
+        <div class="faq__list" data-reveal>
           <details class="faq__item">
             <summary>Is it really free?</summary>
-            <p>Yes. Every class, always. PMTK is a nonprofit run by volunteers.</p>
+            <p>Yes. Every class, always. PMTK is a nonprofit run by student volunteers.</p>
           </details>
           <details class="faq__item">
             <summary>Who can join?</summary>
-            <p>Any student who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission.</p>
+            <p>Any student from kindergarten to grade 12 who wants help with English, French, math or science. A parent or guardian signs up, or the student does with their permission.</p>
           </details>
           <details class="faq__item">
             <summary>How do classes work?</summary>
@@ -207,7 +227,7 @@
           </details>
           <details class="faq__item">
             <summary>When are classes?</summary>
-            <p>Each subject has set times, most of them weekly. The <a class="text-link" href="classes.html">classes page</a> shows them in your time zone, with the spots left.</p>
+            <p>New times go up on the <a class="text-link" href="classes.html">classes page</a>, in your time zone. Nothing for your subject yet? Sign up and we'll email you when a time opens.</p>
           </details>
           <details class="faq__item">
             <summary>Do I need an account?</summary>
@@ -218,69 +238,61 @@
             <p>Student volunteers, approved by us. Want to teach? <a class="text-link" href="volunteer.html">Apply to volunteer</a>.</p>
           </details>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- End: sign up + contact -->
-    <section class="end" id="contact" aria-labelledby="end-title">
-      <div class="wrap">
-        <div class="end__top">
-          <h2 class="big" id="end-title" data-inview><span class="circled">Ready?<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M160 10 C 80 4, 12 22, 10 60 C 8 98, 90 116, 170 112 C 250 108, 292 84, 290 52 C 288 22, 230 6, 140 14"/></svg></span></h2>
-          <a class="btn btn--light" href="signup.html" data-reveal>Join a class, it's free <span class="arrow" aria-hidden="true">→</span></a>
+      <section class="hello wrap" id="contact" aria-labelledby="hello-title">
+        <div class="hello__head">
+          <h2 class="big" id="hello-title" data-split>Say hello.</h2>
+          <p class="lead" data-reveal>A question, an idea, or a way to help.</p>
+          <p data-reveal><a class="hello__mail" data-email-link href="mailto:itzkaoss408@gmail.com">itzkaoss408@gmail.com</a></p>
         </div>
-
-        <div class="end__grid">
-          <div data-reveal>
-            <span class="end__label small-caps">Or say hi</span>
-            <a class="end__mail" href="mailto:itzkaoss408@gmail.com">itzkaoss408@gmail.com</a>
-          </div>
-          <div class="form-card" data-reveal style="--i:1">
-            <form id="contact-form" data-success="#contact-success" novalidate>
-              <input type="hidden" name="_subject" value="PMTK website message">
-              <input type="hidden" name="_form" value="contact">
-              <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="c-name">Name</label>
-                  <input id="c-name" name="name" autocomplete="name" required>
-                  <span class="error">Add your name.</span>
-                </div>
-                <div class="field">
-                  <label for="c-email">Email</label>
-                  <input id="c-email" name="email" type="email" autocomplete="email" required>
-                  <span class="error">Add a valid email.</span>
-                </div>
-                <div class="field full">
-                  <label for="c-msg">Message</label>
-                  <textarea id="c-msg" name="message" required></textarea>
-                  <span class="error">Add a message.</span>
-                </div>
+        <div class="form-card" data-reveal>
+          <form id="contact-form" method="dialog" data-success="#contact-success" novalidate>
+            <input type="hidden" name="_subject" value="PMTK website message">
+            <input type="hidden" name="_form" value="contact">
+            <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name">Name</label>
+                <input id="c-name" name="name" autocomplete="name" required>
+                <span class="error">Add your name.</span>
               </div>
-              <div class="form-foot">
-                <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span>Send <span class="arrow" aria-hidden="true">→</span></button>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input id="c-email" name="email" type="email" autocomplete="email" required>
+                <span class="error">Add a valid email.</span>
               </div>
-              <p class="form-status" role="status" aria-live="polite"></p>
-            </form>
-            <div class="success" id="contact-success" hidden>
-              <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
-              <h3>Got it.</h3>
-              <p>We'll write back soon.</p>
-              <p data-mail-note hidden>Your email app opened. Press send.</p>
+              <div class="field full">
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" name="message" required></textarea>
+                <span class="error">Add a message.</span>
+              </div>
             </div>
+            <div class="form-foot">
+              <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span>Send</button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <noscript><p class="form-status">Sending needs JavaScript. Please write to <a class="text-link" href="mailto:itzkaoss408@gmail.com">itzkaoss408@gmail.com</a> instead.</p></noscript>
+          </form>
+          <div class="success" id="contact-success" hidden>
+            <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
+            <h3>Got it.</h3>
+            <p>We'll write back soon.</p>
+            <p data-mail-note hidden>Your email app opened. Press send.</p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <!-- The footer waits under the page and is uncovered as you reach the end -->
   <footer class="site-footer">
     <div class="foot">
       <div class="wrap foot__in">
-        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <p class="foot__big" aria-hidden="true"><span>P</span><span>M</span><span>T</span><span>K</span><i></i></p>
         <div class="foot__row">
-          <span>© <span data-year>2026</span> PMTK · Always free</span>
-          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></nav>
+          <span>© <span data-year>2026</span> PMTK, a student-run nonprofit</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="#about">About</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></nav>
         </div>
       </div>
     </div>

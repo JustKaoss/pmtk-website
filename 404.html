@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Page not found — PMTK</title>
+  <title>Page not found | PMTK</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#F6F1E7">
+  <meta name="theme-color" content="#CFE1F2">
   <script>
     // GitHub Pages serves this page for any missing address, at any depth.
     // Point every link back at the site's own folder so they always work.
@@ -19,27 +19,39 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="js/config.js?v=20261128b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261210b" defer></script>
-  <script src="js/main.js?v=20261210b" defer></script>
-  <script src="js/scene.js?v=20261210b" type="module"></script>
+  <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <script>(function(h){
+  h.classList.add("js");
+  /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
+  try{var q=new URLSearchParams(location.search),m=q.get("motion"),K="pmtk-motion";if(m==="1"||m==="full")localStorage.setItem(K,"full");else if(m==="0"||m==="auto")localStorage.removeItem(K);var p=localStorage.getItem(K),r=q.get("reduce")==="1"||p==="calm",full=!r&&p==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("reduce")}
+  try{if(sessionStorage.getItem("pmtk-seen"))h.classList.add("seen")}catch(e){}
+  /* the live 3D needs WebGL 2 and permission to move; otherwise the page shows pictures of it */
+  if(window.WebGL2RenderingContext&&!h.classList.contains("reduce"))h.classList.add("world");
+  setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
+  setTimeout(function(){if(!window.PMTK_WORLD)h.classList.remove("world");},9000);
+})(document.documentElement)</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","page.js?v=20261222","world/hand.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/hops.js?v=20261222","world/cups.js?v=20261222"].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+f;document.head.append(l)})</script>
+  <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
+  <script src="js/config.js?v=20261222" defer></script>
+  <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="js/motion.js?v=20261222" defer></script>
+  <script src="js/main.js?v=20261222" defer></script>
+  <script src="js/page.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+<body class="bar-first">
+  <a class="skip-link" href="#main" onclick="this.href = location.href.split('#')[0] + '#main'">Skip to content</a>
+  <header class="site-header" data-tone="light">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
       <nav aria-label="Main">
         <ul role="list">
           <li><a href="classes.html">Classes</a></li>
           <li class="hide-xs"><a href="volunteer.html">Volunteer</a></li>
-          <li class="hide-md"><a href="index.html#contact">Contact</a></li>
+          <li class="hide-md"><a href="index.html#about">About</a></li>
           <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
           <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
         </ul>
@@ -47,28 +59,28 @@
     </div>
   </header>
 
-  <!-- the flashcards from the home page drift behind the words (js/scene.js) -->
-  <div class="scene" data-scene aria-hidden="true"><canvas></canvas></div>
-
-  <main id="main" class="wrap lost">
-    <div class="page-top">
-      <p class="small-caps lost__k" data-reveal>404</p>
-      <h1 class="mega" data-reveal style="--i:1">Lost?</h1>
-    </div>
-    <p class="page-lede" data-reveal style="--i:2">This page doesn't exist. <b>The classes do.</b></p>
-    <div class="actions" data-reveal style="--i:3">
-      <a class="btn" href="classes.html">See classes <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="index.html">Home</a>
-    </div>
+  <main id="main">
+    <!-- A small 3D world with the title (cups.js, run by js/page.js); a picture of it where 3D or motion is off -->
+    <section class="top top--whole" data-top="cups" style="--floor:var(--sky)">
+      <canvas class="top__canvas" aria-hidden="true"></canvas>
+      <img class="top__still" src="assets/still/top-404.webp" width="1600" height="760" alt="" loading="lazy">
+      <div class="wrap top__in">
+        <h1 class="big">Lost? So is the&nbsp;dot.</h1>
+        <p class="lead" data-game aria-live="polite">This page doesn't exist.</p>
+        <p class="top__go"><a class="btn" href="classes.html">See classes</a><a class="btn btn--ghost" href="index.html">Home</a><button class="btn btn--ghost" type="button" data-again hidden>Play again</button></p>
+        <div class="cups" role="group" aria-label="Three cups. The dot is under one of them." hidden><button type="button" data-cup="0">Left cup</button><button type="button" data-cup="1">Middle cup</button><button type="button" data-cup="2">Right cup</button></div>
+      </div>
+    </section>
   </main>
 
+  <!-- The footer waits under the page and is uncovered as you reach the end -->
   <footer class="site-footer">
     <div class="foot">
       <div class="wrap foot__in">
-        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <p class="foot__big" aria-hidden="true"><span>P</span><span>M</span><span>T</span><span>K</span><i></i></p>
         <div class="foot__row">
-          <span>© <span data-year>2026</span> PMTK · Always free</span>
-          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+          <span>© <span data-year>2026</span> PMTK, a student-run nonprofit</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="index.html#about">About</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
         </div>
       </div>
     </div>

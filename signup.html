@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Join a class — PMTK free group classes</title>
+  <title>Join a class | PMTK</title>
   <meta name="description" content="Sign up for a free online PMTK class in English, French, math or science. Pick a subject and a time. Takes about two minutes.">
-  <meta name="theme-color" content="#F6F1E7">
+  <meta name="theme-color" content="#F2B33D">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Join a class — PMTK">
+  <meta property="og:title" content="Join a class | PMTK">
   <meta property="og:description" content="Free online small-group classes. Two minutes to save your spot.">
-  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=2">
+  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PMTK: free tutoring for every student. 1,000+ students in Canada, the United States and China.">
+  <meta property="og:image:alt" content="Free tutoring for every student, in solid letters, with the PMTK dot as the full stop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://justkaoss.github.io/pmtk-website/signup.html">
   <meta property="og:url" content="https://justkaoss.github.io/pmtk-website/signup.html">
@@ -24,29 +24,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/config.js?v=20261128b" defer></script>
-  <script src="js/classes.js?v=20261210b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261210b" defer></script>
-  <script src="js/main.js?v=20261210b" defer></script>
-  <script src="js/signup-gate.js?v=20261128d" type="module"></script>
+  <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <script>(function(h){
+  h.classList.add("js");
+  /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
+  try{var q=new URLSearchParams(location.search),m=q.get("motion"),K="pmtk-motion";if(m==="1"||m==="full")localStorage.setItem(K,"full");else if(m==="0"||m==="auto")localStorage.removeItem(K);var p=localStorage.getItem(K),r=q.get("reduce")==="1"||p==="calm",full=!r&&p==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("reduce")}
+  try{if(sessionStorage.getItem("pmtk-seen"))h.classList.add("seen")}catch(e){}
+  /* the live 3D needs WebGL 2 and permission to move; otherwise the page shows pictures of it */
+  if(window.WebGL2RenderingContext&&!h.classList.contains("reduce"))h.classList.add("world");
+  setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
+  setTimeout(function(){if(!window.PMTK_WORLD)h.classList.remove("world");},9000);
+})(document.documentElement)</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","page.js?v=20261222","world/hand.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/glyphs.js?v=20261222","world/hops.js?v=20261222","world/steps.js?v=20261222"].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+f;document.head.append(l)})</script>
+  <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
+  <script src="js/config.js?v=20261222" defer></script>
+  <script src="js/classes.js?v=20261222" defer></script>
+  <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="js/motion.js?v=20261222" defer></script>
+  <script src="js/main.js?v=20261222" defer></script>
+  <script src="js/signup-gate.js?v=20261222" type="module" onerror="window.PMTK_BLOCKED = 1; window.PMTK_NO_SIGNIN && PMTK_NO_SIGNIN()"></script>
+  <script src="js/page.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-tone="light">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
       <nav aria-label="Main">
         <ul role="list">
           <li><a href="classes.html">Classes</a></li>
           <li class="hide-xs"><a href="volunteer.html">Volunteer</a></li>
-          <li class="hide-md"><a href="index.html#contact">Contact</a></li>
+          <li class="hide-md"><a href="index.html#about">About</a></li>
           <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
           <li><a class="btn btn--sm" href="signup.html" aria-current="page"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
         </ul>
@@ -54,230 +66,231 @@
     </div>
   </header>
 
-  <main id="main" class="wrap has-side">
-    <div class="page-top page-top--split">
-      <h1 class="mega" data-reveal>Join a class.</h1>
-      <div class="page-top__aside">
-        <p class="page-lede" data-reveal style="--i:1">A free account, then a subject and a time. About two minutes, for a parent or guardian.</p>
-        <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 4</p>
+  <main id="main">
+    <!-- A small 3D world with the title (steps.js, run by js/page.js); a picture of it where 3D or motion is off -->
+    <script>try { if (localStorage.getItem("pmtk-account")) document.documentElement.classList.add("docked"); } catch (e) {}</script><!-- signed in last time: the form is up next, so the books stand beside it (js/signup-gate.js decides) -->
+    <section class="top" data-top="steps" style="--floor:var(--gold)">
+      <canvas class="top__canvas" aria-hidden="true"></canvas>
+      <img class="top__still" src="assets/still/top-signup.webp" width="1000" height="800" alt="" loading="lazy">
+      <div class="wrap top__in">
+        <h1 class="mega">Join a&nbsp;class.</h1>
+        <p class="lead">A subject, a time, and you're in. Two minutes, free.</p>
       </div>
-    </div>
+    </section>
 
-    <dl class="facts facts--wide" data-facts>
-      <div><dt>Price</dt><dd>Free, always</dd></div>
-      <div><dt>Takes</dt><dd>About two minutes</dd></div>
-      <div><dt>Link</dt><dd>By email, before class</dd></div>
-      <div><dt>Who</dt><dd>Parent or guardian</dd></div>
-    </dl>
-
-    <!-- A free account comes first (js/signup-gate.js), so families can follow their classes in My classes. -->
-    <div class="form-card gate" data-gate data-reveal style="--i:1">
-      <p class="class-empty class-loading" data-gate-state="loading">Checking your account…</p>
-      <div class="gate__in" data-gate-state="out" hidden>
-        <span class="gate__step small-caps">Before you start</span>
-        <h2>First, a free account.</h2>
-        <p class="gate__why">It takes a few seconds. Your account is how you see your classes, times and spot status in <b>My classes</b>, and it fills in your details for you.</p>
-        <p class="acct-note email-tip"><b>Use a personal email</b> (like Gmail), not a school one. School email systems often block our emails, so you could miss your class details and Google Meet link.</p>
-        <button class="btn btn--ghost btn--google" type="button" data-gate-google>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
-          Continue with Google
-        </button>
-        <p class="acct__or"><span>or</span></p>
-        <a class="btn btn--block" href="account.html?mode=up" data-gate-to>Use my email <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="gate__small">Already have an account? <a class="text-link" href="account.html" data-gate-to>Sign in</a></p>
-        <p class="form-status" role="status" aria-live="polite" data-gate-status></p>
-      </div>
-      <div class="gate__in" data-gate-state="verify" hidden>
-        <h2>Check your email.</h2>
-        <p class="gate__why">We sent a link to <b data-gate-email-addr></b>. Click it, then come back to this page. Check spam if it's not there.</p>
-        <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss this link and your class details. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
-        <button class="btn btn--block" type="button" data-gate-recheck><span class="spinner" aria-hidden="true"></span>I clicked the link</button>
-        <p class="form-status" role="status" aria-live="polite" data-gate-verify-status></p>
-        <p class="gate__small">Wrong email? <button class="link-btn" type="button" data-gate-signout>Sign out</button></p>
-      </div>
-      <div class="gate__in" data-gate-state="error" hidden>
-        <h2>Can't reach sign-in.</h2>
-        <p class="gate__why">Check your internet connection, then refresh this page. Still stuck? <a class="text-link" href="index.html#contact">Send us a message</a>.</p>
-      </div>
-    </div>
-
-    <aside class="side" data-reveal style="--i:2" aria-label="What happens next">
-      <p class="small-caps side__k">What happens next</p>
-      <ol>
-        <li><b>Make a free account.</b> A few seconds, with Google or your email.</li>
-        <li><b>Pick a subject and a time.</b> Every class time is shown in your own time zone.</li>
-        <li><b>We email you the Google Meet link</b> before your first class. It's in My classes too.</li>
-      </ol>
-      <p class="side__note">Free, always.</p>
-    </aside>
-
-    <div class="signup" data-reveal style="--i:1" data-signup-body hidden>
-      <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
-      <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss your class details and Google Meet link. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
-      <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li><li></li></ol>
-      <div class="form-card">
-        <form id="signup-form" data-steps data-success="#signup-success" data-account-form data-email-field="contact_email" data-name-field="contact_name" novalidate>
-          <input type="hidden" name="_subject" value="Class sign-up">
-          <input type="hidden" name="_form" value="class">
-          <input type="hidden" name="time_zone" value="">
-          <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-
-          <!-- 1 · subject + what they need -->
-          <div class="panel">
-            <h2>What subject?</h2>
-            <fieldset class="fieldset">
-              <legend class="visually-hidden">Subject</legend>
-              <div class="picks" data-subject-picker></div>
-              <span class="error">Pick a subject.</span>
-            </fieldset>
-            <div class="field">
-              <label for="s-help">What do they need help with?</label>
-              <textarea id="s-help" name="help_with" maxlength="1000" required placeholder="e.g. Fractions, essay writing, or getting ready for a test."></textarea>
-              <span class="error">Tell us what they need help with, so we can plan the class.</span>
-            </div>
-            <div class="panel__nav"><button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button></div>
+    <div class="sheet" data-sheet>
+      <div class="wrap">
+        <div class="has-side">
+        <div class="form-card gate" data-gate data-reveal>
+          <p class="class-empty class-loading" data-gate-state="loading">Checking your account…<noscript> This part needs JavaScript.</noscript></p>
+          <div class="gate__in" data-gate-state="out" hidden>
+            <span class="gate__step">Before you start</span>
+            <h2>First, a free account.</h2>
+            <p class="gate__why">It takes a few seconds, and it's where you see your classes and the Google Meet link.</p>
+            <p class="acct-note email-tip"><b>Use a personal email</b> (like Gmail). School systems often block our emails.</p>
+            <button class="btn btn--ghost btn--google" type="button" data-gate-google>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+              Continue with Google
+            </button>
+            <p class="acct__or"><span>or</span></p>
+            <a class="btn btn--block" href="account.html?mode=up" data-gate-to>Use my email</a>
+            <p class="gate__small">Already have an account? <a class="text-link" href="account.html" data-gate-to>Sign in</a></p>
+            <p class="form-status" role="status" aria-live="polite" data-gate-status></p>
           </div>
-
-          <!-- 2 · time -->
-          <div class="panel" hidden>
-            <h2>Pick a time</h2>
-            <p class="tz-note">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
-            <fieldset class="fieldset">
-              <legend class="visually-hidden">Class time for <span data-chosen-subject>this subject</span></legend>
-              <div class="picks picks--times" data-time-picker>
-                <p class="class-empty">Pick a subject first.</p>
-              </div>
-              <span class="error">Pick a time, or "None of these times work".</span>
-            </fieldset>
-            <p class="meet-note"><b>Classes are live on Google Meet.</b> We email you the Google Meet link before your first class, and you'll find it in My classes too. You join from any device, signed in to a Google account (a parent's is fine). Use the same Google account you sign up with and you go straight in.</p>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
+          <div class="gate__in" data-gate-state="verify" hidden>
+            <h2>Check your email.</h2>
+            <p class="gate__why">We sent a link to <b data-gate-email-addr></b>. Click it, then come back to this page. Check spam if it's not there.</p>
+            <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School systems often block our emails. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal one (like Gmail).</p>
+            <button class="btn btn--block" type="button" data-gate-recheck><span class="spinner" aria-hidden="true"></span>I clicked the link</button>
+            <p class="form-status" role="status" aria-live="polite" data-gate-verify-status></p>
+            <p class="gate__small">Wrong email? <button class="link-btn" type="button" data-gate-signout>Sign out</button></p>
           </div>
-
-          <!-- 3 · student -->
-          <div class="panel" hidden>
-            <h2>About the student</h2>
-            <div class="form-grid">
-              <div class="field">
-                <label for="s-name">Student's name</label>
-                <input id="s-name" name="student_name" autocomplete="off" required>
-                <span class="error">Add the student's name.</span>
-              </div>
-              <div class="field">
-                <label for="s-grade">Grade</label>
-                <select id="s-grade" name="grade" required>
-                  <option value="">Choose</option>
-                  <option>K</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
-                </select>
-                <span class="error">Pick a grade.</span>
-              </div>
-              <div class="field full">
-                <label for="s-school">School <span class="opt">(optional)</span></label>
-                <input id="s-school" name="school" autocomplete="off">
-              </div>
-            </div>
-            <fieldset class="fieldset">
-              <legend>How confident are they in this subject?</legend>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="level" value="Just starting" required><span>Just starting</span></label>
-                <label class="chip"><input type="radio" name="level" value="Getting there" required><span>Getting there</span></label>
-                <label class="chip"><input type="radio" name="level" value="Pretty confident" required><span>Pretty confident</span></label>
-              </div>
-              <span class="error">Pick one.</span>
-            </fieldset>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
+          <div class="gate__in" data-gate-state="error" hidden>
+            <h2>Can't reach sign-in.</h2>
+            <p class="gate__why">Check your internet connection, then refresh this page. Still stuck? <a class="text-link" href="index.html#contact">Send us a message</a>.</p>
           </div>
-
-          <!-- 4 · parent / guardian -->
-          <div class="panel" hidden>
-            <h2>Parent or guardian</h2>
-            <p class="acct-note">Class emails go to your account email, so the class shows up in My classes.</p>
-            <div class="form-grid">
-              <div class="field">
-                <label for="s-cname">Name</label>
-                <input id="s-cname" name="contact_name" autocomplete="name" required>
-                <span class="error">Add a name.</span>
-              </div>
-              <div class="field">
-                <label for="s-cemail">Email</label>
-                <input id="s-cemail" name="contact_email" type="email" autocomplete="email" readonly required>
-                <span class="error">Add a valid email. We send class details here.</span>
-              </div>
-              <div class="field">
-                <label for="s-cphone">Phone <span class="opt">(optional)</span></label>
-                <input id="s-cphone" name="contact_phone" type="tel" autocomplete="tel">
-              </div>
-              <div class="field">
-                <label for="s-heard">How did you hear about us? <span class="opt">(optional)</span></label>
-                <select id="s-heard" name="heard_about">
-                  <option value="">Choose</option>
-                  <option>Friend or family</option>
-                  <option>School or teacher</option>
-                  <option>Social media</option>
-                  <option>Search</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label class="check"><input type="checkbox" name="parent_ok" value="Yes" required> <span>I'm the student's parent or guardian, or they know about this sign-up, and PMTK may email us about the class.</span></label>
-                <span class="error">Please confirm.</span>
-              </div>
-            </div>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="button" data-next>Review <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
-          </div>
-
-          <!-- review -->
-          <div class="panel" hidden>
-            <h2>Look right?</h2>
-            <p class="waitlist-note" data-if-waitlist hidden>This time is full right now, so you'll go on the <b>waitlist</b>. We'll email you as soon as a spot opens.</p>
-            <p class="waitlist-note" data-if-none hidden>No time picked yet. We'll save your sign-up and email you when a time opens.</p>
-            <dl class="review"></dl>
-            <p class="meet-note"><b>Classes are live on Google Meet.</b> We email you the Google Meet link before your first class, and you'll find it in My classes too. You join from any device, signed in to a Google account (a parent's is fine). Use the same Google account you sign up with and you go straight in.</p>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span data-if-open>Save my spot</span><span data-if-waitlist hidden>Join the waitlist</span><span data-if-none hidden>Send sign-up</span> <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-
-        <div class="success" id="signup-success" hidden>
-          <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
-          <h2><span data-if-open>You're in.</span><span data-if-waitlist hidden>You're on the waitlist.</span><span data-if-none hidden>Got it.</span></h2>
-          <p data-if-open>We saved a spot in <b data-chosen-class>your class</b>. First class: <b data-chosen-first></b>.</p>
-          <p data-if-open>Classes are on Google Meet. We'll check your sign-up, then email you the Google Meet link before the first class.</p>
-          <p data-if-waitlist hidden><b data-chosen-class>That time</b> is full, so we'll email you the moment a spot opens.</p>
-          <p data-if-none hidden>We'll email you as soon as a <b data-chosen-subject>class</b> class time opens.</p>
-          <button class="btn" type="button" data-add-calendar hidden>Add to calendar</button>
-          <p data-mail-note hidden>Your email app opened. Press send.</p>
-          <p>Follow it anytime in <a class="text-link" href="account.html">My classes</a>.</p>
-          <a class="btn btn--ghost" href="classes.html">See the schedule</a>
         </div>
+
+        <aside class="side" data-reveal style="--i:1" aria-label="What happens next">
+          <p class="side__k">What happens next</p>
+          <ol>
+          <li><b>Make a free account.</b> A few seconds, with Google or your email.</li>
+          <li><b>Pick a subject and a time.</b> Every class is shown in your own time zone.</li>
+          <li><b>Get the Google Meet link.</b> We email it before the first class.</li>
+          </ol>
+        </aside>
+
+        <div class="signup" data-signup-body hidden>
+          <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b>&nbsp;· <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
+          <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School systems often block our emails. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal one (like Gmail).</p>
+          <div class="signup__bar"><ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li><li></li></ol><p class="step-count" aria-live="polite">1 / 4</p></div>
+          <div class="form-card">
+            <form id="signup-form" method="dialog" data-steps data-success="#signup-success" data-account-form data-email-field="contact_email" data-name-field="contact_name" novalidate>
+              <input type="hidden" name="_subject" value="Class sign-up">
+              <input type="hidden" name="_form" value="class">
+              <input type="hidden" name="time_zone" value="">
+              <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+              <!-- 1 · subject + what they need -->
+              <div class="panel">
+                <h2>What subject?</h2>
+                <fieldset class="fieldset">
+                  <legend class="visually-hidden">Subject</legend>
+                  <div class="picks" data-subject-picker></div>
+                  <span class="error">Pick a subject.</span>
+                </fieldset>
+                <div class="field">
+                  <label for="s-help">What do they need help with?</label>
+                  <textarea id="s-help" name="help_with" maxlength="1000" required placeholder="e.g. Fractions, essay writing, or getting ready for a test."></textarea>
+                  <span class="error">Tell us what they need help with, so we can plan the class.</span>
+                </div>
+                <div class="panel__nav"><button class="btn" type="button" data-next>Next</button></div>
+              </div>
+
+              <!-- 2 · time -->
+              <div class="panel" hidden>
+                <h2>Pick a time</h2>
+                <p class="tz-note">Times are in your time zone: <b data-tz-name>your local time</b>.</p>
+                <fieldset class="fieldset">
+                  <legend class="visually-hidden">Class time for <span data-chosen-subject>this subject</span></legend>
+                  <div class="picks picks--times" data-time-picker>
+                    <p class="class-empty">Pick a subject first.</p>
+                  </div>
+                  <span class="error">Pick a time, or "None of these times work".</span>
+                </fieldset>
+                <p class="meet-note"><b>Classes are live on Google Meet.</b> We email you the Google Meet link before your first class, and you'll find it in My classes too. You join from any device, signed in to a Google account (a parent's is fine). Use the same Google account you sign up with and you go straight in.</p>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="button" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 3 · student -->
+              <div class="panel" hidden>
+                <h2>About the student</h2>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="s-name">Student's name</label>
+                    <input id="s-name" name="student_name" autocomplete="off" required>
+                    <span class="error">Add the student's name.</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-grade">Grade</label>
+                    <select id="s-grade" name="grade" required>
+                      <option value="">Choose</option>
+                      <option>K</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+                    </select>
+                    <span class="error">Pick a grade.</span>
+                  </div>
+                  <div class="field full">
+                    <label for="s-school">School <span class="opt">(optional)</span></label>
+                    <input id="s-school" name="school" autocomplete="off">
+                  </div>
+                </div>
+                <fieldset class="fieldset">
+                  <legend>How confident are they in this subject?</legend>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="level" value="Just starting" required><span>Just starting</span></label>
+                    <label class="chip"><input type="radio" name="level" value="Getting there" required><span>Getting there</span></label>
+                    <label class="chip"><input type="radio" name="level" value="Pretty confident" required><span>Pretty confident</span></label>
+                  </div>
+                  <span class="error">Pick one.</span>
+                </fieldset>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="button" data-next>Next</button>
+                </div>
+              </div>
+
+              <!-- 4 · parent / guardian -->
+              <div class="panel" hidden>
+                <h2>Parent or guardian</h2>
+                <p class="acct-note">Class emails go to your account email, so the class shows up in My classes.</p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="s-cname">Name</label>
+                    <input id="s-cname" name="contact_name" autocomplete="name" required>
+                    <span class="error">Add a name.</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-cemail">Email</label>
+                    <input id="s-cemail" name="contact_email" type="email" autocomplete="email" readonly required>
+                    <span class="error">Add a valid email. We send class details here.</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-cphone">Phone <span class="opt">(optional)</span></label>
+                    <input id="s-cphone" name="contact_phone" type="tel" autocomplete="tel">
+                  </div>
+                  <div class="field">
+                    <label for="s-heard">How did you hear about us? <span class="opt">(optional)</span></label>
+                    <select id="s-heard" name="heard_about">
+                      <option value="">Choose</option>
+                      <option>Friend or family</option>
+                      <option>School or teacher</option>
+                      <option>Social media</option>
+                      <option>Search</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label class="check"><input type="checkbox" name="parent_ok" value="Yes" required> <span>I'm the student's parent or guardian, or I have their permission to sign up, and PMTK may email us about the class.</span></label>
+                    <span class="error">Please confirm.</span>
+                  </div>
+                </div>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="button" data-next>Review</button>
+                </div>
+              </div>
+
+              <!-- review -->
+              <div class="panel" hidden>
+                <h2>Look right?</h2>
+                <p class="waitlist-note" data-if-waitlist hidden>This time is full right now, so you'll go on the <b>waitlist</b>. We'll email you as soon as a spot opens.</p>
+                <p class="waitlist-note" data-if-none hidden>No time picked yet. We'll save your sign-up and email you when a time opens.</p>
+                <dl class="review"></dl>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span><span data-if-open>Save my spot</span><span data-if-waitlist hidden>Join the waitlist</span><span data-if-none hidden>Send sign-up</span></button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+
+            <div class="success" id="signup-success" hidden>
+              <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
+              <h2><span data-if-open>You're in.</span><span data-if-waitlist hidden>You're on the waitlist.</span><span data-if-none hidden>Got it.</span></h2>
+              <p data-if-open>We saved a spot in <b data-chosen-class>your class</b>.<span data-if-first> First class: <b data-chosen-first></b>.</span></p>
+              <p data-if-open>Classes are on Google Meet. We'll check your sign-up, then email you the Google Meet link before the first class.</p>
+              <p data-if-waitlist hidden><b data-chosen-class>That time</b> is full, so we'll email you the moment a spot opens.</p>
+              <p data-if-none hidden>We'll email you as soon as a time opens for <b data-chosen-subject>your class</b>.</p>
+              <button class="btn" type="button" data-add-calendar hidden>Add to calendar</button>
+              <p data-mail-note hidden>Your email app opened. Press send.</p>
+              <p>Follow it anytime in <a class="text-link" href="account.html">My classes</a>.</p>
+              <a class="btn btn--ghost" href="classes.html">See the schedule</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock" data-dock aria-hidden="true"><img src="assets/still/top-signup.webp" width="1000" height="800" alt="" loading="lazy"></div>
+        </div>
+
+        <section class="ask" aria-labelledby="ask-title">
+          <h2 class="big" id="ask-title" data-split>Questions?</h2>
+          <a class="btn" href="index.html#contact" data-reveal>Message us</a>
+        </section>
       </div>
     </div>
   </main>
 
-  <section class="end end--short" aria-labelledby="end-title">
-    <div class="wrap end__top">
-      <h2 class="big" id="end-title" data-reveal>Questions? <em>Just ask.</em></h2>
-      <a class="btn btn--light" href="index.html#contact" data-reveal>Message us <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <!-- The footer waits under the page and is uncovered as you reach the end -->
   <footer class="site-footer">
     <div class="foot">
       <div class="wrap foot__in">
-        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <p class="foot__big" aria-hidden="true"><span>P</span><span>M</span><span>T</span><span>K</span><i></i></p>
         <div class="foot__row">
-          <span>© <span data-year>2026</span> PMTK · Always free</span>
-          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+          <span>© <span data-year>2026</span> PMTK, a student-run nonprofit</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="index.html#about">About</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
         </div>
       </div>
     </div>

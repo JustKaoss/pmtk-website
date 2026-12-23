@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Volunteer — PMTK free tutoring</title>
-  <meta name="description" content="Teach with PMTK. Free online tutoring run by student volunteers. Apply in about three minutes.">
-  <meta name="theme-color" content="#F6F1E7">
+  <title>Volunteer | PMTK</title>
+  <meta name="description" content="Teach with PMTK, a student-run nonprofit. Free online tutoring by student volunteers. Apply in about three minutes.">
+  <meta name="theme-color" content="#7A4BD6">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Volunteer with PMTK">
-  <meta property="og:description" content="Teach for free, earn signed volunteer hours.">
-  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=2">
+  <meta property="og:description" content="Teach for free, earn verified volunteer hours.">
+  <meta property="og:image" content="https://justkaoss.github.io/pmtk-website/assets/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PMTK: free tutoring for every student. 1,000+ students in Canada, the United States and China.">
+  <meta property="og:image:alt" content="Free tutoring for every student, in solid letters, with the PMTK dot as the full stop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://justkaoss.github.io/pmtk-website/volunteer.html">
   <meta property="og:url" content="https://justkaoss.github.io/pmtk-website/volunteer.html">
@@ -22,30 +22,42 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
-  <script>document.documentElement.classList.add("js")</script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/config.js?v=20261128b" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="js/motion.js?v=20261210b" defer></script>
-  <script src="js/main.js?v=20261210b" defer></script>
-  <script src="js/signup-gate.js?v=20261128d" type="module"></script>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <script>setTimeout(function(){var l=document.getElementById("fonts");if(l&&!l.sheet){l.media="print";l.onload=function(){l.media="all"}}},2500)</script><!-- if Google's fonts hang, the page doesn't wait for them -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261222">
+  <script>(function(h){
+  h.classList.add("js");
+  /* motion: ?motion=1 or the footer's switch is remembered on this browser ("full" or "calm"), ?motion=0 forgets it, ?reduce=1 shows the calm version once */
+  try{var q=new URLSearchParams(location.search),m=q.get("motion"),K="pmtk-motion";if(m==="1"||m==="full")localStorage.setItem(K,"full");else if(m==="0"||m==="auto")localStorage.removeItem(K);var p=localStorage.getItem(K),r=q.get("reduce")==="1"||p==="calm",full=!r&&p==="full";if(full)h.classList.add("motion-full");var mq=matchMedia("(prefers-reduced-motion: reduce)"),set=function(){h.classList.toggle("reduce",r||(mq.matches&&!full))};set();mq.addEventListener("change",set)}catch(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("reduce")}
+  try{if(sessionStorage.getItem("pmtk-seen"))h.classList.add("seen")}catch(e){}
+  /* the live 3D needs WebGL 2 and permission to move; otherwise the page shows pictures of it */
+  if(window.WebGL2RenderingContext&&!h.classList.contains("reduce"))h.classList.add("world");
+  setTimeout(function(){if(!window.PMTK_MOTION)h.classList.add("no-motion");},4000);
+  setTimeout(function(){if(!window.PMTK_WORLD)h.classList.remove("world");},9000);
+})(document.documentElement)</script>
+  <script>if(document.documentElement.classList.contains("world"))["vendor/three.module.min.js?v=0.170.0","page.js?v=20261222","world/hand.js?v=20261222","world/gl.js?v=20261222","world/shapes.js?v=20261222","world/hops.js?v=20261222","world/award.js?v=20261222"].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="js/"+f;document.head.append(l)})</script>
+  <script src="js/vendor/lenis.min.js?v=1.1.13" defer></script>
+  <script src="js/config.js?v=20261222" defer></script>
+  <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="js/motion.js?v=20261222" defer></script>
+  <script src="js/main.js?v=20261222" defer></script>
+  <script src="js/signup-gate.js?v=20261222" type="module" onerror="window.PMTK_BLOCKED = 1; window.PMTK_NO_SIGNIN && PMTK_NO_SIGNIN()"></script>
+  <script src="js/page.js?v=20261222" type="module" onerror="document.documentElement.classList.remove('world')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-tone="dark">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="PMTK home">PMTK<i aria-hidden="true"></i></a>
       <nav aria-label="Main">
         <ul role="list">
           <li><a href="classes.html">Classes</a></li>
           <li class="hide-xs"><a href="volunteer.html" aria-current="page">Volunteer</a></li>
-          <li class="hide-md"><a href="index.html#contact">Contact</a></li>
+          <li class="hide-md"><a href="index.html#about">About</a></li>
           <li><a class="nav-account" href="account.html" data-account-link><span class="nav-account__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><b></b></span><span class="nav-account__text">Sign in</span></a></li>
           <li><a class="btn btn--sm" href="signup.html"><span>Join<span class="hide-xxs"> a class</span></span></a></li>
         </ul>
@@ -53,235 +65,223 @@
     </div>
   </header>
 
-  <main id="main" class="wrap has-side">
-    <div class="page-top page-top--split">
-      <h1 class="mega" data-reveal>Teach with us.</h1>
-      <div class="page-top__aside">
-        <p class="page-lede" data-reveal style="--i:1">Tutor a small class live on Google Meet, one or two hours a week. Every hour is logged and signed off.</p>
-        <p class="step-count small-caps" aria-live="polite" data-reveal data-signup-body hidden>1 / 3</p>
+  <main id="main">
+    <!-- A small 3D world with the title (award.js, run by js/page.js); a picture of it where 3D or motion is off -->
+    <section class="top on-dark" data-top="award" style="--floor:var(--purple)">
+      <canvas class="top__canvas" aria-hidden="true"></canvas>
+      <img class="top__still" src="assets/still/top-volunteer.webp" width="1000" height="800" alt="" loading="lazy">
+      <div class="wrap top__in">
+        <h1 class="mega">Teach with&nbsp;us.</h1>
+        <p class="lead">One or two hours a week, from home, for at least 12&nbsp;weeks.</p>
+        <p><a class="btn btn--light" href="#apply">Apply</a></p>
       </div>
-    </div>
+    </section>
 
-    <dl class="facts facts--wide" data-facts>
-      <div><dt>Time</dt><dd>1–2 hours a week</dd></div>
-      <div><dt>Where</dt><dd>Google Meet, from home</dd></div>
-      <div><dt>Hours</dt><dd>Logged and signed off</dd></div>
-      <div><dt>Plan</dt><dd>Lesson plans provided</dd></div>
-    </dl>
+    <div class="sheet" data-sheet>
+      <div class="wrap">
+        <ul class="trio" role="list">
+          <li data-reveal style="--c:var(--green)"><h2>Real teaching.</h2><p>Your own small class, with a lesson plan to lean on.</p></li>
+          <li data-reveal style="--c:var(--gold);--i:1"><h2>Verified hours.</h2><p>Every class you teach is checked and logged. Download your certificate from your account.</p></li>
+          <li data-reveal style="--c:var(--blue);--i:2"><h2>Flexible.</h2><p>Tell us the subjects and days that work. We fit the class around you.</p></li>
+        </ul>
 
-    <!-- Why it's worth it -->
-    <ul class="perks" role="list">
-      <li class="perk" data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 34 L24 10 L40 34 Z"/><path pathLength="1" d="M16 34 L24 22 L32 34"/></svg>
-        <h3>Real teaching.</h3>
-        <p>Your own small class, every week, with a lesson plan to lean on.</p>
-      </li>
-      <li class="perk" data-reveal style="--i:1">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="16"/><path pathLength="1" d="M24 13 V24 L31 28"/></svg>
-        <h3>Signed hours.</h3>
-        <p>Every class you teach is logged. Download a signed certificate from your account.</p>
-      </li>
-      <li class="perk" data-reveal style="--i:2">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M8 16 H40 V34 H8 Z"/><path pathLength="1" d="M8 16 L24 27 L40 16"/></svg>
-        <h3>Flexible.</h3>
-        <p>Tell us the subjects and days that work. We fit the class around you.</p>
-      </li>
-    </ul>
-
-    <!-- A free account comes first (js/signup-gate.js), so approved volunteers can see their classes. -->
-    <div class="form-card gate" data-gate data-reveal style="--i:1">
-      <p class="class-empty class-loading" data-gate-state="loading">Checking your account…</p>
-      <div class="gate__in" data-gate-state="out" hidden>
-        <span class="gate__step small-caps">Before you start</span>
-        <h2>First, a free account.</h2>
-        <p class="gate__why">It takes a few seconds. Once you're approved, your account is where you see the classes you teach, your students, the lesson plan and the Google Meet link.</p>
-        <p class="acct-note email-tip"><b>Use a personal email</b> (like Gmail), not a school one. School email systems often block our emails, so you could miss our emails about your application and classes.</p>
-        <button class="btn btn--ghost btn--google" type="button" data-gate-google>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
-          Continue with Google
-        </button>
-        <p class="acct__or"><span>or</span></p>
-        <a class="btn btn--block" href="account.html?mode=up" data-gate-to>Use my email <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="gate__small">Already have an account? <a class="text-link" href="account.html" data-gate-to>Sign in</a></p>
-        <p class="form-status" role="status" aria-live="polite" data-gate-status></p>
-      </div>
-      <div class="gate__in" data-gate-state="verify" hidden>
-        <h2>Check your email.</h2>
-        <p class="gate__why">We sent a link to <b data-gate-email-addr></b>. Click it, then come back to this page. Check spam if it's not there.</p>
-        <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss this link and our emails about your classes. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
-        <button class="btn btn--block" type="button" data-gate-recheck><span class="spinner" aria-hidden="true"></span>I clicked the link</button>
-        <p class="form-status" role="status" aria-live="polite" data-gate-verify-status></p>
-        <p class="gate__small">Wrong email? <button class="link-btn" type="button" data-gate-signout>Sign out</button></p>
-      </div>
-      <!-- Already applied (js/signup-gate.js asks the sheet): their status instead of a second application. -->
-      <div class="gate__in" data-gate-state="applied" hidden>
-        <span class="gate__step small-caps" data-applied-step>Your application</span>
-        <h2 data-applied-title>We got your application.</h2>
-        <p class="gate__why" data-applied-why>We're reviewing it and will email you.</p>
-        <a class="btn btn--block" href="account.html">Go to my account <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="gate__small">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
-        <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss our emails about your classes. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
-        <p class="gate__small">Need to change something? <button class="link-btn" type="button" data-gate-reapply>Send a new application</button></p>
-      </div>
-      <div class="gate__in" data-gate-state="error" hidden>
-        <h2>Can't reach sign-in.</h2>
-        <p class="gate__why">Check your internet connection, then refresh this page. Still stuck? <a class="text-link" href="index.html#contact">Send us a message</a>.</p>
-      </div>
-    </div>
-
-    <aside class="side" data-reveal style="--i:2" aria-label="What happens next">
-      <p class="small-caps side__k">What happens next</p>
-      <ol>
-        <li><b>Make a free account.</b> A few seconds, with Google or your email.</li>
-        <li><b>Tell us what you can teach</b> and when. About three minutes.</li>
-        <li><b>We review it and email you.</b> Once you're approved, your account shows your classes, students and lesson plan.</li>
-      </ol>
-      <p class="side__note">Every hour counts as volunteer hours.</p>
-    </aside>
-
-    <div class="signup" data-reveal style="--i:1" data-signup-body hidden>
-      <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b> · <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
-      <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School email systems often block our emails, so you could miss our emails about your application and classes. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal email (like Gmail) instead.</p>
-      <ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li></ol>
-      <div class="form-card">
-        <form id="volunteer-form" data-steps data-success="#volunteer-success" data-account-form data-check-volunteer data-email-field="email" data-name-field="name" novalidate>
-          <input type="hidden" name="_subject" value="New volunteer application">
-          <input type="hidden" name="_form" value="volunteer">
-          <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-
-          <div class="panel">
-            <h2>About you</h2>
-            <div class="form-grid">
-              <div class="field">
-                <label for="v-name">Full name</label>
-                <input id="v-name" name="name" autocomplete="name" required>
-                <span class="error">Add your name.</span>
-              </div>
-              <div class="field">
-                <label for="v-email">Email</label>
-                <input id="v-email" name="email" type="email" autocomplete="email" readonly required>
-                <span class="error">Add a valid email.</span>
-              </div>
-              <div class="field">
-                <label for="v-school">School</label>
-                <input id="v-school" name="school" autocomplete="organization" required>
-                <span class="error">Add your school.</span>
-              </div>
-              <div class="field">
-                <label for="v-grade">Grade</label>
-                <select id="v-grade" name="grade" required>
-                  <option value="">Choose</option>
-                  <option>9</option><option>10</option><option>11</option><option>12</option><option>CEGEP / college</option><option>University</option><option>Other</option>
-                </select>
-                <span class="error">Pick one.</span>
-              </div>
-            </div>
-            <div class="panel__nav"><button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button></div>
+        <!-- A free account comes first (js/signup-gate.js), so approved volunteers can see their classes. -->
+        <section class="block has-side" id="apply" aria-label="Apply">
+        <div class="form-card gate" data-gate data-reveal>
+          <p class="class-empty class-loading" data-gate-state="loading">Checking your account…<noscript> This part needs JavaScript.</noscript></p>
+          <div class="gate__in" data-gate-state="out" hidden>
+            <span class="gate__step">Before you start</span>
+            <h2>First, a free account.</h2>
+            <p class="gate__why">It takes a few seconds. Once you're approved, it's where you see your class, your students and the lesson plan.</p>
+            <p class="acct-note email-tip"><b>Use a personal email</b> (like Gmail). School systems often block our emails.</p>
+            <button class="btn btn--ghost btn--google" type="button" data-gate-google>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+              Continue with Google
+            </button>
+            <p class="acct__or"><span>or</span></p>
+            <a class="btn btn--block" href="account.html?mode=up" data-gate-to>Use my email</a>
+            <p class="gate__small">Already have an account? <a class="text-link" href="account.html" data-gate-to>Sign in</a></p>
+            <p class="form-status" role="status" aria-live="polite" data-gate-status></p>
           </div>
-
-          <div class="panel" hidden>
-            <h2>What you can teach</h2>
-            <fieldset class="fieldset" data-require-one>
-              <legend>Subjects</legend>
-              <div class="chips">
-                <label class="chip"><input type="checkbox" name="subjects" value="English"><span>English</span></label>
-                <label class="chip"><input type="checkbox" name="subjects" value="French"><span>French</span></label>
-                <label class="chip"><input type="checkbox" name="subjects" value="Math"><span>Math</span></label>
-                <label class="chip"><input type="checkbox" name="subjects" value="Science"><span>Science</span></label>
-              </div>
-              <span class="error">Pick at least one.</span>
-            </fieldset>
-            <fieldset class="fieldset">
-              <legend>Hours a week</legend>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="hours_per_week" value="1" required><span>1</span></label>
-                <label class="chip"><input type="radio" name="hours_per_week" value="2" required><span>2</span></label>
-                <label class="chip"><input type="radio" name="hours_per_week" value="3–4" required><span>3–4</span></label>
-                <label class="chip"><input type="radio" name="hours_per_week" value="5+" required><span>5+</span></label>
-              </div>
-              <span class="error">Pick one.</span>
-            </fieldset>
-            <fieldset class="fieldset">
-              <legend>Days <span class="opt">(optional)</span></legend>
-              <div class="chips">
-                <label class="chip"><input type="checkbox" name="days" value="Mon"><span>Mon</span></label>
-                <label class="chip"><input type="checkbox" name="days" value="Tue"><span>Tue</span></label>
-                <label class="chip"><input type="checkbox" name="days" value="Wed"><span>Wed</span></label>
-                <label class="chip"><input type="checkbox" name="days" value="Thu"><span>Thu</span></label>
-                <label class="chip"><input type="checkbox" name="days" value="Fri"><span>Fri</span></label>
-                <label class="chip"><input type="checkbox" name="days" value="Sat"><span>Sat</span></label>
-                <label class="chip"><input type="checkbox" name="days" value="Sun"><span>Sun</span></label>
-              </div>
-            </fieldset>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
+          <div class="gate__in" data-gate-state="verify" hidden>
+            <h2>Check your email.</h2>
+            <p class="gate__why">We sent a link to <b data-gate-email-addr></b>. Click it, then come back to this page. Check spam if it's not there.</p>
+            <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School systems often block our emails. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal one (like Gmail).</p>
+            <button class="btn btn--block" type="button" data-gate-recheck><span class="spinner" aria-hidden="true"></span>I clicked the link</button>
+            <p class="form-status" role="status" aria-live="polite" data-gate-verify-status></p>
+            <p class="gate__small">Wrong email? <button class="link-btn" type="button" data-gate-signout>Sign out</button></p>
           </div>
-
-          <div class="panel" hidden>
-            <h2>A bit more</h2>
-            <div class="form-grid">
-              <div class="field full">
-                <label for="v-lang">Languages you speak <span class="opt">(optional)</span></label>
-                <input id="v-lang" name="languages" placeholder="e.g. English, French, Mandarin">
-              </div>
-              <div class="field full">
-                <label for="v-why">Why do you want to tutor with PMTK?</label>
-                <textarea id="v-why" name="why" required></textarea>
-                <span class="error">Tell us a little.</span>
-              </div>
-              <div class="field full">
-                <label class="check"><input type="checkbox" name="commit_12_weeks" value="Yes" required> <span>I can tutor for at least 12 weeks.</span></label>
-                <span class="error">Please confirm.</span>
-              </div>
-              <div class="field full">
-                <label class="check"><input type="checkbox" name="guardian_ok" value="Yes" required> <span>If I'm under 18, a parent or guardian knows I'm applying.</span></label>
-                <span class="error">Please confirm.</span>
-              </div>
-            </div>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="button" data-next>Review <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
+          <!-- Already applied (js/signup-gate.js asks the sheet): their status instead of a second application. -->
+          <div class="gate__in" data-gate-state="applied" hidden>
+            <span class="gate__step" data-applied-step>Your application</span>
+            <h2 data-applied-title>We got your application.</h2>
+            <p class="gate__why" data-applied-why>We're reviewing it and will email you.</p>
+            <a class="btn btn--block" href="account.html">Go to my account</a>
+            <p class="gate__small">Signed in as <b data-gate-email-addr></b>&nbsp;· <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
+            <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School systems often block our emails. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal one (like Gmail).</p>
+            <p class="gate__small">Need to change something? <button class="link-btn" type="button" data-gate-reapply>Send a new application</button></p>
           </div>
-
-          <div class="panel" hidden>
-            <h2>Look right?</h2>
-            <dl class="review"></dl>
-            <div class="panel__nav">
-              <button class="btn btn--ghost" type="button" data-back>Back</button>
-              <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span>Apply <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
-            <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="gate__in" data-gate-state="error" hidden>
+            <h2>Can't reach sign-in.</h2>
+            <p class="gate__why">Check your internet connection, then refresh this page. Still stuck? <a class="text-link" href="index.html#contact">Send us a message</a>.</p>
           </div>
-        </form>
-
-        <div class="success" id="volunteer-success" hidden>
-          <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
-          <h2>Application sent.</h2>
-          <p>We'll email you to set up a short interview.</p>
-          <p>Once you're approved and given a class, it shows up in <a class="text-link" href="account.html">your account</a>: the schedule, your students, the lesson plan and the Google Meet link.</p>
-          <p data-mail-note hidden>Your email app opened. Press send.</p>
-          <a class="btn btn--ghost" href="classes.html">Join a class</a>
         </div>
+
+        <aside class="side" data-reveal style="--i:1" aria-label="What happens next">
+          <p class="side__k">What happens next</p>
+          <ol>
+          <li><b>Make a free account.</b> A few seconds, with Google or your email.</li>
+          <li><b>Tell us what you can teach</b> and when. About three minutes.</li>
+          <li><b>We set up a short interview</b> by email. Once approved, your account shows your class, students and lesson plan.</li>
+          </ol>
+        </aside>
+
+        <div class="signup" data-signup-body hidden>
+          <p class="acct-note gate__who">Signed in as <b data-gate-email-addr></b>&nbsp;· <button class="link-btn" type="button" data-gate-signout>Not you?</button></p>
+          <p class="acct-note school-note" data-school-note hidden><b>Is this a school email?</b> School systems often block our emails. If it is, <button class="link-btn" type="button" data-gate-signout>sign out</button> and use a personal one (like Gmail).</p>
+          <div class="signup__bar"><ol class="progress" aria-hidden="true"><li class="is-current"></li><li></li><li></li></ol><p class="step-count" aria-live="polite">1 / 3</p></div>
+          <div class="form-card">
+            <form id="volunteer-form" method="dialog" data-steps data-success="#volunteer-success" data-account-form data-check-volunteer data-email-field="email" data-name-field="name" novalidate>
+              <input type="hidden" name="_subject" value="New volunteer application">
+              <input type="hidden" name="_form" value="volunteer">
+              <div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+              <div class="panel">
+                <h2>About you</h2>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="v-name">Full name</label>
+                    <input id="v-name" name="name" autocomplete="name" required>
+                    <span class="error">Add your name.</span>
+                  </div>
+                  <div class="field">
+                    <label for="v-email">Email</label>
+                    <input id="v-email" name="email" type="email" autocomplete="email" readonly required>
+                    <span class="error">Add a valid email.</span>
+                  </div>
+                  <div class="field">
+                    <label for="v-school">School</label>
+                    <input id="v-school" name="school" autocomplete="organization" required>
+                    <span class="error">Add your school.</span>
+                  </div>
+                  <div class="field">
+                    <label for="v-grade">Grade</label>
+                    <select id="v-grade" name="grade" required>
+                      <option value="">Choose</option>
+                      <option>9</option><option>10</option><option>11</option><option>12</option><option>CEGEP / college</option><option>University</option><option>Other</option>
+                    </select>
+                    <span class="error">Pick one.</span>
+                  </div>
+                </div>
+                <div class="panel__nav"><button class="btn" type="button" data-next>Next</button></div>
+              </div>
+
+              <div class="panel" hidden>
+                <h2>What you can teach</h2>
+                <fieldset class="fieldset" data-require-one>
+                  <legend>Subjects</legend>
+                  <div class="chips">
+                    <label class="chip"><input type="checkbox" name="subjects" value="English"><span>English</span></label>
+                    <label class="chip"><input type="checkbox" name="subjects" value="French"><span>French</span></label>
+                    <label class="chip"><input type="checkbox" name="subjects" value="Math"><span>Math</span></label>
+                    <label class="chip"><input type="checkbox" name="subjects" value="Science"><span>Science</span></label>
+                  </div>
+                  <span class="error">Pick at least one.</span>
+                </fieldset>
+                <fieldset class="fieldset">
+                  <legend>Hours a week</legend>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="hours_per_week" value="1" required><span>1</span></label>
+                    <label class="chip"><input type="radio" name="hours_per_week" value="2" required><span>2</span></label>
+                    <label class="chip"><input type="radio" name="hours_per_week" value="3–4" required><span>3–4</span></label>
+                    <label class="chip"><input type="radio" name="hours_per_week" value="5+" required><span>5+</span></label>
+                  </div>
+                  <span class="error">Pick one.</span>
+                </fieldset>
+                <fieldset class="fieldset">
+                  <legend>Days <span class="opt">(optional)</span></legend>
+                  <div class="chips">
+                    <label class="chip"><input type="checkbox" name="days" value="Mon"><span>Mon</span></label>
+                    <label class="chip"><input type="checkbox" name="days" value="Tue"><span>Tue</span></label>
+                    <label class="chip"><input type="checkbox" name="days" value="Wed"><span>Wed</span></label>
+                    <label class="chip"><input type="checkbox" name="days" value="Thu"><span>Thu</span></label>
+                    <label class="chip"><input type="checkbox" name="days" value="Fri"><span>Fri</span></label>
+                    <label class="chip"><input type="checkbox" name="days" value="Sat"><span>Sat</span></label>
+                    <label class="chip"><input type="checkbox" name="days" value="Sun"><span>Sun</span></label>
+                  </div>
+                </fieldset>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="button" data-next>Next</button>
+                </div>
+              </div>
+
+              <div class="panel" hidden>
+                <h2>A bit more</h2>
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="v-lang">Languages you speak <span class="opt">(optional)</span></label>
+                    <input id="v-lang" name="languages" placeholder="e.g. English, French, Spanish">
+                  </div>
+                  <div class="field full">
+                    <label for="v-why">Why do you want to tutor with PMTK?</label>
+                    <textarea id="v-why" name="why" required></textarea>
+                    <span class="error">Tell us a little.</span>
+                  </div>
+                  <div class="field full">
+                    <label class="check"><input type="checkbox" name="commit_12_weeks" value="Yes" required> <span>I can tutor for at least 12 weeks.</span></label>
+                    <span class="error">Please confirm.</span>
+                  </div>
+                  <div class="field full">
+                    <label class="check"><input type="checkbox" name="guardian_ok" value="Yes" required> <span>If I'm under 18, a parent or guardian knows I'm applying.</span></label>
+                    <span class="error">Please confirm.</span>
+                  </div>
+                </div>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="button" data-next>Review</button>
+                </div>
+              </div>
+
+              <div class="panel" hidden>
+                <h2>Look right?</h2>
+                <dl class="review"></dl>
+                <div class="panel__nav">
+                  <button class="btn btn--ghost" type="button" data-back>Back</button>
+                  <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span>Apply</button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+
+            <div class="success" id="volunteer-success" hidden>
+              <svg class="doodle" viewBox="0 0 92 92" aria-hidden="true"><circle pathLength="1" cx="46" cy="46" r="40"/><path pathLength="1" d="M28 47 L41 60 L66 32"/></svg>
+              <h2>Application sent.</h2>
+              <p>We'll email you to set up a short interview.</p>
+              <p>Once you're approved and given a class, it shows up in <a class="text-link" href="account.html">your account</a>: the schedule, your students, the lesson plan and the Google Meet link.</p>
+              <p data-mail-note hidden>Your email app opened. Press send.</p>
+              <a class="btn btn--ghost" href="classes.html">See classes</a>
+            </div>
+          </div>
+        </div>
+        </section>
+
+        <section class="ask" aria-labelledby="ask-title">
+          <h2 class="big" id="ask-title" data-split>Questions?</h2>
+          <a class="btn" href="index.html#contact" data-reveal>Message us</a>
+        </section>
       </div>
     </div>
   </main>
 
-  <section class="end end--short" aria-labelledby="end-title">
-    <div class="wrap end__top">
-      <h2 class="big" id="end-title" data-reveal>Questions? <em>Just ask.</em></h2>
-      <a class="btn btn--light" href="index.html#contact" data-reveal>Message us <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <!-- The footer waits under the page and is uncovered as you reach the end -->
   <footer class="site-footer">
     <div class="foot">
       <div class="wrap foot__in">
-        <p class="foot__big" aria-hidden="true">PMTK<i></i></p>
+        <p class="foot__big" aria-hidden="true"><span>P</span><span>M</span><span>T</span><span>K</span><i></i></p>
         <div class="foot__row">
-          <span>© <span data-year>2026</span> PMTK · Always free</span>
-          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
+          <span>© <span data-year>2026</span> PMTK, a student-run nonprofit</span>
+          <nav class="foot-links" aria-label="Footer"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="volunteer.html">Volunteer</a><a href="index.html#about">About</a><a href="account.html">Account</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav>
         </div>
       </div>
     </div>

@@ -11,13 +11,13 @@ const CFG = window.PMTK_CONFIG || {};
 const C = CFG.certificate || {};
 const $ = (s) => document.querySelector(s);
 const no = (new URLSearchParams(location.search).get("no") || "").trim();
-const msg = $("[data-msg]");
+const msg = $("[data-msg]"), title = document.title;
 
 function say(text, link) {
   msg.textContent = text;
   if (link) { msg.append(" "); const a = document.createElement("a"); a.href = link.href; a.textContent = link.text; msg.append(a); }
-  msg.hidden = false;
-  $("[data-stage]").hidden = true;
+  msg.classList.remove("msg--sr");
+  $("[data-stage]").hidden = $("[data-print]").hidden = true; document.title = title;
 }
 
 // "2026-12-08" -> "December 8, 2026" (a calendar date, no time zone shifts)
@@ -49,12 +49,12 @@ function fill(row) {
   };
   document.querySelectorAll("[data-c]").forEach((el) => { el.textContent = values[el.dataset.c] ?? ""; });
   document.querySelectorAll("[data-if]").forEach((el) => { el.hidden = !values[el.dataset.if]; });
-  document.title = `Certificate ${row.certNo} — ${row.name} — PMTK`;
-  msg.hidden = true;
+  document.title = `PMTK certificate ${row.certNo} ${row.name}`; // also the PDF's file name
+  msg.textContent = "Your certificate is ready."; msg.classList.add("msg--sr"); // only screen readers need to be told
   $("[data-stage]").hidden = false;
   const btn = $("[data-print]");
   btn.hidden = false;
-  btn.addEventListener("click", () => window.print());
+  btn.onclick = () => window.print(); // not addEventListener: signing in again would print twice
   fit();
 }
 
@@ -70,21 +70,26 @@ function fit() {
 addEventListener("resize", () => { if (!$("[data-stage]").hidden) fit(); });
 
 if (!/^PMTK-\d{4}-\d+$/.test(no)) {
+  window.PMTK_SIGNIN = true; // nothing to wait for (js/config.js)
   say("This certificate link isn't complete. Open it from", { href: "account.html", text: "your account" });
 } else {
   const auth = getAuth(getApps()[0] || initializeApp(CFG.firebase));
   const here = `certificate.html?no=${encodeURIComponent(no)}`;
   onAuthStateChanged(auth, async (user) => {
+    window.PMTK_SIGNIN = true; // sign-in answered
     if (!user) { say("Sign in to see your certificate.", { href: `account.html?next=${encodeURIComponent(here)}`, text: "Sign in" }); return; }
     if (!user.emailVerified) { say("Verify your email first.", { href: `account.html?next=${encodeURIComponent(here)}`, text: "Go to your account" }); return; }
     try {
       const res = await fetch(CFG.sheets, { method: "POST", body: JSON.stringify({ action: "mine", idToken: await user.getIdToken() }) });
       const data = await res.json();
+      if (auth.currentUser !== user) return; // somebody else is signed in by now, or nobody
       if (!data.ok) throw new Error(data.error || "failed");
       const row = (data.tutor?.hours || []).find((h) => h.verified && h.certNo === no);
       if (!row) { say(`We couldn't find certificate ${no} for ${user.email}. It shows up once PMTK has verified that day.`, { href: "account.html", text: "Back to your account" }); return; }
+      if (!row.name) { say(`Certificate ${no} doesn't have your name on it yet.`, { href: "index.html#contact", text: "Message us" }); return; }
       fill(row);
     } catch {
+      if (auth.currentUser !== user) return;
       say("Couldn't load your certificate right now. Check your connection and refresh.");
     }
   });
